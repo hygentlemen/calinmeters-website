@@ -44,6 +44,12 @@ const categorySlugs = new Set([
   'sts-prepaid-electricity-meter', 'sts-prepaid-water-meter', 'sts-prepaid-gas-meter',
   'compteur-electricite-prepaye-sts', 'compteur-eau-prepaye-sts',
 ]);
+const expectedGuideRoutes = [
+  '/guides/ca168-cs23-gprs-meter-and-ciu/',
+  '/guides/water-meter-and-ciu-troubleshooting/',
+  '/guides/metering-site-survey-and-pilot-acceptance/',
+];
+const expectedPageCount = 27 + expectedGuideRoutes.length;
 const quoteOnlyModelRoutes = new Set([
   ...expectedProductSlugs.filter((slug) => !categorySlugs.has(slug)).map((slug) => `/products/${slug}/`),
   ...expectedFrenchSlugs.filter((slug) => !categorySlugs.has(slug)).map((slug) => `/fr/produits/${slug}/`),
@@ -121,8 +127,11 @@ const pages = allFiles
   .filter((page) => page.route)
   .sort((a, b) => a.route.localeCompare(b.route));
 
-if (pages.length !== 27) {
-  failures.push(`expected exactly 27 public HTML pages, received ${pages.length}`);
+if (pages.length !== expectedPageCount) {
+  failures.push(`expected exactly ${expectedPageCount} public HTML pages, received ${pages.length}`);
+}
+for (const route of expectedGuideRoutes) {
+  if (!pages.some(page => page.route === route)) failures.push(`missing practical guide: ${route}`);
 }
 
 for (const pair of localizedRoutePairs) {
@@ -302,8 +311,8 @@ for (const page of pages) {
 if (sitemapUrls.length !== pages.length) {
   failures.push(`sitemap has ${sitemapUrls.length} URLs but export has ${pages.length} public HTML pages`);
 }
-if (sitemapUrls.length !== 27) {
-  failures.push(`expected exactly 27 sitemap URLs, received ${sitemapUrls.length}`);
+if (sitemapUrls.length !== expectedPageCount) {
+  failures.push(`expected exactly ${expectedPageCount} sitemap URLs, received ${sitemapUrls.length}`);
 }
 
 const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
