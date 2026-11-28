@@ -36,7 +36,7 @@ The homepage is the company and product-portfolio hub. Three canonical authority
 - `/products/sts-prepaid-water-meter/`
 - `/products/sts-prepaid-gas-meter/`
 
-Ten model pages are statically generated from the product catalog. English category and model routes are implemented in `app/(en)/products/[slug]/page.tsx` through `generateStaticParams`. Two solution pages cover solar mini-grid metering and OEM/SKD/CKD manufacturing cooperation. There are 27 public HTML routes in total.
+Ten model pages are statically generated from the product catalog. English category and model routes are implemented in `app/(en)/products/[slug]/page.tsx` through `generateStaticParams`. Two solution pages cover solar mini-grid metering and OEM/SKD/CKD manufacturing cooperation. Three English practical guides cover CA168-CS23 setup, water-meter/CIU first checks, and site survey/pilot acceptance. There are 30 public HTML routes in total.
 
 Model pages use `WebPage` and `BreadcrumbList` JSON-LD. This is a quote-only catalog without published price/review evidence; do not emit `Product` rich-result markup or invent its required commercial/rating fields. See [the Product snippets decision](docs/PRODUCT-SNIPPETS-2026-10-12.md).
 
@@ -47,6 +47,11 @@ The French release adds `/fr/`, two authority pages and eight model pages under 
 - `data/products.ts`: product identity, model, slug, description, images, PDF links and published specifications
 - `data/faq.ts`: FAQ questions and answers
 - `data/seoPages.ts`: category-page buyer guidance that references product IDs and FAQ questions
+- `data/meter-structure.ts`: configuration-scoped feature maps resolving model identities from the product catalog
+- `data/buyer-guides.ts`: practical-guide links used by category and model pages
+- `app/(en)/guides/`: static setup, troubleshooting and acceptance guidance; the pilot worksheet keeps entries in browser memory only
+- `public/media/`: reviewed setup-video excerpt and captions, with no backend transactions or usable equipment identifiers
+- `public/downloads/`: blank support and pilot-acceptance worksheets, without customer data
 - `public/specs/`: downloadable product datasheets
 - `public/llms.txt`: canonical GEO discovery map
 

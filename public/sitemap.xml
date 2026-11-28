@@ -86,8 +86,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://calinmeters.com/products/sts-prepaid-electricity-meter/" />
   </url>
   <url>
+    <loc>https://calinmeters.com/guides/ca168-cs23-gprs-meter-and-ciu/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://calinmeters.com/guides/metering-site-survey-and-pilot-acceptance/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://calinmeters.com/guides/water-meter-and-ciu-troubleshooting/</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
     <loc>https://calinmeters.com/products/ca168-gprs-sts-prepaid-electricity-meter/</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://calinmeters.com/products/ca168-gprs-sts-prepaid-electricity-meter/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://calinmeters.com/fr/produits/ca168-compteur-electricite-prepaye-sts-gprs/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://calinmeters.com/products/ca168-gprs-sts-prepaid-electricity-meter/" />
@@ -101,21 +113,21 @@
   </url>
   <url>
     <loc>https://calinmeters.com/products/ca168-sts-prepaid-electricity-meter/</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://calinmeters.com/products/ca168-sts-prepaid-electricity-meter/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://calinmeters.com/fr/produits/ca168-compteur-electricite-prepaye-sts/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://calinmeters.com/products/ca168-sts-prepaid-electricity-meter/" />
   </url>
   <url>
     <loc>https://calinmeters.com/products/ca368-gprs-sts-prepaid-three-phase-electricity-meter/</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://calinmeters.com/products/ca368-gprs-sts-prepaid-three-phase-electricity-meter/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://calinmeters.com/fr/produits/ca368-compteur-electricite-prepaye-triphase-gprs/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://calinmeters.com/products/ca368-gprs-sts-prepaid-three-phase-electricity-meter/" />
   </url>
   <url>
     <loc>https://calinmeters.com/products/ca368-sts-prepaid-three-phase-electricity-meter/</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://calinmeters.com/products/ca368-sts-prepaid-three-phase-electricity-meter/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://calinmeters.com/fr/produits/ca368-compteur-electricite-prepaye-triphase-sts/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://calinmeters.com/products/ca368-sts-prepaid-three-phase-electricity-meter/" />
@@ -130,7 +142,7 @@
   </url>
   <url>
     <loc>https://calinmeters.com/products/sts-prepaid-electricity-meter/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://calinmeters.com/products/sts-prepaid-electricity-meter/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://calinmeters.com/fr/produits/compteur-electricite-prepaye-sts/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://calinmeters.com/products/sts-prepaid-electricity-meter/" />
@@ -162,7 +174,7 @@
   </url>
   <url>
     <loc>https://calinmeters.com/products/sts-prepaid-water-meter/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://calinmeters.com/products/sts-prepaid-water-meter/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://calinmeters.com/fr/produits/compteur-eau-prepaye-sts/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://calinmeters.com/products/sts-prepaid-water-meter/" />
@@ -173,6 +185,6 @@
   </url>
   <url>
     <loc>https://calinmeters.com/solutions/solar-mini-grid-metering/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
 </urlset>

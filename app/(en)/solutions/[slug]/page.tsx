@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
 import { InquiryCta } from '@/components/catalog/InquiryCta';
 import { ServiceSupport } from '@/components/ServiceSupport';
+import { PracticalGuideLinks } from '@/components/guides/PracticalGuideLinks';
 import { getFaqItemsByQuestions } from '@/data/faq';
 import { documentedCertificates, solutionPages } from '@/data/solutions';
 import { absoluteUrl, site } from '@/lib/site';
@@ -69,6 +70,7 @@ export default function SolutionPage({ params }: { params: { slug: string } }) {
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{documentedCertificates.map(cert => <article key={cert.reference} className="rounded-xl border border-slate-200 p-5"><h3 className="text-lg font-bold text-slate-950">{cert.title}</h3><p className="mt-2 break-words font-mono text-sm text-primary-700">{cert.reference}</p><p className="mt-3 text-sm leading-6 text-slate-600">{cert.scope}</p><p className="mt-3 text-xs text-slate-500">{cert.validity}</p></article>)}</div>
           <p className="mt-6 text-sm leading-6 text-slate-600">Process references: <a className="underline" href="https://www.sts.org.za/implementing-sts/manufacturers-guide/">STS manufacturers’ guide</a>, <a className="underline" href="https://www.sts.org.za/submit-your-meter-for-testing-and-certification/">STS testing and certification</a>, and <a className="underline" href="https://www.dlms.com/test-tools/">DLMS UA compliance and compatibility testing</a>. These explain assessment paths; they do not replace model-specific records.</p>
         </section>}
+        {!manufacturing && <PracticalGuideLinks guides={['acceptance', 'gprs']} />}
         <section className="border-t border-slate-200 py-14"><h2 className="text-3xl font-bold text-slate-950">Buyer questions</h2><div className="mt-7 space-y-4">{faqs.map(faq => <details key={faq.question} className="rounded-xl border border-slate-200 p-5"><summary className="cursor-pointer font-semibold text-slate-950">{faq.question}</summary><p className="mt-4 leading-7 text-slate-600">{faq.answer}</p></details>)}</div></section>
         <section id="project-inquiry" className="scroll-mt-24 pb-14"><InquiryCta topic={page.quoteTopic} description="Share the target country, model or application, quantity, timeline and technical requirements. We will help define the next configuration or cooperation step." /></section>
         <nav aria-label="Related metering pages" className="flex flex-wrap gap-4 border-t border-slate-200 py-8 text-sm font-semibold text-primary-700"><Link href="/products/sts-prepaid-electricity-meter/">Electricity meters</Link><Link href="/products/sts-prepaid-water-meter/">Water meters</Link><Link href="/products/sts-prepaid-gas-meter/">Gas meters</Link>{Object.values(solutionPages).filter(p => p.slug !== page.slug).map(p => <Link key={p.slug} href={`/solutions/${p.slug}/`}>{p.title}</Link>)}</nav>

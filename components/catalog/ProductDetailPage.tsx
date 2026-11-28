@@ -5,6 +5,8 @@ import { productPath } from '@/lib/site';
 import { Breadcrumbs } from '@/components/catalog/Breadcrumbs';
 import { InquiryCta } from '@/components/catalog/InquiryCta';
 import { ProductPdfLink } from '@/components/catalog/ProductPdfLink';
+import { MeterStructureGuide } from '@/components/guides/MeterStructureGuide';
+import { PracticalGuideLinks } from '@/components/guides/PracticalGuideLinks';
 
 interface ProductDetailPageProps {
   entry: CatalogProduct;
@@ -141,6 +143,9 @@ export function ProductDetailPage({
           ) : null}
         </div>
       </section>
+
+      {!isFrench && <MeterStructureGuide productId={product.id} />}
+      {!isFrench && product.id === 'ca168-gprs' && <PracticalGuideLinks guides={['gprs', 'acceptance']} />}
 
       {relatedProducts.length > 0 && (
         <section className="border-y border-slate-200 bg-slate-50 py-16">
