@@ -80,6 +80,19 @@ https://calinmeters.com/
 
 Les pages françaises couvrent la sélection de compteurs prépayés STS d'électricité et d'eau, les caractéristiques publiées vérifiées et les informations à fournir pour un devis. Les fiches techniques PDF liées restent en anglais. Ces pages ne constituent pas une preuve de certification, d'homologation, de déploiement dans un pays ou de garantie.
 
+## Practical Setup and Support Guides
+
+- CA168-CS23 GPRS meter and CIU setup, hardware video and recharge verification: https://calinmeters.com/guides/ca168-cs23-gprs-meter-and-ciu/
+- Prepaid water meter and CIU first checks, with a blank support record: https://calinmeters.com/guides/water-meter-and-ciu-troubleshooting/
+
+These guides are configuration-specific aids, not proof of a completed installation, physical recharge, product certification or project acceptance. A task acknowledgement does not establish the meter's actual state.
+
+## Factory Process Review
+
+- Order review, incoming inspection, separate PCBA and finished-meter quality gates, and visitor preparation: https://calinmeters.com/solutions/oem-skd-ckd-meter-manufacturing/#factory-quality-flow
+
+The process overview describes company display boards. Confirm current model procedures, test conditions and batch records; it does not establish inspection percentages, cleanroom classification or certification.
+
 ## Source and Interpretation Rules
 
 - Product model names, descriptions, images and PDF paths are maintained in the website product catalog.

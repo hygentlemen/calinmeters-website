@@ -36,7 +36,7 @@ Use existing Tailwind/component patterns. Keep `data/products.ts` and `data/faq.
 
 ## Operations routing
 
-For recurring operations or a task delegated by Dot, read `docs/DOT-CLOUD-OPERATIONS.md`. Dot owns oversight and deduplicated work orders; the published `calinmeters-website` cloud environment owns repository implementation. Existing Actions collection and the single Tuesday weekly review remain in place. Prepare scoped PRs with evidence; production releases and commercial/form/access changes need their recorded specific authorization.
+For recurring operations or a task delegated by Dot, read `docs/DOT-CLOUD-OPERATIONS.md`. The owner designated the work computer as the primary operations and private-source verification terminal; desktop Codex may implement and test repository changes there. The published `calinmeters-website` cloud environment remains available for explicitly delegated coding tasks. Dot coordinates deduplicated work orders when engaged; automatic schedule-to-Dot delivery has not been accepted. Existing Actions collection and the single Tuesday weekly review remain in place; the separate daily cloud inspection was read back as paused on December 8, 2026. Do not alter schedules or create duplicates without specific authorization. Prepare scoped PRs with evidence; production releases and commercial/form/access changes need their recorded specific authorization, including authorization already given in the active session.
 
 ## Forbidden
 

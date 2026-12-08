@@ -1,0 +1,33 @@
+Section,Field,Entry,Guidance
+Use,Record purpose,,First observations for model-specific support; not a diagnosis or authorization to change settings
+Use,Privacy,,Complete locally and share only with your agreed support contact; omit passwords keys full tokens and unrelated customer information
+Use,Missing information,,Write unknown when a value is unavailable; do not substitute zero
+Equipment,Full meter model and size,,Copy the complete model and size from the applicable documentation
+Equipment,Meter identifier - private,,Include only in the private record sent through the agreed support channel
+Equipment,CIU model and identifier - private,,If a CIU is fitted; verify its assignment using the installation record
+Equipment,Hardware and firmware versions,,State unknown if unavailable; do not change configuration to obtain them
+Equipment,Installation date and configuration,,Include the known billing mode and communication type
+Symptom,First occurrence and time zone,,Use an explicit date and time with its time zone
+Symptom,Observed problem,,Describe what happened without assuming the cause
+Symptom,Exact display message,,Copy the message as displayed; meanings depend on model and firmware
+Symptom,Continuous or intermittent,,Record when it occurs and whether other installed meters show the same symptom
+Symptom,Recent changes,,Installation relocation maintenance configuration or replacement if known
+Local,Observation time and time zone,,Use the same time period for comparisons
+Local,Cumulative reading and unit,,Identify whether it is the mechanical register or electronic reading
+Local,Remaining local credit and unit,,Separate volume credit from monetary balance
+Local,CIU power and available battery indication,,Use only observations available for this model; no universal battery voltage is assumed
+Local,Observed water supply condition,,Describe the observation and who made it; do not force a valve test
+Local,Photo or video reference,,Keep original evidence private; redact unrelated customer information before sharing
+Backend,Last measurement time and time zone,,Distinguish the measurement time from the time the server received the record
+Backend,Server receipt time and time zone,,If available
+Backend,Reporting interval and last successful update,,State unknown if not confirmed for this installation
+Backend,Gateway or cellular status and observation time,,If applicable; keep separate from the CIU-to-meter link
+Transaction,Recharge reference time and recorded result,,Use a private transaction reference rather than the full recharge token
+Control,Command reference requested action and time,,If a command was already issued by an authorized operator
+Control,Exact command status and reported result,,A created or accepted task does not prove a physical valve action
+Control,Meter feedback and its timestamp,,Record only feedback actually available for this configuration
+Follow-up,Actions already taken and by whom,,Preserve the original evidence; do not clear logs or change settings as a first check
+Follow-up,What remains unknown,,Separate observed facts from possible causes
+Follow-up,Responsible support contact and agreed next check,,Keep contact details private
+Follow-up,After-intervention readings states and time,,Use the same quantities and units as before
+Follow-up,Site verification and confirmation,,Record the expected result and the actual observation before closing the case
