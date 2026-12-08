@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'CalinMeters - STS Prepaid Electricity, Water and Gas Meters',
-    description: 'Compare STS prepaid electricity, water and gas meters, published model specifications and utility project selection guidance.',
+    description: 'Compare STS prepaid electricity, water and gas meters, model specifications and communication options for utility projects.',
     url: 'https://calinmeters.com/',
     siteName: 'CalinMeters',
     images: [
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'CalinMeters - STS Prepaid Electricity, Water and Gas Meters',
-    description: 'Compare STS prepaid meters, published model specifications and utility project selection guidance.',
+    description: 'Compare STS prepaid meters, model specifications and communication options for utility projects.',
     images: ['/images/banners/banner-product.jpg'],
   },
 }

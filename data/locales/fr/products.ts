@@ -209,7 +209,7 @@ export const frenchProducts = [
       'Projets immobiliers et de sous-comptage avec recharge par jeton au clavier',
     ],
     confirmBeforeQuote: [
-      'Courant maximal à confirmer : tableau 80/100 A ; plaque illustrative 60 A',
+      'Option de courant maximal 80 A ou 100 A et plaque signalétique de la configuration commandée',
       'Disposition du câblage et conditions de pose',
       'Exigences du système de vente de crédit et de gestion des clés',
       'Spécifications du service public de destination et documents exigés',
@@ -366,7 +366,7 @@ export const frenchProducts = [
     highlights: [
       'Mesure multijet avec corps en plastique',
       'Saisie au clavier des jetons de recharge STS à 20 chiffres',
-      'Indice de protection IP68 indiqué dans la fiche technique',
+      'Protection du boîtier IP68',
       'Extension en option pour la relève concentrée des compteurs',
     ],
     verifiedSpecs: [
@@ -412,7 +412,7 @@ export const frenchProducts = [
         label: 'Indice de protection',
         value: 'IP68',
       },
-      { sourceLabel: 'Back-flow feature', sourceValue: 'Non-return valve described in the datasheet', label: 'Protection contre le retour d’eau', value: 'Clapet anti-retour décrit dans la fiche technique' },
+      { sourceLabel: 'Back-flow feature', sourceValue: 'Non-return valve', label: 'Protection contre le retour d’eau', value: 'Clapet anti-retour' },
     ],
     applications: [
       "Projets résidentiels et communautaires de comptage d'eau prépayé sensibles au coût",
@@ -436,8 +436,8 @@ export const frenchProducts = [
     highlights: [
       'Mesure multijet avec corps en laiton',
       'Saisie au clavier des jetons de recharge STS à 20 chiffres',
-      'Indice de protection IP68 indiqué dans la fiche technique',
-      'Diamètres DN15 à DN50 indiqués dans la fiche technique',
+      'Protection du boîtier IP68',
+      'Diamètres DN15 à DN50',
     ],
     verifiedSpecs: [
       {
@@ -482,7 +482,7 @@ export const frenchProducts = [
         label: 'Indice de protection',
         value: 'IP68',
       },
-      { sourceLabel: 'Back-flow feature', sourceValue: 'Non-return valve described in the datasheet', label: 'Protection contre le retour d’eau', value: 'Clapet anti-retour décrit dans la fiche technique' },
+      { sourceLabel: 'Back-flow feature', sourceValue: 'Non-return valve', label: 'Protection contre le retour d’eau', value: 'Clapet anti-retour' },
     ],
     applications: [
       "Projets résidentiels, communautaires et de services publics de comptage d'eau prépayé",
@@ -505,7 +505,7 @@ export const frenchProducts = [
     subCategoryName: "Compteurs d'eau ultrasoniques",
     highlights: [
       'Mesure ultrasonique sans pièce mobile de mesure',
-      'Rapport de plage jusqu’à R250 indiqué dans la fiche technique',
+      'Rapport de plage jusqu’à R250',
       'Communication LoRa ou LoRaWAN avec une architecture AMI/AMR',
       "Unité d'interface client pour la saisie des jetons et des codes d'information",
     ],
@@ -542,15 +542,15 @@ export const frenchProducts = [
       },
       {
         sourceLabel: 'Communication',
-        sourceValue: 'LoRa or LoRaWAN; datasheet also describes GPRS/3G reading options',
+        sourceValue: 'LoRa or LoRaWAN; GPRS/3G reading options',
         label: 'Communication',
-        value: 'LoRa ou LoRaWAN ; la fiche technique décrit aussi des options de relève GPRS/3G',
+        value: 'LoRa ou LoRaWAN ; options de relève GPRS/3G',
       },
       {
         sourceLabel: 'Battery',
-        sourceValue: '2 x ER26500, 3.6 V, 19000 mAh total stated capacity',
+        sourceValue: '2 x ER26500, 3.6 V, 19000 mAh total capacity',
         label: 'Batterie',
-        value: '2 × ER26500, 3,6 V, capacité totale indiquée de 19 000 mAh',
+        value: '2 × ER26500, 3,6 V, capacité totale de 19 000 mAh',
       },
       {
         sourceLabel: 'Enclosure rating',

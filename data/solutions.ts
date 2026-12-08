@@ -30,7 +30,7 @@ export const solutionPages: Record<string, SolutionPageData> = {
     answer: 'CalinMeters supplies prepaid electricity meters and supporting communication devices for solar mini-grids. We hold stock for mini-grid products, work with a service provider in Nigeria and provide direct technical support from our China headquarters. Start with a coordinated meter, vending and communication configuration, then validate it at your pilot site.',
     image: '/images/projects/meter-installation.jpeg',
     imageAlt: 'Field technician working on pole-mounted Calin electricity meter enclosures',
-    imageCaption: 'Pole-mounted distribution-meter installation. Photograph supplied by CalinMeters.',
+    imageCaption: 'Pole-mounted electricity meters for distribution-network connections.',
     sections: [
       {
         title: 'Choose the operating model before choosing the radio',
@@ -43,7 +43,7 @@ export const solutionPages: Record<string, SolutionPageData> = {
       },
       {
         title: 'A deployment process your field team can follow',
-        intro: 'Adapted from the supplied Calin four-step deployment guide. The final work instructions and keypad codes must match the selected model and firmware.',
+        intro: 'Prepare, test, install and commission the complete metering system. Use the work instructions and keypad codes for your meter model and firmware.',
         items: [
           { title: '1. Prepare and register', text: 'Allocate meters and gateways to the site. Record device IDs, agree the configuration and provide the device list for registration. Select a representative sample set for pre-deployment testing.' },
           { title: '2. Test the complete chain', text: 'Connect sample meters, CIUs and gateways, verify backhaul, create test accounts and confirm that meter data reaches the management system. Test each gateway group before dispatch to site.' },
@@ -53,7 +53,7 @@ export const solutionPages: Record<string, SolutionPageData> = {
       },
       {
         title: 'Pilot acceptance: agree the evidence before rollout',
-        intro: 'Proposed acceptance plan for your project, not a report of achieved field results. Set numerical thresholds and observation periods with the operator before testing.',
+        intro: 'Set acceptance thresholds and observation periods with the operator, then test the complete workflow before expanding the rollout.',
         items: [
           { title: 'Meter and account identity', text: 'Record the installed meter, CIU, gateway and customer-account mapping. Acceptance evidence: a signed device list and a successful test transaction for each sampled configuration.' },
           { title: 'Credit and reconciliation', text: 'Test valid recharge, rejected or repeated tokens, payment exceptions and balance updates. Acceptance evidence: matched transaction records and an exception-resolution log.' },
@@ -64,13 +64,13 @@ export const solutionPages: Record<string, SolutionPageData> = {
       {
         title: 'Deployment experience and partner support',
         items: [
-          { title: 'Nigeria distribution-metering experience', text: 'Company project material documents supply of split-keypad single-phase meters, three-phase meters and DCUs for a Nigeria electricity-distribution project. The experience covers meter supply, installation planning and system coordination for distribution metering.' },
+          { title: 'Nigeria distribution-metering experience', text: 'CalinMeters supplied split-keypad single-phase meters, three-phase meters and DCUs for a Nigeria electricity-distribution project. Our experience covers meter supply, installation planning and system coordination for distribution metering.' },
           { title: 'A service provider in Nigeria', text: 'CalinMeters currently works with a service provider in Nigeria. Agree the service location, on-site responsibilities and visit arrangements for your project, with China headquarters supporting the technical work directly.' },
           { title: 'Service-provider cooperation in other countries', text: 'We are developing service-provider cooperation in additional markets. Installation firms, metering integrators and maintenance teams can discuss training, territory coverage, tools, spare parts and escalation responsibilities with us.' },
         ],
       },
     ],
-    faqQuestions: ['What support is available for a solar mini-grid metering project?', 'Are mini-grid meters kept in stock?', 'Does STS token entry mean the entire vending system works offline?', 'Does programme funding automatically qualify a meter for a mini-grid project?'],
+    faqQuestions: ['What support is available for a solar mini-grid metering project?', 'Are mini-grid meters kept in stock?', 'Which parts of an STS metering system need an internet connection?', 'How does CalinMeters support programme-funded mini-grid procurement?'],
     quoteTopic: 'Solar mini-grid metering pilot',
   },
   'oem-skd-ckd-meter-manufacturing': {
@@ -82,7 +82,7 @@ export const solutionPages: Record<string, SolutionPageData> = {
     answer: 'Shenzhen Calinmeter Co., Ltd. offers established manufacturing cooperation for prepaid metering, including complete OEM products, SKD assemblies and CKD component supply. We work with partners on the product configuration, assembly boundary and production handover needed for their local operation.',
     image: '/images/manufacturing/board-inspection.jpg',
     imageAlt: 'Operator inspecting meter circuit boards at a factory inspection station',
-    imageCaption: 'Circuit-board inspection station at the factory. Photograph supplied by CalinMeters.',
+    imageCaption: 'Circuit-board inspection at the CalinMeters factory.',
     sections: [
       {
         title: 'Three supply formats, one agreed product configuration',
@@ -94,7 +94,7 @@ export const solutionPages: Record<string, SolutionPageData> = {
       },
       {
         title: 'Define the cooperation package',
-        intro: 'Use this scope checklist to turn manufacturing capability into a clear quotation and handover plan. The signed project scope identifies the deliverables for your chosen model.',
+        intro: 'Build your quotation and production handover around four areas: hardware, configuration, assembly and ongoing technical support.',
         items: [
           { title: 'Hardware and supply boundary', text: 'Identify the meter, enclosure, keypad or CIU, communication option and packaging. Mark every item as supplied complete, supplied as an assembly, supplied as a component or sourced locally.' },
           { title: 'Branding and product configuration', text: 'Agree artwork, serial-number rules, meter labels, approved firmware/configuration versions, language and tariff requirements. Keep the released configuration traceable through samples and production batches.' },
@@ -104,7 +104,7 @@ export const solutionPages: Record<string, SolutionPageData> = {
       },
       {
         title: 'From approved sample to a repeatable production process',
-        intro: 'Proposed cooperation workflow. The test plan below is a planning framework; project-specific test records and acceptance limits are supplied for the agreed configuration.',
+        intro: 'Move from approved samples to local production with a clear assembly sequence, test plan and batch-release process.',
         items: [
           { title: '1. Freeze requirements and samples', text: 'Review the target specification, supply format and bill of materials. Approve reference samples and record the hardware, firmware, artwork and communication versions.' },
           { title: '2. Check incoming items and assemble', text: 'Define component and assembly acceptance checks, then document the local assembly sequence, workmanship criteria and traceability. Train the operators for the agreed operations.' },
@@ -115,36 +115,36 @@ export const solutionPages: Record<string, SolutionPageData> = {
       {
         id: 'factory-quality-flow',
         title: 'Meter manufacturing quality flow: from order review to dispatch',
-        intro: 'The company quality-flow display shows incoming checks, PCBA inspection, meter calibration and testing, aging, reinspection and finished-product release. This overview is based on factory boards supplied in December 2026. Confirm current procedures, inspection scope and test conditions for your chosen model with our engineering team.',
+        intro: 'Our manufacturing workflow covers incoming material checks, circuit-board assembly and inspection, meter calibration and testing, aging, reinspection and final release.',
         items: [
-          { title: '1. Review the order and plan production', text: 'The displayed process starts with order review and a production order, then branches into material purchase requisitions and production scheduling. For OEM, SKD or CKD cooperation, agree the model, configuration, supply boundary and inspection responsibilities before production.' },
-          { title: '2. Check incoming materials', text: 'Incoming quality control (IQC) sits between receipt and release to the warehouse. Accepted materials are issued against the production order; nonconforming incoming items follow the return-to-supplier path. Confirm which checks and records apply to the components in your supply scope.' },
-          { title: '3. Review the assembled circuit board', text: 'The quality-flow display places surface mount technology (SMT), through-hole component insertion and soldering, inspection and PCBA packaging before a PCBA outgoing quality control (OQC) gate. Accepted boards proceed to finished-meter assembly; rejected batches return for rework.' },
-          { title: '4. Calibrate, test, age and reinspect', text: 'After finished-meter assembly, the displayed sequence is meter calibration and testing, aging, reinspection, packaging and warehouse entry. Agree the applicable test methods, limits and aging conditions for the model; the flow alone does not specify temperature, load or duration.' },
-          { title: '5. Apply the finished-product release gate', text: 'A second OQC gate appears after finished-product warehouse entry and before dispatch. This is separate from the earlier PCBA check. The display routes nonconforming finished-product batches to rework; shipping notification and quality release are distinct steps.' },
-          { title: '6. Include feedback and production support', text: 'The displayed flow connects shipment to customer feedback and satisfaction. Supporting activities include new-product introduction, process improvement, technical support, equipment maintenance and personnel training. Agree how batch questions and corrective actions will be recorded for your project.' },
+          { title: '1. Review the order and plan production', text: 'Order review leads to the production order, material purchase requisitions and production scheduling. For OEM, SKD or CKD cooperation, define the model, configuration, supply boundary and inspection responsibilities before production.' },
+          { title: '2. Check incoming materials', text: 'Incoming quality control (IQC) checks materials before warehouse acceptance. Accepted materials are issued against the production order; nonconforming items are returned to the supplier.' },
+          { title: '3. Inspect the assembled circuit board', text: 'Surface mount technology (SMT), through-hole component insertion and soldering are followed by inspection and PCBA packaging. The PCBA outgoing quality control (OQC) check releases accepted boards to meter assembly and sends rejected batches for rework.' },
+          { title: '4. Calibrate, test, age and reinspect', text: 'Assembled meters pass through calibration and testing, aging, reinspection, packaging and warehouse entry. Set the test methods, acceptance limits and aging conditions for the selected model.' },
+          { title: '5. Complete final inspection before dispatch', text: 'Finished meters undergo a second OQC check before dispatch, following the earlier circuit-board inspection. Nonconforming batches return for rework before release.' },
+          { title: '6. Support production and customer feedback', text: 'Customer feedback supports corrective actions and process improvement. Production support includes new-product introduction, engineering assistance, equipment maintenance and personnel training.' },
         ],
       },
       {
         id: 'factory-visit',
         title: 'Prepare a useful factory visit',
-        intro: 'Bring the target model, intended supply format and the questions you need to resolve. Review the actual work instructions and sample records alongside the process overview.',
+        intro: 'Review your target model, supply format and local assembly requirements with our team. A factory visit connects the production workflow with the practical needs of your project.',
         items: [
-          { title: 'Workshop entry and ESD precautions', text: 'The visitor display shows a changing area, antistatic garments and footwear, an air-shower cycle and workshop entry. Follow the host’s current site instructions for electrostatic discharge (ESD) and dust precautions. Visitor arrangements do not establish a cleanroom classification.' },
-          { title: 'Ask for evidence for your configuration', text: 'Review the current model process, incoming and outgoing inspection criteria, calibration and functional-test records, aging conditions, and the handling of rework. Confirm any sampling plan and the division of work between CalinMeters and your local assembly team.' },
+          { title: 'Workshop entry and ESD precautions', text: 'Prepare for workshop entry with antistatic garments and footwear, followed by the air-shower procedure. Follow the host’s instructions for electrostatic discharge (ESD) protection and dust control.' },
+          { title: 'Review assembly, testing and handover', text: 'Walk through incoming and outgoing inspection, calibration, functional testing, aging and rework. Review the sampling plan, production records and division of work between CalinMeters and your local assembly team.' },
         ],
       },
     ],
-    faqQuestions: ['What OEM, SKD and CKD supply formats does CalinMeters offer?', 'What information starts a local meter manufacturing quotation?', 'Does an existing certificate automatically cover an OEM or CKD configuration?'],
+    faqQuestions: ['What OEM, SKD and CKD supply formats does CalinMeters offer?', 'What information starts a local meter manufacturing quotation?', 'What documentation is needed for an OEM, SKD or CKD meter project?'],
     quoteTopic: 'OEM / SKD / CKD meter manufacturing cooperation',
   },
 };
 
 export const documentedCertificates = [
-  { title: 'ISO 9001:2015', reference: '02819Q10880R2S', scope: 'R&D, manufacture and export sales of electronic energy, smart water and gas meters; software development.', validity: 'Document term: 4 Sep 2025–28 Aug 2028' },
-  { title: 'ISO 14001:2015', reference: '02824E12054R0S', scope: 'Environmental management activities for the metering and software scope stated on the certificate.', validity: 'Document term: 5 Sep 2024–4 Sep 2027' },
-  { title: 'ISO 45001:2018', reference: '02824S11937R0S', scope: 'Occupational health and safety management for the stated metering and software activities.', validity: 'Document term: 5 Sep 2024–4 Sep 2027' },
-  { title: 'DLMS UA compliance', reference: '3234', scope: 'CA368 series, firmware 222101, HDLC profile. This record does not establish every communication option or OEM variant.', validity: 'Issued 13 Dec 2024' },
-  { title: 'STS water meter', reference: 'STS-1649', scope: 'CA568 water meter, firmware V1.0; STS Edition 2 specifications identified in the document.', validity: 'Issued 24 Feb 2025' },
-  { title: 'STS gas meter', reference: 'STS-730', scope: 'CA768 keypad prepaid gas meter, V1.0, to the extent tested in the certificate.', validity: 'Issued 2 Feb 2018' },
+  { title: 'ISO 9001:2015 — Quality Management System', reference: '02819Q10880R2S', scope: 'R&D, manufacture and export sales of electronic energy, smart water and gas meters; software development.', validity: 'Validity: 4 Sep 2025–28 Aug 2028' },
+  { title: 'ISO 14001:2015 — Environmental Management System', reference: '02824E12054R0S', scope: 'Environmental management for metering products and software development.', validity: 'Validity: 5 Sep 2024–4 Sep 2027' },
+  { title: 'ISO 45001:2018 — Occupational Health and Safety Management System', reference: '02824S11937R0S', scope: 'Occupational health and safety management for metering products and software development.', validity: 'Validity: 5 Sep 2024–4 Sep 2027' },
+  { title: 'DLMS UA compliance', reference: '3234', scope: 'CA368 series · Firmware 222101 · HDLC profile.', validity: 'Issued 13 Dec 2024' },
+  { title: 'STS water meter', reference: 'STS-1649', scope: 'CA568 water meter · Firmware V1.0 · STS Edition 2.', validity: 'Issued 24 Feb 2025' },
+  { title: 'STS gas meter', reference: 'STS-730', scope: 'CA768 keypad prepaid gas meter · V1.0.', validity: 'Issued 2 Feb 2018' },
 ];

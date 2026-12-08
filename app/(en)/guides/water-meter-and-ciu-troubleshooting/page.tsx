@@ -7,7 +7,7 @@ import { absoluteUrl, site } from '@/lib/site';
 
 const path = '/guides/water-meter-and-ciu-troubleshooting/';
 const title = 'Prepaid Water Meter and CIU Troubleshooting';
-const description = 'First checks for blank CIUs, rejected tokens, delayed readings and valve-status differences. Prepare a private support record with model, times and units.';
+const description = 'Troubleshoot a blank water-meter CIU, rejected recharge token, delayed reading or valve-status mismatch. Follow the first checks and download a support checklist.';
 const image = '/images/banners/banner-product.jpg';
 
 export const metadata: Metadata = {

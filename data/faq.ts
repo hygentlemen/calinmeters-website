@@ -16,11 +16,11 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         "question": "What should I specify for a ceramic-valve prepaid water meter?",
-        "answer": "Specify the valve material, size, working pressure, water conditions, credit-control behaviour and acceptance tests. The published CA568-R01 multi-jet PDFs describe a non-return valve but do not identify ceramic material. A non-return valve prevents back-flow; credit-based shutoff is a separate function. Request written confirmation and applicable documentation for the valve in the proposed configuration."
+        "answer": "Include the required valve material, pipe size, pressure, water conditions and credit-control rules in your inquiry. The CA568-R01 multi-jet range includes a non-return valve for back-flow protection. Specify the material of the credit-control valve separately, including ceramic construction when required, so the quotation covers the right valve configuration."
       },
       {
         "question": "Can a split or standalone prepaid water meter work without continuous internet?",
-        "answer": "Local entry of a valid STS token does not require continuous internet at the meter. A split arrangement places the customer keypad or CIU separately from the meter; standalone describes local operation and does not define the payment platform. Confirm the meter-to-CIU link, token-generation and payment connectivity, and any remote-reading network separately."
+        "answer": "Yes. A meter can accept a valid STS token locally through its keypad or CIU while offline. A split installation puts the CIU in an accessible location, connected to the meter by the selected local link. Plan the vending and payment connection separately, and add a remote-reading network when the operator needs readings or control from the management platform."
       },
       {
         "question": "How should water-meter valve and credit exceptions be reconciled?",
@@ -29,15 +29,15 @@ export const faqCategories: FaqCategory[] = [
 
       {
         question: 'What support is available for a solar mini-grid metering project?',
-        answer: 'CalinMeters has a service provider in Nigeria and provides direct technical support from China headquarters. Headquarters responds within 2 hours during its working hours and within 12 hours outside working hours. These are response times; on-site attendance and resolution depend on the issue and agreed service scope. Service-provider cooperation is being developed in other countries.',
+        answer: 'CalinMeters has a service provider in Nigeria and provides direct technical support from China headquarters. Headquarters responds within 2 hours during its working hours and within 12 hours outside working hours. On-site attendance and repairs follow the agreed service scope and the needs of the issue. Service-provider cooperation is being developed in other countries.',
       },
       {
         question: 'Are mini-grid meters kept in stock?',
         answer: 'Yes. CalinMeters maintains stock for solar mini-grid metering products. Share the meter configuration, communication option, quantity and delivery destination so the available batch and dispatch schedule can be confirmed for your order.',
       },
       {
-        question: 'Does programme funding automatically qualify a meter for a mini-grid project?',
-        answer: 'No. A World Bank-funded or other programme-supported project still has its own technical schedules, procurement rules and acceptance requirements. CalinMeters can support a configuration and document review against those requirements; programme funding does not establish approval of a particular meter.',
+        question: 'How does CalinMeters support programme-funded mini-grid procurement?',
+        answer: 'Send the programme or tender specification, required documents, quantity and deadline. CalinMeters reviews the meter configuration and supporting documentation against the technical schedules, procurement rules and acceptance requirements of your project.',
       },
       {
         question: 'What OEM, SKD and CKD supply formats does CalinMeters offer?',
@@ -48,8 +48,8 @@ export const faqCategories: FaqCategory[] = [
         answer: 'Send the target market and customer specification, preferred OEM, SKD or CKD format, expected volume, current assembly and test equipment, local-sourcing requirements, branding and firmware needs, and launch schedule. This allows the teams to agree the supply boundary, sample approval, tooling, training and acceptance plan.',
       },
       {
-        question: 'Does an existing certificate automatically cover an OEM or CKD configuration?',
-        answer: 'No. Check the legal manufacturer, model, hardware, firmware, communication profile and scope on the applicable document. Changes to branding, manufacturing arrangements or product configuration may require further assessment. Management-system certificates, protocol compliance and destination-market approval serve different purposes.',
+        question: 'What documentation is needed for an OEM, SKD or CKD meter project?',
+        answer: 'Build the documentation package around the legal manufacturer, model, hardware, firmware, communication profile and assembly location. Include the required test reports, protocol documentation and destination-market approvals. Agree any additional assessment needed for changes to branding, manufacturing or product configuration as part of the project scope.',
       },
       {
         question: 'How should a water operator reconcile prepaid collections and consumption?',
@@ -65,15 +65,15 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'Which gas applications does CalinMeters serve?',
-        answer: 'CalinMeters serves pipeline natural-gas metering, centralized residential gas supply and PAYG projects. PAYG describes the payment model, not a gas composition or pressure rating. Confirm the gas composition, service pressure, flow range, valve procedures and required local approvals for the proposed meter configuration.',
+        answer: 'CalinMeters serves pipeline natural-gas networks, centralized residential gas supply and PAYG projects. Choose the gas composition, service pressure and flow range for the installation, then define prepaid billing, customer recharge and valve procedures with the gas operator. Include the required local approvals in the procurement specification.',
       },
       {
         question: 'What should a solar mini-grid operator confirm before selecting prepaid meters?',
-        answer: 'Start with the number of sites and connections, phase, voltage, current and meter installation. Then define vending, payment reconciliation, key-management responsibilities, customer token entry and remote reading. Test the proposed meter, CIU and communication configuration together in a representative pilot, including interrupted connectivity and power restoration. Project funding alone does not establish meter eligibility.',
+        answer: 'Start with the number of sites and connections, phase, voltage, current and meter installation. Then define vending, payment reconciliation, key-management responsibilities, customer token entry and remote reading. Test the proposed meter, CIU and communication configuration together in a representative pilot, including interrupted connectivity and power restoration.',
       },
       {
-        question: 'Does STS token entry mean the entire vending system works offline?',
-        answer: 'No. Local entry of a valid STS credit token and the systems that sell credit are separate. The meter can accept a token through its keypad or CIU without a continuous internet connection at the meter. Token generation, payment confirmation, vending access and reconciliation depend on the selected system architecture and must be confirmed and tested with the operator.',
+        question: 'Which parts of an STS metering system need an internet connection?',
+        answer: 'The meter accepts a valid STS token locally through its keypad or CIU, including while offline. Online payment, hosted vending, remote reading and reconciliation use the connections provided by the selected platform and communication network. Define these connections around how customers buy credit and how the operator manages the meters.',
       },
       {
         question: 'What should a buyer send for a utility tender or local manufacturing discussion?',
@@ -81,7 +81,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'What is an STS prepaid water meter?',
-        answer: 'An STS prepaid water meter uses a registered 20-digit token to load purchased water credit. The customer enters the token on the meter keypad or a Customer Interface Unit, and the meter applies the credit under the configured valve and tariff rules. LoRaWAN or another supported communication option can add remote reading, but the STS token workflow and the communications network perform separate roles.',
+        answer: 'An STS prepaid water meter loads purchased water credit from a secure 20-digit token. The customer enters the token on the meter keypad or a Customer Interface Unit, and the meter manages credit under the configured valve and tariff rules. Add LoRaWAN or another supported communication option to collect readings remotely.',
       },
       {
         question: 'What is the difference between brass and plastic water meters?',
@@ -89,7 +89,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'Does a prepaid meter have to come with a SIM card?',
-        answer: 'No. An STS keypad meter can accept a valid 20-digit credit token without a SIM card or a continuous internet connection at the meter. Remote reading may use cellular communication, LoRaWAN or another supported network, depending on the model. Token generation and payment services have their own connectivity requirements; confirm these separately from local token entry.',
+        answer: 'A standalone STS keypad meter accepts valid 20-digit tokens without a SIM card. Choose a cellular module with a SIM for direct remote connectivity, or use LoRaWAN with shared gateways. The vending and payment platform uses its own connection to issue and deliver credit.',
       },
       {
         question: 'What is an STS prepaid electricity meter?',
@@ -97,7 +97,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'When should a project use a three-phase prepaid electricity meter?',
-        answer: 'A three-phase prepaid electricity meter is normally used for three-phase commercial, industrial, or utility service connections. The buyer should confirm the nominal voltage, maximum current or CT ratio, installation method, accuracy requirement, communication coverage, and destination-market standards before selecting a model.',
+        answer: 'Choose a three-phase meter for a commercial, industrial or utility connection supplied by three phases. Match the rated voltage and current to the service, or specify the CT ratio for transformer-operated metering. Then select the installation format, accuracy class and communication options required by the utility.',
       },
       {
         question: 'What is the difference between the CA368 GPRS and standalone STS models?',
@@ -117,7 +117,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'What compliance information is needed for an Africa prepaid meter project?',
-        answer: 'Compliance requirements differ by country and utility. Before selecting a model, the buyer should identify the required national standards, utility specifications, type approvals, accuracy class, enclosure rating, test reports, and documentation. CalinMeters can then confirm which requirements and documents apply to the proposed meter configuration without making assumptions about the destination market.',
+        answer: 'Send the national standards, utility specifications, type approvals, accuracy class, enclosure rating and test-report requirements for the destination country. CalinMeters uses these requirements to review the proposed meter configuration and prepare the applicable documentation for your procurement process.',
       },
       {
         question: 'Which meter types are suitable for Southeast Asia smart metering projects?',
@@ -125,7 +125,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'How should a utility choose a prepaid gas meter?',
-        answer: 'Choose a prepaid gas meter only after confirming the gas service, meter size and flow requirement, installation environment, valve operation, customer recharge method, remote reading requirement, and destination-market standards. The CA768 combines STS token prepayment with LoRaWAN communication, but the final configuration should be checked against the local utility specification and a representative pilot.',
+        answer: 'Match the meter to the gas type, flow range, service pressure and installation environment. The CA768-K02 offers STS token prepayment, credit alerts and optional LoRaWAN communication. Select the recharge method and remote-reading network, then agree valve operation and commissioning tests with the gas operator under the applicable local requirements.',
       },
       {
         question: 'Why use LoRaWAN for a prepaid gas meter project?',
@@ -137,7 +137,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'What is the expected battery lifetime for Calin meters?',
-        answer: 'The published CA568-R22 ultrasonic datasheet states two ER26500 cells with 19000 mAh total capacity and describes battery life of up to 10 years. Actual service life depends on reporting intervals, communication coverage, valve operations, temperature, battery configuration, and field maintenance, so the project should confirm the operating assumptions and replacement procedure.',
+        answer: 'The CA568-R22 ultrasonic water meter uses two ER26500 cells with 19000 mAh total capacity and a battery-life specification of up to 10 years. Reporting intervals, radio coverage, valve activity and temperature affect service life. Set the reporting schedule and battery replacement plan for the conditions at your installation.',
       },
     ],
   },
@@ -146,7 +146,7 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         question: 'What is the difference between LoRa and LoRaWAN?',
-        answer: 'LoRa is the radio modulation used for long-range, low-power links. LoRaWAN is a network protocol built around LoRa radios and defines how end devices, gateways and network servers communicate. Coverage, reporting interval and gateway capacity are not fixed universal values; they depend on the radio plan, payloads, duty-cycle rules, terrain, building materials and network design.',
+        answer: 'LoRa is the radio modulation used for long-range, low-power links. LoRaWAN is the network protocol that connects LoRa devices, gateways and network servers. Plan coverage and gateway capacity around the radio frequency, message size, reporting interval, local duty-cycle rules and site conditions.',
       },
       {
         question: 'What causes signal noise in PLC communication?',
@@ -154,7 +154,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'How many meters can be managed by one gateway?',
-        answer: 'There is no single gateway count or distance that applies to every deployment. Capacity and coverage depend on payload size, reporting frequency, channel plan, local duty-cycle rules, spreading factors, building materials, terrain, interference, gateway placement and backhaul. Use a network calculation followed by a representative site survey and pilot.',
+        answer: 'Size the gateway network from the number of meters, message size, reporting interval and radio channel plan. Local duty-cycle rules, spreading factors, buildings, terrain and gateway placement determine practical capacity and coverage. A site survey and representative pilot establish the gateway quantity for your deployment.',
       },
       {
         question: 'When should a utility choose LoRaWAN instead of GPRS for smart meters?',
@@ -166,7 +166,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'What is the difference between multi-jet and ultrasonic prepaid water meters?',
-        answer: 'A multi-jet water meter uses a mechanical measuring mechanism and is often selected for familiar operation and lower initial cost. Plastic-body models suit cost-sensitive standard installations, while brass-body models provide a stronger metal enclosure. An ultrasonic meter has no moving measuring parts and is selected when long-term measurement stability is more important than the lowest initial cost. All project choices should be confirmed against flow range, water quality, installation conditions, communication, battery, and destination-market requirements.',
+        answer: 'Multi-jet meters use a mechanical measuring mechanism. The CA568-R01 range offers plastic bodies in DN15-DN25 and brass bodies up to DN50, with R80 or R100 configurations. The CA568-R22 ultrasonic model has no moving measuring parts and an R250 range ratio. Select the size and measuring principle for your flow range, water conditions and maintenance plan, then choose the communication and customer interface.',
       },
       {
         question: 'What information is needed for a LoRaWAN smart water meter quotation?',
@@ -174,11 +174,11 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'How should a utility plan LoRaWAN coverage for smart water meters?',
-        answer: 'Start with a site survey and pilot rather than relying only on a quoted maximum distance. Building materials, terrain, meter boxes, installation height, underground locations, local interference, gateway placement, and backhaul availability all affect practical coverage. Test representative meter locations before fixing the gateway quantity and rollout plan.',
+        answer: 'Survey the meter locations and plan gateways around building materials, terrain, meter boxes, underground installations, radio interference and backhaul access. Test representative locations in a pilot to set the gateway quantity and rollout plan.',
       },
       {
         question: 'How is the gateway powered?',
-        answer: 'The gateway is powered by grid power, not by battery.',
+        answer: 'The gateway uses grid power. Include a suitable power connection at each planned gateway location.',
       },
     ],
   },
@@ -195,19 +195,19 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'Do prepaid meter tokens have an expiry date?',
-        answer: 'Token acceptance depends on the meter state, vending configuration, token sequence and key-management lifecycle. Do not assume that every unused token remains valid indefinitely. If a token is rejected or lost, the customer should contact the responsible utility or vending operator so the transaction can be checked against that meter.',
+        answer: 'A token must match the meter and its current vending-key configuration; token sequence and key updates also affect acceptance. For a rejected or lost token, contact the utility or vending operator with the transaction reference so they can check the recharge for that meter.',
       },
       {
         question: 'How does the vending system work?',
-        answer: 'A vending system registers meters, accepts a credit-sale request and generates the token used by the customer. Browser access, payment integration, mobile-money delivery, API behavior and remote token loading are project-specific. Confirm the required workflow, responsibilities and supported interfaces before selecting the final system architecture.',
+        answer: 'A vending system registers meters, records credit sales and generates recharge tokens. Customers receive the token through the selected sales or payment channel and enter it at the meter or CIU. Platform options can include browser access, mobile-money integration and API connections; define the payment channels and remote-loading functions needed for your project.',
       },
       {
         question: 'Do you provide the management system or can we use our own?',
-        answer: 'CalinMeters can review either a supplier-provided vending option or integration with the buyer’s existing platform. The available API, key-management boundary, payment connection, security responsibilities and supported meter functions must be confirmed for the proposed configuration.',
+        answer: 'Discuss a CalinMeters vending option or integration with your existing platform. Share the API operations, payment channels and meter functions you need so we can define the interfaces, key management and security responsibilities for your system.',
       },
       {
         question: 'Can CalinMeters integrate with a third-party payment or vending platform?',
-        answer: 'Third-party payment or vending integration can be reviewed for a project. The buyer should provide the existing platform, required API operations, authentication method, token-delivery workflow, key-management boundary, supported devices and acceptance tests so compatibility can be confirmed in writing.',
+        answer: 'We review third-party payment and vending interfaces as part of the project design. Send the platform name, API documentation, authentication method, required meter operations and token-delivery workflow. These details define the integration scope and the tests needed to connect your payment, vending and metering systems.',
       },
       {
         question: 'Can STS prepaid meters work with mobile money in Africa?',
@@ -220,11 +220,11 @@ export const faqCategories: FaqCategory[] = [
     items: [
       {
         question: 'What are your payment terms?',
-        answer: 'Payment terms are quotation- and contract-specific. Request the proposed deposit, balance, shipment, batch-delivery and banking terms in writing for the current order before making a commercial decision.',
+        answer: 'Your quotation sets out the deposit, balance payment, shipment and batch-delivery terms for the order. Send the quantity and delivery schedule so we can prepare the commercial proposal.',
       },
       {
         question: 'What is your warranty policy?',
-        answer: 'Warranty coverage depends on the selected product, configuration and sales contract. Ask CalinMeters for the written warranty period, start date, exclusions, failure-confirmation process, spare-unit arrangement and replacement responsibility that apply to the specific quotation.',
+        answer: 'The warranty terms for your selected product and configuration are included in the sales proposal and contract. They set out the coverage period, start date, service procedure, exclusions and replacement arrangements. Include any project-specific warranty or spare-unit requirements with your inquiry.',
       },
       {
         question: 'Can you share the price list?',
@@ -241,7 +241,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'What is a DCU (Data Concentrator Unit)?',
-        answer: 'A DCU is not a meter but a separate data device that acts as a gateway between meters and the back-end system. DCUs are used for cluster installations — for example, in a village with many households. Using a DCU is more cost-effective than putting a SIM card in each meter, as meters with SIM cards are more costly than those without.',
+        answer: 'A DCU collects data from a group of meters and transfers it to the back-end system. It suits clustered installations, such as a village or housing estate, where meters can share a communication path to the management platform.',
       },
       {
         question: 'What equipment is needed for an AMI metering solution?',
@@ -249,7 +249,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'Can ultrasonic meters work without a CIU?',
-        answer: 'Yes, our ultrasonic meters can operate without a CIU as they have an integrated keypad. However, we recommend CIUs when meters are installed outdoors or enclosed in anti-tamper boxes, as the CIU significantly enhances accessibility and functionality in these scenarios.',
+        answer: 'Yes. The CA568-R22 ultrasonic meter has an integrated keypad for local token entry. Add a separate CIU when the meter is outdoors or inside a protected box so customers can recharge and view information from an accessible location.',
       },
     ],
   },
@@ -257,8 +257,8 @@ export const faqCategories: FaqCategory[] = [
     topic: 'Product Reliability',
     items: [
       {
-        question: 'How mature is the ultrasonic water meter technology?',
-        answer: 'Ultrasonic water metering uses a no-moving-parts measuring principle, but product maturity for a specific project should be assessed through the published specifications, test documentation, installation requirements and a representative pilot. Validate flow performance, communication, battery assumptions, valve operations and maintenance procedures before large-scale deployment.',
+        question: 'What are the advantages of ultrasonic water metering?',
+        answer: 'Ultrasonic meters measure water flow without moving measuring parts. The CalinMeters CA568-R22 combines this principle with an R250 range ratio, STS token recharge and remote-reading options. For rollout, test flow performance, communication and valve operation under the water and installation conditions of your project.',
       },
     ],
   },

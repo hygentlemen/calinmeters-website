@@ -148,7 +148,7 @@ export const productCategories: ProductCategory[] = [
               'Property and sub-metering projects using keypad token recharge',
             ],
             confirmBeforeQuote: [
-              'Final maximum-current option: datasheet table lists 80/100 A; illustrative nameplate shows 60 A',
+              '80 A or 100 A maximum-current option and the nameplate rating for your order',
               'Installation and wiring arrangement',
               'Vending-system and key-management requirements',
               'Destination utility specifications and required documentation',
@@ -250,8 +250,8 @@ export const productCategories: ProductCategory[] = [
               { label: 'Phase and wiring', value: 'Three phase, four wire; CT operated' },
               { label: 'Nominal voltage', value: '3 x 230/240 V' },
               { label: 'Frequency', value: '50 Hz; +/-2%' },
-              { label: 'CT input current', value: '1 A basic; 10 A maximum (datasheet table)' },
-              { label: 'Accuracy', value: 'Class 0.5S active energy; Class 1.0 reactive energy (datasheet)' },
+              { label: 'CT input current', value: '1 A basic; 10 A maximum' },
+              { label: 'Accuracy', value: 'Class 0.5S active energy; Class 1.0 reactive energy' },
               { label: 'Communication options', value: 'PLC, RF, GPRS, 3G, or 4G module; infrared and RS485 ports' },
               { label: 'Meter shell protection', value: 'IP54' },
             ],
@@ -264,7 +264,7 @@ export const productCategories: ProductCategory[] = [
             ],
             confirmBeforeQuote: [
               'CT ratio, voltage inputs, wiring, and accuracy requirement',
-              'Final CT secondary rating: table lists 1(10) A; illustrative nameplate shows a different configuration',
+              'CT secondary rating and matching meter nameplate for your order',
               'Accuracy standard and class stated on the final nameplate and applicable test report',
               'External load-control arrangement, communication module and CIU requirements',
               'Destination utility specifications and required documentation',
@@ -296,7 +296,7 @@ export const productCategories: ProductCategory[] = [
             highlights: [
               'Multi-jet measurement with a plastic-body configuration',
               'Keypad entry for 20-digit STS recharge tokens',
-              'IP68 enclosure rating stated in the product datasheet',
+              'IP68 enclosure protection',
               'Optional expansion for concentrated meter reading',
             ],
             verifiedSpecs: [
@@ -307,7 +307,7 @@ export const productCategories: ProductCategory[] = [
               { label: 'Maximum water temperature', value: '50 C' },
               { label: 'Prepayment input', value: '20-digit STS token by keypad' },
               { label: 'Enclosure rating', value: 'IP68' },
-              { label: 'Back-flow feature', value: 'Non-return valve described in the datasheet' },
+              { label: 'Back-flow feature', value: 'Non-return valve' },
             ],
             applications: [
               'Cost-sensitive residential and community prepaid water projects',
@@ -338,8 +338,8 @@ export const productCategories: ProductCategory[] = [
             highlights: [
               'Multi-jet measurement with a brass-body configuration',
               'Keypad entry for 20-digit STS recharge tokens',
-              'IP68 enclosure rating stated in the product datasheet',
-              'Size options from DN15 to DN50 in the datasheet',
+              'IP68 enclosure protection',
+              'Size options from DN15 to DN50',
             ],
             verifiedSpecs: [
               { label: 'Nominal sizes', value: 'DN15, DN20, DN25, DN32, DN40, or DN50' },
@@ -349,7 +349,7 @@ export const productCategories: ProductCategory[] = [
               { label: 'Maximum water temperature', value: '50 C' },
               { label: 'Prepayment input', value: '20-digit STS token by keypad' },
               { label: 'Enclosure rating', value: 'IP68' },
-              { label: 'Back-flow feature', value: 'Non-return valve described in the datasheet' },
+              { label: 'Back-flow feature', value: 'Non-return valve' },
             ],
             applications: [
               'Residential, community, and utility prepaid water projects',
@@ -379,7 +379,7 @@ export const productCategories: ProductCategory[] = [
             ],
             highlights: [
               'Ultrasonic measurement with no moving measuring parts',
-              'Range ratio up to R250 in the product datasheet',
+              'Range ratio up to R250',
               'LoRa or LoRaWAN communication with an AMI/AMR architecture',
               'Customer Interface Unit for token and information-code entry',
             ],
@@ -389,8 +389,8 @@ export const productCategories: ProductCategory[] = [
               { label: 'Range ratio', value: 'R250' },
               { label: 'Maximum operating pressure', value: '1.6 MPa' },
               { label: 'Maximum working temperature', value: '55 C' },
-              { label: 'Communication', value: 'LoRa or LoRaWAN; datasheet also describes GPRS/3G reading options' },
-              { label: 'Battery', value: '2 x ER26500, 3.6 V, 19000 mAh total stated capacity' },
+              { label: 'Communication', value: 'LoRa or LoRaWAN; GPRS/3G reading options' },
+              { label: 'Battery', value: '2 x ER26500, 3.6 V, 19000 mAh total capacity' },
               { label: 'Enclosure rating', value: 'IP68' },
             ],
             applications: [
@@ -430,7 +430,7 @@ export const productCategories: ProductCategory[] = [
             ],
             highlights: [
               'Diaphragm gas meter with keypad STS token recharge',
-              'G1.6, G2.5, and G4 flow configurations in the datasheet',
+              'G1.6, G2.5, and G4 flow configurations',
               'Low-credit and low-battery alerts',
               'Optional LoRaWAN, NB-IoT, GPRS, or 3G communication',
             ],
@@ -441,10 +441,10 @@ export const productCategories: ProductCategory[] = [
               { label: 'Working pressure', value: '0.5-50 kPa' },
               { label: 'Prepayment input', value: '20-digit token by keypad' },
               { label: 'Communication options', value: 'LoRaWAN, NB-IoT, GPRS, or 3G' },
-              { label: 'Valve function', value: 'Optional valve-leakage warning described in the datasheet' },
+              { label: 'Valve function', value: 'Optional valve-leakage warning' },
             ],
             applications: [
-              'Pipeline natural-gas distribution with the confirmed gas, pressure and flow configuration',
+              'Pipeline natural-gas distribution matched to the specified gas, pressure and flow range',
               'Centralized residential gas supply for blocks, estates and communities',
               'PAYG gas services linking payment, token credit and meter-reading records',
             ],

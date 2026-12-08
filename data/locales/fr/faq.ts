@@ -15,7 +15,7 @@ export const frenchFaqTranslations = [
     sourceQuestion: 'When should a project use a three-phase prepaid electricity meter?',
     question: 'Quand faut-il choisir un compteur électrique prépayé triphasé ?',
     answer:
-      "Un compteur électrique prépayé triphasé est normalement utilisé pour un raccordement commercial, industriel ou de service public alimenté en triphasé. Avant de choisir un modèle, il faut confirmer la tension nominale, le courant maximal ou le rapport de transformateur de courant, le mode de pose, la classe de précision, la couverture de communication et les exigences du marché de destination.",
+      "Choisissez un compteur triphasé pour un raccordement commercial, industriel ou de service public alimenté en trois phases. Adaptez la tension et le courant au raccordement, ou précisez le rapport des transformateurs de courant pour un comptage indirect. Sélectionnez ensuite le mode de pose, la classe de précision et la communication demandés par le service public.",
   },
   {
     sourceQuestion: 'What is the difference between the CA368 GPRS and standalone STS models?',
@@ -33,7 +33,7 @@ export const frenchFaqTranslations = [
     sourceQuestion: 'Does a prepaid meter have to come with a SIM card?',
     question: 'Un compteur prépayé doit-il utiliser une carte SIM ?',
     answer:
-      "Non. Un compteur STS à clavier peut accepter un jeton valide à 20 chiffres sans carte SIM ni connexion Internet permanente au compteur. La relève à distance peut utiliser un réseau cellulaire, LoRaWAN ou une autre option prise en charge. La génération des jetons et les services de paiement ont leurs propres besoins de connexion, à confirmer séparément de la saisie locale du jeton.",
+      "Un compteur STS autonome à clavier accepte les jetons valides à 20 chiffres sans carte SIM. Choisissez un module cellulaire avec SIM pour une connexion distante directe, ou LoRaWAN avec des passerelles partagées. La plateforme de vente et de paiement utilise sa propre connexion pour émettre et transmettre le crédit.",
   },
   {
     sourceQuestion: 'How does a token based prepaid meter work?',
@@ -45,7 +45,7 @@ export const frenchFaqTranslations = [
     sourceQuestion: 'What is an STS prepaid water meter?',
     question: "Qu'est-ce qu'un compteur d'eau prépayé STS ?",
     answer:
-      "Un compteur d'eau prépayé STS utilise un jeton enregistré à 20 chiffres pour charger le crédit d'eau acheté. Le client saisit le jeton sur le clavier du compteur ou sur une unité d'interface client, puis le compteur applique ce crédit selon les règles configurées de vanne et de tarification. LoRaWAN ou une autre option prise en charge peut ajouter la relève à distance, mais le jeton STS et le réseau de communication remplissent des rôles distincts.",
+      "Un compteur d'eau prépayé STS charge le crédit acheté à partir d’un jeton sécurisé à 20 chiffres. Le client saisit le jeton sur le clavier du compteur ou sur une CIU. Le compteur gère ensuite le crédit selon les règles de vanne et de tarification configurées. Ajoutez LoRaWAN ou une autre communication prise en charge pour la relève à distance.",
   },
   {
     sourceQuestion: 'What is the difference between brass and plastic water meters?',
@@ -57,7 +57,7 @@ export const frenchFaqTranslations = [
     sourceQuestion: 'What is the difference between multi-jet and ultrasonic prepaid water meters?',
     question: "Quelle est la différence entre un compteur d'eau multijet et ultrasonique ?",
     answer:
-      "Un compteur multijet utilise un mécanisme de mesure mécanique et est souvent retenu pour son principe connu et son coût initial plus faible. Un corps en plastique convient aux installations standard sensibles au coût, tandis qu'un corps en laiton fournit une enveloppe métallique. Un compteur ultrasonique ne comporte pas de pièce mobile de mesure. Dans tous les cas, il faut confirmer le débit, la qualité de l'eau, la pose, la communication, la batterie et les exigences de destination.",
+      "Les compteurs multijets utilisent un mécanisme de mesure mécanique. La gamme CA568-R01 propose des corps en plastique DN15-DN25 et en laiton jusqu’au DN50, en configurations R80 ou R100. Le CA568-R22 ultrasonique mesure sans pièce mobile avec un rapport de plage R250. Choisissez le diamètre et le principe de mesure selon le débit, les conditions de l’eau et la maintenance, puis sélectionnez la communication et l’interface client.",
   },
   {
     sourceQuestion: 'What information is needed for a LoRaWAN smart water meter quotation?',
@@ -69,23 +69,23 @@ export const frenchFaqTranslations = [
     sourceQuestion: 'How should a utility plan LoRaWAN coverage for smart water meters?',
     question: "Comment planifier la couverture LoRaWAN des compteurs d'eau ?",
     answer:
-      "Commencez par une étude de site et un pilote au lieu de vous fier uniquement à une distance maximale annoncée. Les matériaux des bâtiments, le relief, les regards de compteur, la hauteur de pose, les emplacements enterrés, les interférences, la position des passerelles et la liaison de collecte influencent la couverture réelle. Testez des emplacements représentatifs avant de fixer le nombre de passerelles et le plan de déploiement.",
+      "Étudiez les emplacements des compteurs et positionnez les passerelles selon les bâtiments, le relief, les regards, les installations enterrées, les interférences et la liaison de collecte. Testez des emplacements représentatifs pendant un pilote pour fixer le nombre de passerelles et le plan de déploiement.",
   },
   {
     sourceQuestion: 'Can ultrasonic meters work without a CIU?',
     question: "Un compteur d'eau ultrasonique peut-il fonctionner sans CIU ?",
     answer:
-      "Le modèle ultrasonique peut fonctionner sans CIU puisqu'il possède un clavier intégré. Une CIU peut toutefois faciliter l'accès lorsque le compteur est installé à l'extérieur ou dans un coffret protégé. La configuration finale doit préciser le lieu de pose et le mode d'accès du client.",
+      "Oui. Le CA568-R22 ultrasonique possède un clavier intégré pour saisir les jetons. Ajoutez une CIU séparée lorsque le compteur est à l’extérieur ou dans un coffret protégé afin que le client puisse recharger et consulter les informations depuis un endroit accessible.",
   },
   {
     "sourceQuestion": "What should I specify for a ceramic-valve prepaid water meter?",
     "question": "Que préciser pour un compteur d’eau prépayé avec vanne en céramique ?",
-    "answer": "Précisez le matériau de la vanne, le diamètre, la pression, les conditions de l’eau, les règles de crédit et les essais d’acceptation. Les fiches CA568-R01 multijets décrivent un clapet anti-retour sans préciser un matériau céramique. Le clapet empêche le retour d’eau ; la coupure liée au crédit remplit une autre fonction. Demandez une confirmation écrite et les documents de la configuration proposée."
+    "answer": "Indiquez le matériau de vanne demandé, le diamètre, la pression, les conditions de l’eau et les règles de crédit. La gamme multijet CA568-R01 comporte un clapet anti-retour. Précisez séparément le matériau de la vanne de coupure liée au crédit, notamment la céramique lorsqu’elle est requise, pour définir la configuration du devis."
   },
   {
     "sourceQuestion": "Can a split or standalone prepaid water meter work without continuous internet?",
     "question": "Un compteur d’eau prépayé autonome ou à clavier séparé nécessite-t-il Internet en permanence ?",
-    "answer": "La saisie locale d’un jeton STS valide ne nécessite pas de connexion Internet permanente au compteur. Une configuration à clavier séparé place la CIU à distance du compteur ; le fonctionnement autonome ne définit pas la plateforme de paiement. Confirmez séparément la liaison compteur-CIU, la connexion nécessaire à la vente de crédit et aux paiements, ainsi que le réseau de relève distante."
+    "answer": "Non. Le compteur accepte un jeton STS valide localement, au clavier ou par CIU, même hors ligne. Une installation séparée place la CIU dans un endroit accessible et la relie au compteur par la liaison locale choisie. Prévoyez la connexion de la vente de crédit et des paiements, puis ajoutez un réseau de relève distante selon les besoins de l’exploitant."
   },
   {
     "sourceQuestion": "How should water-meter valve and credit exceptions be reconciled?",

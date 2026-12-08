@@ -17,24 +17,24 @@ const keypadFeatures: MeterFeature[] = [
   {
     number: 1,
     title: 'Meter display',
-    description: 'Read the information returned by the meter. The display sequence and available readings depend on its configuration.',
+    description: 'View meter readings and status messages. Use your model’s guide to find each display item.',
   },
   {
     number: 2,
     title: 'Built-in keypad',
-    description: 'Enter the STS token issued for this meter and check its response. A separate CIU is a configuration option, not the same part as this keypad.',
+    description: 'Enter the STS token issued for this meter and check its response. A compatible separate CIU is available as a configuration option.',
   },
   {
     number: 3,
     title: 'Terminal cover',
-    description: 'The lower cover protects the wiring area. Keep covers and seals intact; electrical installation and access belong to a qualified installer.',
+    description: 'Protects the wiring area. Keep covers and seals intact; leave electrical installation and terminal access to a qualified installer.',
   },
 ];
 
 const moduleFeature: MeterFeature = {
   number: 4,
   title: 'Communication-module compartment',
-  description: 'The upper compartment houses the selected communication module. Confirm the fitted module and network requirements for the ordered configuration.',
+  description: 'Houses the fitted communication module. Match its network requirements to your installation.',
 };
 
 /** Product identities, specifications and document links remain in data/products.ts. */
