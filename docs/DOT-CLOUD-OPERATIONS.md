@@ -1,5 +1,23 @@
 # Dot and Codex Cloud operating agreement
 
+## Current operating state — December 8, 2026
+
+The owner designated the work computer as the primary operations and private-source verification terminal during the workstation handoff. Desktop Codex can inspect the local knowledge base, implement changes, run tests and carry out specifically authorized releases. The older cloud-only wording below records the November arrangement and must not block authorized desktop work. Private source files and credentials do not automatically transfer to a cloud task.
+
+The published repository cloud environment remains available for explicitly delegated technical work. Dot can coordinate findings and follow-through when engaged. A ChatGPT scheduled review that reads artifacts is distinct from a Codex Cloud task that actually checks out the repository and runs its build. The unattended scheduled result → Dot wake-up → technical task path still has no accepted end-to-end receipt.
+
+Actual readback on December 8:
+
+- Actions collection remains active: [run 47985827009](https://github.com/hygentlemen/calinmeters-website/actions/runs/47985827009) completed with the December 6 complete-week raw file in its real artifact.
+- The sole Tuesday 16:00 cloud review remains active and completed its December 8 review on [weekly issue #58](https://github.com/hygentlemen/calinmeters-website/issues/58#issuecomment-7510362689).
+- Daily inspection `6aedeaba50448190b6c55bf21c693d3a` is **paused**, last run December 3. This inspection was not resumed by the December 8 content release, and no desktop replacement website schedule was found.
+- The repository-inheritance test remains paused. Environment selection metadata alone does not prove successful scheduled repository execution.
+- No schedules, task owners, account permissions or notification routes were changed by this readback. Continue to require concrete authorization for such changes. A particular content release is not standing authorization for unattended future releases.
+
+Use current saved-task state, actual runs and source windows over historical status claims. Preserve the existing single weekly report and deduplicate findings by repository + route/component + symptom.
+
+## Historical agreement and acceptance receipts
+
 Effective November 6, 2026, under the owner's request to implement the [shared division of responsibilities](https://chatgpt.com/share/6aede582-8b98-83ea-a33a-2c4b432d3f6b). Scope is only `hygentlemen/calinmeters-website` and `https://calinmeters.com/`. Other Dot responsibilities are independent.
 
 ## Responsibility and cadence
