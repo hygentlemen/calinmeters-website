@@ -1,4 +1,5 @@
 export interface SolutionSection {
+  id?: string;
   title: string;
   intro?: string;
   items: Array<{ title: string; text: string }>;
@@ -75,7 +76,7 @@ export const solutionPages: Record<string, SolutionPageData> = {
   'oem-skd-ckd-meter-manufacturing': {
     slug: 'oem-skd-ckd-meter-manufacturing',
     title: 'OEM, SKD and CKD Meter Manufacturing Cooperation',
-    description: 'OEM, SKD and CKD cooperation for local meter manufacturers: supply scope, configuration, assembly planning, test responsibilities and technical support from CalinMeters.',
+    description: 'Plan OEM, SKD and CKD meter cooperation with CalinMeters: supply scope, factory quality-flow overview, PCBA and finished-meter checks, and model-specific test responsibilities.',
     eyebrow: 'For local meter factories and manufacturing partners',
     h1: 'Build your metering business with OEM, SKD and CKD cooperation',
     answer: 'Shenzhen Calinmeter Co., Ltd. offers established manufacturing cooperation for prepaid metering, including complete OEM products, SKD assemblies and CKD component supply. We work with partners on the product configuration, assembly boundary and production handover needed for their local operation.',
@@ -109,6 +110,28 @@ export const solutionPages: Record<string, SolutionPageData> = {
           { title: '2. Check incoming items and assemble', text: 'Define component and assembly acceptance checks, then document the local assembly sequence, workmanship criteria and traceability. Train the operators for the agreed operations.' },
           { title: '3. Verify metrology and functions', text: 'Set calibration and accuracy-test conditions appropriate to the meter and service. Check display, inputs/outputs, credit functions, communications and configured load-control or valve behaviour using the applicable model procedures.' },
           { title: '4. Review compliance and release the batch', text: 'Separate routine production checks from type testing and protocol certification. Confirm the applicable certificate/model/firmware scope, resolve nonconformities and retain the agreed inspection records before release.' },
+        ],
+      },
+      {
+        id: 'factory-quality-flow',
+        title: 'Meter manufacturing quality flow: from order review to dispatch',
+        intro: 'The company quality-flow display shows incoming checks, PCBA inspection, meter calibration and testing, aging, reinspection and finished-product release. This overview is based on factory boards supplied in December 2026. Confirm current procedures, inspection scope and test conditions for your chosen model with our engineering team.',
+        items: [
+          { title: '1. Review the order and plan production', text: 'The displayed process starts with order review and a production order, then branches into material purchase requisitions and production scheduling. For OEM, SKD or CKD cooperation, agree the model, configuration, supply boundary and inspection responsibilities before production.' },
+          { title: '2. Check incoming materials', text: 'Incoming quality control (IQC) sits between receipt and release to the warehouse. Accepted materials are issued against the production order; nonconforming incoming items follow the return-to-supplier path. Confirm which checks and records apply to the components in your supply scope.' },
+          { title: '3. Review the assembled circuit board', text: 'The quality-flow display places surface mount technology (SMT), through-hole component insertion and soldering, inspection and PCBA packaging before a PCBA outgoing quality control (OQC) gate. Accepted boards proceed to finished-meter assembly; rejected batches return for rework.' },
+          { title: '4. Calibrate, test, age and reinspect', text: 'After finished-meter assembly, the displayed sequence is meter calibration and testing, aging, reinspection, packaging and warehouse entry. Agree the applicable test methods, limits and aging conditions for the model; the flow alone does not specify temperature, load or duration.' },
+          { title: '5. Apply the finished-product release gate', text: 'A second OQC gate appears after finished-product warehouse entry and before dispatch. This is separate from the earlier PCBA check. The display routes nonconforming finished-product batches to rework; shipping notification and quality release are distinct steps.' },
+          { title: '6. Include feedback and production support', text: 'The displayed flow connects shipment to customer feedback and satisfaction. Supporting activities include new-product introduction, process improvement, technical support, equipment maintenance and personnel training. Agree how batch questions and corrective actions will be recorded for your project.' },
+        ],
+      },
+      {
+        id: 'factory-visit',
+        title: 'Prepare a useful factory visit',
+        intro: 'Bring the target model, intended supply format and the questions you need to resolve. Review the actual work instructions and sample records alongside the process overview.',
+        items: [
+          { title: 'Workshop entry and ESD precautions', text: 'The visitor display shows a changing area, antistatic garments and footwear, an air-shower cycle and workshop entry. Follow the host’s current site instructions for electrostatic discharge (ESD) and dust precautions. Visitor arrangements do not establish a cleanroom classification.' },
+          { title: 'Ask for evidence for your configuration', text: 'Review the current model process, incoming and outgoing inspection criteria, calibration and functional-test records, aging conditions, and the handling of rework. Confirm any sampling plan and the division of work between CalinMeters and your local assembly team.' },
         ],
       },
     ],

@@ -8,6 +8,8 @@ import { productPath } from '@/lib/site';
 import { Breadcrumbs } from '@/components/catalog/Breadcrumbs';
 import { InquiryCta } from '@/components/catalog/InquiryCta';
 import { ProductPdfLink } from '@/components/catalog/ProductPdfLink';
+import { MeterStructureGuide } from '@/components/guides/MeterStructureGuide';
+import { PracticalGuideLinks } from '@/components/guides/PracticalGuideLinks';
 
 interface CategoryAuthorityPageProps {
   seo: CategorySeoPage;
@@ -285,6 +287,12 @@ export function CategoryAuthorityPage({
           </ul>
         </aside>
       </section>
+
+      {!isFrench && seo.slug === 'sts-prepaid-electricity-meter' && <>
+        <MeterStructureGuide />
+        <PracticalGuideLinks guides={['gprs']} />
+      </>}
+      {!isFrench && seo.slug === 'sts-prepaid-water-meter' && <PracticalGuideLinks guides={['troubleshooting']} />}
 
       <section className="border-y border-slate-200 bg-slate-50 py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

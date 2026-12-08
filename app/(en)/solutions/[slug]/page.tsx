@@ -50,7 +50,7 @@ export default function SolutionPage({ params }: { params: { slug: string } }) {
       </section>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ServiceSupport />
-        {page.sections.map(section => <section key={section.title} className="border-t border-slate-200 py-14">
+        {page.sections.map(section => <section key={section.title} id={section.id} className="scroll-mt-24 border-t border-slate-200 py-14">
           <h2 className="max-w-4xl text-3xl font-bold text-slate-950">{section.title}</h2>
           {section.intro && <p className="mt-4 max-w-4xl leading-7 text-slate-600">{section.intro}</p>}
           <div className="mt-8 grid gap-6 md:grid-cols-2">{section.items.map(item => <article key={item.title} className="rounded-xl border border-slate-200 bg-slate-50 p-6">
