@@ -27,7 +27,7 @@ function MeterFeatureMap({ structure, model }: { structure: MeterStructure; mode
     >
       <title id={`${prefix}-title`}>{`${model} external feature map`}</title>
       <desc id={`${prefix}-description`}>
-        {`Simplified front layout: 1 meter display, 2 keypad, 3 lower terminal cover${structure.modular ? ', 4 upper communication-module compartment' : ''}. The numbered text below explains each part. This is not a wiring drawing.`}
+        {`Simplified front layout: 1 meter display, 2 keypad, 3 lower terminal cover${structure.modular ? ', 4 upper communication-module compartment' : ''}. Part descriptions follow below. Not a wiring diagram.`}
       </desc>
       <rect x={left} y="22" width={width} height="334" rx="22" fill="white" stroke="#94a3b8" strokeWidth="2" />
       {structure.modular && (
@@ -85,9 +85,9 @@ export function MeterStructureGuide({ productId }: { productId?: string }) {
     <section id="meter-structure" aria-labelledby="meter-structure-heading" className="scroll-mt-24 border-y border-slate-200 bg-slate-50 py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary-700">Meter and customer interface</p>
-        <h2 id="meter-structure-heading" className="mt-3 text-3xl font-bold tracking-tight text-slate-950">Know the parts. Confirm the exact model.</h2>
+        <h2 id="meter-structure-heading" className="mt-3 text-3xl font-bold tracking-tight text-slate-950">Find your meter’s key parts</h2>
         <p className="mt-4 max-w-3xl leading-7 text-slate-600">
-          CA168 and CA368 identify product families. Use the full model reference, the fitted communication option and the supplied CIU configuration when comparing a sample with your order.
+          Find the display, keypad and terminal cover, plus the communication-module compartment on modular models. Match the full model number and communication option to your order.
         </p>
 
         <div className={`mt-8 grid gap-6 ${productId ? '' : 'xl:grid-cols-2'}`}>
@@ -103,7 +103,7 @@ export function MeterStructureGuide({ productId }: { productId?: string }) {
                 <div className={productId ? 'grid gap-4 p-6 md:grid-cols-[0.9fr_1.1fr] md:items-center' : 'p-6'}>
                   <figure>
                     <MeterFeatureMap structure={structure} model={product.model} />
-                    <figcaption className="mt-2 text-center text-xs leading-5 text-slate-500">Simplified feature map. Not to scale or a wiring diagram.</figcaption>
+                    <figcaption className="mt-2 text-center text-xs leading-5 text-slate-500">Part locations only; not to scale or for wiring.</figcaption>
                   </figure>
                   <ol className={productId ? 'space-y-5' : 'mt-6 space-y-5'}>
                     {structure.features.map(feature => (
@@ -130,15 +130,15 @@ export function MeterStructureGuide({ productId }: { productId?: string }) {
           <aside className="flex flex-col gap-5 rounded-2xl border border-primary-100 bg-white p-6 sm:flex-row sm:items-center">
             <CiuFeatureMap />
             <div>
-              <h3 className="text-xl font-bold text-slate-950">If a separate CIU is supplied</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600">The Customer Interface Unit gives the user a separate display and keypad. Its link to the meter is distinct from the meter’s connection to a remote management system.</p>
-              <p className="mt-3 text-sm leading-7 text-slate-600">Confirm the CIU model, power supply and communication method with the meter configuration. A similar-looking CIU does not establish compatibility.</p>
+              <h3 className="text-xl font-bold text-slate-950">The separate CIU</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-600">A Customer Interface Unit provides a separate display and keypad linked to the meter. Where fitted, the meter uses another communication link for remote management.</p>
+              <p className="mt-3 text-sm leading-7 text-slate-600">Choose a CIU with the model, power supply and communication method specified for your meter.</p>
               <p className="mt-3 text-xs leading-5 text-slate-500">CIU illustration only; enclosure and connections vary.</p>
             </div>
           </aside>
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
             <h3 className="text-xl font-bold text-slate-950">Match the full model reference</h3>
-            <p className="mt-3 text-sm leading-7 text-slate-600">These references match the published product pages and their linked specification sheets. Confirm hardware, firmware and ordered options when reviewing a sample.</p>
+            <p className="mt-3 text-sm leading-7 text-slate-600">Compare the model references below, then open a product page for specifications and options. Include the hardware and firmware versions when reviewing a sample.</p>
             <dl className="mt-5 divide-y divide-slate-100">
               {meterStructures.map(structure => {
                 const product = getProductById(structure.productId)?.product;

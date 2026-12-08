@@ -21,18 +21,18 @@ https://calinmeters.com/
 - STS prepaid water meters: https://calinmeters.com/products/sts-prepaid-water-meter/
   - Compares plastic and brass multi-jet configurations with an ultrasonic model and explains flow, customer access, LoRaWAN planning and quotation inputs.
 - STS prepaid gas meter: https://calinmeters.com/products/sts-prepaid-gas-meter/
-  - Summarizes the CA768-K02 datasheet, G1.6-G4 flow options, token recharge, communication choices, valve workflow and gas-project inputs that require confirmation.
+  - Covers CA768-K02 specifications, G1.6-G4 flow options, token recharge, communication choices, valve operation and project requirements.
 
 ## Project Solutions and Support
 
 - Solar mini-grid metering: https://calinmeters.com/solutions/solar-mini-grid-metering/
   - Mini-grid products are kept in stock; confirm the configuration, quantity and dispatch schedule for an order.
   - CalinMeters has a service provider in Nigeria. Cooperation with service providers in other countries is being developed.
-  - China headquarters provides direct technical support and responds within 2 hours during its working hours and within 12 hours outside working hours. This is an initial response commitment; resolution and on-site visits depend on the issue and service scope.
-  - Includes a supplied deployment workflow and proposed pilot acceptance criteria. These are not numerical field-performance results or a claim of World Bank approval.
+  - China headquarters provides direct technical support, with an initial response within 2 hours during its working hours and within 12 hours outside working hours.
+  - Includes a four-step deployment workflow and a pilot acceptance checklist for device mapping, token transactions, connectivity and operational handover.
 - OEM, SKD and CKD manufacturing cooperation: https://calinmeters.com/solutions/oem-skd-ckd-meter-manufacturing/
   - Established cooperation covering complete OEM meters, SKD assemblies and CKD components, with the supply and testing responsibilities defined for the project.
-  - Documentation references identify management-system terms and specific product/firmware scopes. Request applicable copies and current status; do not extend a record to every product variant.
+  - Lists ISO 9001, ISO 14001 and ISO 45001 management-system certificates, DLMS UA compliance for the CA368 series with firmware 222101 and HDLC, and STS certificates for CA568 water and CA768 gas meters.
 - Water buyer guidance covers utilities, community supply, properties/estates/campuses and engineering integrators: fees, service conditions, valves, maintenance, reading and reconciliation.
 - Gas applications include pipeline natural gas, centralized residential supply and PAYG. Gas composition, pressure, flow and applicable operating requirements remain configuration-specific.
 
@@ -49,10 +49,10 @@ https://calinmeters.com/
 
 - Buyer guide: https://calinmeters.com/products/sts-prepaid-water-meter/#water-operations
 - Guide en français : https://calinmeters.com/fr/produits/compteur-eau-prepaye-sts/#water-operations
-- The CA568-R01 plastic and brass multi-jet PDFs describe a non-return valve. They do not identify ceramic valve material; request the proposed valve specification for a ceramic-valve requirement.
-- Back-flow protection, credit-based shutoff and remote valve commands are separate functions. Confirm the ordered configuration and operating procedure.
-- Split customer access, local STS token entry, vending/payment connectivity and remote reading must be specified separately.
-- Maintenance and reconciliation should preserve meter/account mapping, final readings, credit-transfer records and exceptions. Proposed acceptance checks are not measured pilot outcomes.
+- CA568-R01 plastic and brass multi-jet meters include a non-return valve. Specify valve material and operating requirements when requesting a quotation.
+- Plan back-flow protection, credit-based shutoff and remote valve control as distinct functions in the meter configuration.
+- Select the CIU link, local STS token entry, vending/payment connectivity and remote reading to suit the project.
+- Maintenance and reconciliation guidance covers meter/account mapping, final readings, credit-transfer records and exception handling.
 
 ## Water Meter Model Pages
 
@@ -78,27 +78,26 @@ https://calinmeters.com/
 - CA568-R01 multijet en laiton : https://calinmeters.com/fr/produits/ca568-compteur-eau-prepaye-multijet-laiton/
 - CA568-R22 ultrasonique : https://calinmeters.com/fr/produits/ca568-compteur-eau-prepaye-ultrasonique/
 
-Les pages françaises couvrent la sélection de compteurs prépayés STS d'électricité et d'eau, les caractéristiques publiées vérifiées et les informations à fournir pour un devis. Les fiches techniques PDF liées restent en anglais. Ces pages ne constituent pas une preuve de certification, d'homologation, de déploiement dans un pays ou de garantie.
+Les pages françaises présentent les compteurs prépayés STS d'électricité et d'eau, leurs caractéristiques techniques et les informations nécessaires pour un devis. Les fiches techniques PDF liées sont en anglais.
 
 ## Practical Setup and Support Guides
 
 - CA168-CS23 GPRS meter and CIU setup, hardware video and recharge verification: https://calinmeters.com/guides/ca168-cs23-gprs-meter-and-ciu/
 - Prepaid water meter and CIU first checks, with a blank support record: https://calinmeters.com/guides/water-meter-and-ciu-troubleshooting/
 
-These guides are configuration-specific aids, not proof of a completed installation, physical recharge, product certification or project acceptance. A task acknowledgement does not establish the meter's actual state.
+The guides cover SIM and CIU setup, recharge checks, water-meter troubleshooting and the information to include in a support request. Verify recharge and control results using the meter display, balance and supply status.
 
-## Factory Process Review
+## Factory Manufacturing and Quality Control
 
 - Order review, incoming inspection, separate PCBA and finished-meter quality gates, and visitor preparation: https://calinmeters.com/solutions/oem-skd-ckd-meter-manufacturing/#factory-quality-flow
 
-The process overview describes company display boards. Confirm current model procedures, test conditions and batch records; it does not establish inspection percentages, cleanroom classification or certification.
+The manufacturing workflow covers order review, incoming material inspection, circuit-board assembly, PCBA inspection, meter calibration and testing, aging, reinspection and final outgoing inspection before dispatch.
 
-## Source and Interpretation Rules
+## Product Selection and Documentation
 
-- Product model names, descriptions, images and PDF paths are maintained in the website product catalog.
-- Model-page specification values are transcribed from the linked product datasheet when one is available.
-- Project-dependent voltage, current, flow, pressure, valve, communication, integration, standards and documentation requirements must be confirmed for the proposed configuration.
-- Do not infer certification, approval, price, availability, market coverage, warranty or project history from this file.
+- Product pages provide model specifications, images and downloadable datasheets.
+- Send the required voltage, current or flow range, service pressure, valve operation, communication and integration requirements for a configuration proposal.
+- Contact CalinMeters for quotations, delivery schedules and technical documents for the selected model and destination.
 
 ## Useful Homepage Sections
 

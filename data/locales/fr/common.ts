@@ -19,10 +19,10 @@ export const frCommon: CommonMessages = {
     whatsappUs: 'Contacter par WhatsApp',
   },
   catalog: {
-    verifiedSpecifications: 'Caractéristiques vérifiées',
+    verifiedSpecifications: 'Caractéristiques techniques',
     highlights: 'Points clés',
     applications: 'Applications',
-    confirmBeforeQuote: 'À confirmer avant le devis',
+    confirmBeforeQuote: 'Configuration pour votre devis',
     relatedModels: 'Modèles associés',
     model: 'Modèle',
     home: 'Accueil',

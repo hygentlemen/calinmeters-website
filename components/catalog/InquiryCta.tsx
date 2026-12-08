@@ -41,7 +41,7 @@ export function InquiryCta({
             {isFrench ? 'Demande de projet' : 'Project inquiry'}
           </p>
           <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
-            {isFrench ? `Étudier ${topic}` : `Discuss ${topic}`}
+            {isFrench ? 'Parlons de votre projet' : 'Discuss your metering project'}
           </h2>
           <p className="mt-3 max-w-3xl leading-7 text-slate-200">{description}</p>
         </div>

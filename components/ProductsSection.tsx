@@ -62,7 +62,7 @@ const projectSelectionGuides = [
     title: 'Smart metering solution for utilities',
     bestFit: 'AMI solution with meters, CIUs, DCUs, LoRaWAN gateways, and vending software',
     answer:
-      'A smart metering solution for utilities should be planned as a system, not only as individual meters. Shenzhen Calinmeter Co., Ltd. combines STS prepaid meters, CIUs, DCUs, LoRaWAN gateways, and API-ready vending support for utility projects.',
+      'Shenzhen Calinmeter Co., Ltd. combines STS prepaid meters, CIUs, DCUs, LoRaWAN gateways, and API-ready vending support into a metering system for utility projects.',
     details: [
       'Use CIUs when customers need indoor token entry and balance checking.',
       'Use DCUs or LoRaWAN gateways when many meters should report through shared network equipment.',
@@ -367,7 +367,7 @@ function CategoryOverviewCard({
         <div className="flex flex-1 flex-col p-5 pb-3">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h3 className="text-xl font-bold text-slate-950">{category.name}</h3>
-            <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{productCount} items</span>
+            <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{productCount} {productCount === 1 ? 'item' : 'items'}</span>
           </div>
           <p className="text-sm leading-6 text-slate-600">{category.description}</p>
           {summary && <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-primary-700">{summary}</p>}
@@ -416,7 +416,7 @@ function ProductDetailSection({ category }: { category: ProductCategory }) {
           </div>
         </div>
         <div className="rounded-md bg-slate-100 px-4 py-3 text-sm leading-6 text-slate-600">
-          Browse focused product groups below. Download links are available on products with published specifications.
+          Compare the models below and use the specification links for electrical, hydraulic and installation details.
         </div>
       </div>
 

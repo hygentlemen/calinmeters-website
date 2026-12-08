@@ -12,7 +12,7 @@ export const frenchHome = {
     eyebrow: 'Gamme de produits',
     title: 'Choisissez la famille de compteurs adaptée au projet',
     description:
-      'Comparez les caractéristiques publiées, puis confirmez les conditions de raccordement, de communication et d’exploitation avant de demander un devis.',
+      'Comparez les caractéristiques techniques, le raccordement, les options de communication et le mode d’exploitation pour choisir votre compteur.',
     electricity: {
       title: 'Compteurs électriques prépayés STS',
       description:
@@ -22,7 +22,7 @@ export const frenchHome = {
     water: {
       title: "Compteurs d'eau prépayés STS",
       description:
-        'Modèles multijets en plastique ou en laiton et modèle ultrasonique, avec caractéristiques hydrauliques publiées à comparer.',
+        'Comparez les modèles multijets en plastique ou en laiton et le modèle ultrasonique selon le diamètre, le débit et les conditions d’installation.',
       href: '/fr/produits/compteur-eau-prepaye-sts/',
     },
   },
@@ -49,9 +49,9 @@ export const frenchHome = {
     ],
   },
   trust: {
-    eyebrow: 'Une sélection fondée sur les faits',
-    title: 'Des pages produit reliées aux données techniques disponibles',
+    eyebrow: 'CalinMeters à vos côtés',
+    title: 'Des compteurs et un accompagnement technique pour votre projet',
     description:
-      'Les valeurs affichées en français sont contrôlées par rapport aux caractéristiques anglaises publiées. Les choix définitifs restent à confirmer par écrit pour la configuration proposée.',
+      'Nous accompagnons les distributeurs et intégrateurs dans le choix du compteur, de l’interface client et de la communication. Ensemble, nous préparons la configuration et les exigences de déploiement de votre projet.',
   },
 } as const;

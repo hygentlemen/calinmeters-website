@@ -11,36 +11,36 @@ import { buyerGuides } from '@/data/buyer-guides';
 
 const path = buyerGuides.gprs.href;
 const title = 'CA168-CS23 GPRS Meter and CIU Setup Guide';
-const description = 'Locate the CA168-CS23 SIM module, power the demonstrated CIU, check the data connection and verify token recharge using the correct meter and configuration.';
+const description = 'Set up the CA168-CS23 SIM module, power the matching CIU, check the data connection and confirm the meter balance after a token recharge.';
 const product = getProductById('ca168-gprs')!.product;
 const productHref = `/products/${product.slug}/`;
 const steps = [
   {
     id: 'sim-module', number: '01', title: 'Prepare and install the SIM module',
-    intro: 'This step belongs to a qualified installer. Isolate the electricity supply before opening the communication-module compartment; keep the module and SIM dry.',
+    intro: 'Have a qualified installer isolate the electricity supply before opening the communication-module compartment. Keep the module and SIM dry.',
     points: [
-      'On the demonstrated configuration, the communication module is under the upper cover. Remove the cover and lift out the module carefully, protecting its connector.',
-      'Find the SIM slot on the side of the module. Follow the markings on the actual module for card orientation and fit; do not force it or assume that every module uses the same SIM format.',
+      'The CA168-CS23 module shown here sits under the upper cover. Remove the cover and lift out the module carefully, protecting its connector.',
+      'Find the SIM slot on the side of the module. Check the SIM size and orientation marked on the module, and insert the card without force.',
       'Seat the module securely and refit the cover before the installer restores power. Leave terminal covers and seals to the authorized installation procedure.',
     ],
   },
   {
-    id: 'connection', number: '02', title: 'Check the connection separately from the CIU',
-    intro: 'The meter-to-platform data connection and the CIU-to-meter link have different jobs. Confirm both for the equipment supplied to your project.',
+    id: 'connection', number: '02', title: 'Check the meter connection',
+    intro: 'Check both links: the cellular connection sends meter data to the platform, while the CIU communicates with the meter locally.',
     points: [
       'The fitted cellular module needs a compatible network, coverage and an active data service. Agree responsibility for the SIM, data allowance and communication settings with the operator or installer.',
-      'In the applicable CALIN HES interface, check the intended meter under GPRS Online Status and note the time of the status or last reading. A stale reading is not evidence of a current connection.',
-      'If the meter is offline, check data service, coverage and the approved settings before relying on remote reading or token delivery. A powered CIU alone does not establish a cellular connection.',
-      'For an authorized reading task, inspect the final task result and its timestamp. Keep a queued task, a returned reading and the observation at the physical meter separate.',
+      'In CALIN HES versions with GPRS Online Status, find the intended meter and check its status and latest reading timestamp.',
+      'If the meter is offline, have the operator or installer check data service, coverage and communication settings before using remote reading or token delivery.',
+      'For a reading task, check the final result and timestamp, then compare the returned reading with the meter display.',
     ],
   },
   {
-    id: 'ciu-power', number: '03', title: 'Power the demonstrated CIU',
-    intro: 'The CIU shown in the video uses two AAA batteries or USB Type-C operating power. These instructions apply to that CIU configuration; check the supplied unit and its rated power requirements.',
+    id: 'ciu-power', number: '03', title: 'Power the CIU shown in the video',
+    intro: 'This CIU uses two AAA batteries or USB Type-C power. Match your CIU model and power rating to its supplied instructions.',
     points: [
       'For battery power, open the user-accessible rear battery cover, insert two AAA batteries following the marked polarity, and refit the cover.',
-      'For USB power, connect the Type-C cable and the supplied compatible adapter. A compatible USB power bank is another power source for the demonstrated unit.',
-      'The Type-C connection powers this CIU; it does not charge an internal battery. Do not apply this assumption to a different CIU without checking its instructions.',
+      'For USB power, connect the Type-C cable to the supplied compatible adapter or a compatible USB power bank.',
+      'Type-C supplies operating power to this CIU; it does not charge an internal battery.',
       'Keep the CIU powered while entering a token and confirm that it is configured to communicate with the intended meter.',
     ],
   },
@@ -56,11 +56,11 @@ const steps = [
   },
   {
     id: 'verify-result', number: '05', title: 'Verify the actual recharge result',
-    intro: 'A vending receipt and a remote task are intermediate records. Neither alone confirms that credit has reached the physical meter.',
+    intro: 'Finish each recharge by checking the response and balance at the meter.',
     points: [
-      'For remote delivery, check the token task’s final result. A pending or Stand By task is not confirmed delivery; an offline meter may still be waiting for communication.',
+      'For remote delivery, check the token task’s final result. Pending or Stand By means the task is still waiting; check connectivity if the meter is offline.',
       'Compare the intended meter, transaction reference, issued units and local balance before and after, allowing for consumption and configured deductions during the interval.',
-      'Record the times and units with the result. If the platform and local meter disagree, preserve the evidence and involve the project technician rather than treating missing data as zero.',
+      'Record the times, units and result. If the platform and meter disagree, save both readings and contact the project technician. Mark missing readings as unknown.',
     ],
   },
 ];
@@ -90,10 +90,10 @@ export default function GprsMeterGuidePage() {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'CA168-CS23', href: productHref }, { label: 'GPRS and CIU setup guide' }]} />
           <div className="mt-8 max-w-4xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary-700">A practical guide to the supplied configuration</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary-700">SIM, CIU and recharge guide</p>
             <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">CA168-CS23: GPRS setup and CIU use</h1>
-            <p className="mt-6 text-lg leading-8 text-slate-700">Find the SIM-module compartment, power the customer interface unit, and check what actually happened after a recharge. Start with the exact meter, module and CIU supplied for your project.</p>
-            <p className="mt-4 text-sm leading-7 text-slate-600">CA168 is a product family. The hardware example here is CA168-CS23 with the demonstrated CIU, not a universal procedure for every CA168 meter or keypad.</p>
+            <p className="mt-6 text-lg leading-8 text-slate-700">Find the SIM-module compartment, power the customer interface unit (CIU), and check the meter balance after a recharge.</p>
+            <p className="mt-4 text-sm leading-7 text-slate-600">For the CA168-CS23 meter and the CIU shown below. Use the installation instructions supplied with your meter, module and CIU.</p>
           </div>
           <nav aria-label="On this guide" className="mt-7 flex flex-wrap gap-3 text-sm font-semibold text-primary-800">
             <a href="#setup-video" className="inline-flex min-h-11 items-center rounded-lg bg-primary-700 px-4 py-2 text-white hover:bg-primary-800">Watch setup video</a>

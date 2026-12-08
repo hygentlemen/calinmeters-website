@@ -195,7 +195,7 @@ export default function SolutionsSection() {
                   <th className="px-4 py-3 font-semibold">Measurement principle</th>
                   <th className="px-4 py-3 font-semibold">Communication</th>
                   <th className="px-4 py-3 font-semibold">Best fit</th>
-                  <th className="px-4 py-3 font-semibold">Confirm before quotation</th>
+                  <th className="px-4 py-3 font-semibold">Configuration for your quote</th>
                 </tr>
               </thead>
               <tbody>
@@ -213,7 +213,7 @@ export default function SolutionsSection() {
           </div>
 
           <p className="mt-5 text-sm leading-7 text-slate-600">
-            For LoRaWAN projects, complete a site survey before rollout. Gateway placement, building materials, terrain, meter-box location, and local radio conditions affect practical coverage, so a pilot is more reliable than choosing equipment from a distance figure alone.
+            Plan LoRaWAN coverage around gateway placement, building materials, terrain, meter-box location and local radio conditions. Verify coverage in a site survey and pilot before rollout.
           </p>
 
           <a href="#contact" className="mt-7 inline-flex h-11 items-center justify-center rounded-md bg-primary-700 px-5 text-sm font-semibold text-white transition hover:bg-primary-800">
@@ -242,7 +242,7 @@ export default function SolutionsSection() {
           </dl>
 
           <p className="mt-5 text-sm leading-7 text-slate-600">
-            Do not select a gas meter from communication technology alone. Meter sizing, local installation rules, valve behavior, required approvals, and the operating procedure for customers and field teams must be confirmed together. A representative pilot should test token recharge, valve operation, radio coverage, and back-end data before mass rollout.
+            Match the gas meter size, valve operation and communication to the local installation rules, required approvals and customer workflow. Test token recharge, valve operation, radio coverage and back-end data in a representative pilot before rollout.
           </p>
 
           <a href="#contact" className="mt-7 inline-flex h-11 items-center justify-center rounded-md bg-primary-700 px-5 text-sm font-semibold text-white transition hover:bg-primary-800">

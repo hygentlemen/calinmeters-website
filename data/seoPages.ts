@@ -39,7 +39,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     directAnswer:
       'An STS prepaid electricity meter measures energy and deducts credit loaded through a secure 20-digit token. Utilities can use standalone keypad models where continuous connectivity is not required, or select GPRS and LoRaWAN options for remote reading. The correct model depends on phase, current, installation, CIU access, vending integration and destination requirements.',
     intro:
-      'Shenzhen Calinmeter Co., Ltd. (CalinMeters) supplies single-phase, three-phase and DIN-rail electricity meters for prepaid deployments. Use this page to compare the published models, understand the token and communication choices, and prepare the technical information needed for a quotation or pilot.',
+      'Shenzhen Calinmeter Co., Ltd. (CalinMeters) supplies single-phase, three-phase and DIN-rail electricity meters for prepaid deployments. Compare electrical ratings, keypad and CIU access, and communication options to build the right configuration for your network.',
     buyerPaths: [
       {
         id: 'mini_grid',
@@ -51,7 +51,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
       {
         id: 'utility_tender',
         title: 'Utilities and tender procurement',
-        text: 'Send the tender reference, technical schedules, quantities, destination requirements and submission deadline. Request a clause-by-clause review of the proposed model and supporting documents before treating it as compliant.',
+        text: 'Send the tender reference, technical schedules, quantities and submission deadline. We match the proposed meter configuration and supporting documents to your utility requirements, clause by clause.',
         action: 'Discuss tender requirements',
       },
       {
@@ -65,9 +65,9 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     comparisonTitle:
       'Single-phase, three-phase, DIN-rail or CT-operated: which prepaid meter fits?',
     comparisonAnswer:
-      'Choose a direct-connected single-phase model when the service voltage and current match the published configuration. Use a three-phase four-wire model for supported commercial or utility service connections. A DIN-rail meter with a separate Customer Interface Unit can keep the main meter inside a protected cabinet while the customer enters tokens indoors. Select standalone STS when local token entry is sufficient, or evaluate GPRS or LoRaWAN when the operator also needs remote reading.',
+      'Choose a single-phase model for residential and small commercial connections, or a three-phase four-wire model for three-phase services. Match voltage and current to the supply; use a CT-operated model for services with external current transformers. A DIN-rail meter with a separate CIU keeps token entry accessible indoors while the meter stays in a protected cabinet. Add GPRS or LoRaWAN for remote reading, or choose standalone STS for local keypad recharge.',
     comparisonNote:
-      'Published values are transcribed from the current model datasheets. Confirm the final phase, voltage, current or CT ratio, wiring, communication option, installation conditions and destination requirements in the quotation and pilot.',
+      'For a model recommendation, send the service voltage, current or CT ratio, wiring, installation location and preferred communication network.',
     selectionTitle: 'How to select an STS prepaid electricity meter',
     selectionSteps: [
       {
@@ -93,7 +93,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     ],
     workflowTitle: 'How STS electricity token recharge works',
     workflowIntro:
-      'The Standard Transfer Specification (STS) provides a token-based method for transferring prepaid credit to a registered meter. Network communication can add remote operations, but the basic keypad workflow does not require every meter to remain online.',
+      'The Standard Transfer Specification (STS) transfers prepaid credit to a registered meter through a secure token. Customers enter tokens locally at the keypad or CIU, including while the meter is offline. A communication network adds remote reading and management.',
     workflowSteps: [
       {
         title: '1. Register the meter',
@@ -124,7 +124,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     ],
     faqQuestions: [
       'What should a solar mini-grid operator confirm before selecting prepaid meters?',
-      'Does STS token entry mean the entire vending system works offline?',
+      'Which parts of an STS metering system need an internet connection?',
       'What should a buyer send for a utility tender or local manufacturing discussion?',
       'What is an STS prepaid electricity meter?',
       'When should a project use a three-phase prepaid electricity meter?',
@@ -153,7 +153,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     directAnswer:
       'An STS prepaid water meter controls water credit through a 20-digit token entered on a keypad or Customer Interface Unit. CalinMeters offers multi-jet and ultrasonic configurations with optional remote reading. Selection depends on pipe size, flow range, body material, measurement principle, valve workflow, customer access, communications and local utility requirements.',
     intro:
-      'The CalinMeters water range includes plastic-body and brass-body multi-jet configurations plus an ultrasonic model with no moving measuring parts. Compare only the published parameters below, then validate water conditions, communication coverage and operating procedures through a representative pilot.',
+      'Choose plastic or brass multi-jet meters for mechanical measurement, or ultrasonic meters for measurement with no moving parts. Compare sizes, flow ranges and communication options below to plan prepaid water service for your network, community or property.',
     buyerPaths: [
       {
         "id": "water_utility",
@@ -182,16 +182,16 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     ],
     comparisonTitle: 'Plastic, brass or ultrasonic: which prepaid water meter fits the project?',
     comparisonAnswer:
-      'Choose the plastic multi-jet model for cost-sensitive residential or community installations in its published DN15-DN25 range. Choose the brass multi-jet model when the project specifies a metal body or sizes up to DN50. Choose the ultrasonic model when no moving measuring parts, a published R250 range ratio and remote-reading architecture matter more than the lowest initial cost.',
+      'The plastic multi-jet model covers DN15-DN25 for cost-sensitive residential and community installations. The brass multi-jet model provides a metal body and sizes up to DN50. The ultrasonic model offers a range ratio of R250, measurement with no moving parts and remote-reading options for utility networks.',
     comparisonNote:
-      'Published values are transcribed from the current model datasheets. Confirm the final size, flow range, communication frequency, installation conditions and destination requirements in the quotation and pilot.',
+      'For a model recommendation, send the pipe size, flow range, pressure, water temperature and installation layout, along with your remote-reading requirements.',
     operationGuide: {
       "title": "Valve control, maintenance and reconciliation for prepaid water projects",
       "intro": "A prepaid water project needs an agreed operating procedure as well as a meter. Specify the credit-control valve separately from back-flow protection, then test customer recharge, service restoration, maintenance and transaction records with the selected configuration.",
       "steps": [
         {
           "title": "1. Specify the valve and water conditions",
-          "text": "Confirm pipe size, pressure, flow, sediment and installation conditions. State any ceramic-valve requirement explicitly and request the proposed valve specification. The CA568-R01 PDFs describe a non-return valve; they do not establish the material of the credit-control valve."
+          "text": "Match the valve to pipe size, pressure, flow and sediment conditions. The CA568-R01 includes a non-return valve for back-flow protection. Specify the credit-control valve material separately, including ceramic construction when your project requires it."
         },
         {
           "title": "2. Agree credit and service rules",
@@ -248,7 +248,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
       },
       {
         title: '4. Read and manage remotely',
-        text: 'Where configured, gateways and the back-end system collect readings and support the documented remote-management functions.',
+        text: 'Where configured, gateways and the back-end system collect readings and support remote-management functions.',
       },
     ],
     quotationChecklist: [
@@ -287,13 +287,13 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     primaryKeyword: 'STS prepaid gas meter',
     title: 'STS Prepaid Gas Meter for Utility Projects',
     description:
-      'Review the CalinMeters CA768-K02 STS prepaid gas meter, published G1.6-G4 flow options, token workflow and remote-reading project checklist.',
+      'Explore the CA768-K02 STS prepaid gas meter: G1.6-G4 flow options, 20-digit token recharge, credit alerts and optional remote reading.',
     eyebrow: 'Gas metering',
     h1: 'STS Prepaid Gas Meter with Token Prepayment and Remote Reading',
     directAnswer:
-      'An STS prepaid gas meter deducts purchased credit and uses a 20-digit token for recharge. The CalinMeters CA768-K02 datasheet lists G1.6, G2.5 and G4 diaphragm-meter options plus optional LoRaWAN, NB-IoT, GPRS or 3G communication. Final selection requires the gas service, flow, pressure, valve workflow, customer interface and destination requirements.',
+      'An STS prepaid gas meter deducts purchased credit and uses a 20-digit token for recharge. The CalinMeters CA768-K02 offers G1.6, G2.5 and G4 diaphragm-meter configurations with optional LoRaWAN, NB-IoT, GPRS or 3G communication. Match the meter to your gas type, flow and pressure, then choose customer recharge and remote-reading options.',
     intro:
-      'The CA768-K02 combines a diaphragm gas meter, prepaid token entry, credit alerts and optional remote communication. Gas projects are safety- and market-specific, so this page separates published product facts from the service conditions, procedures and documentation that the buyer must confirm before a pilot.',
+      'The CA768-K02 combines diaphragm measurement, keypad recharge and credit alerts for pipeline, residential and PAYG gas projects. Plan installation, valve operation and maintenance with the responsible gas operator and the requirements of the destination market.',
     buyerPaths: [
       {
         "id": "pipeline_gas",
@@ -330,7 +330,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
       },
       {
         title: 'Select remote communication',
-        text: 'Choose LoRaWAN, NB-IoT, GPRS or 3G only after reviewing coverage, gateway or SIM responsibility, backhaul and reporting needs.',
+        text: 'Match LoRaWAN, NB-IoT, GPRS or 3G to site coverage and reporting needs. Plan gateway locations or SIM subscriptions and the connection to the management platform.',
       },
       {
         title: 'Confirm market requirements and pilot',
@@ -339,7 +339,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     ],
     workflowTitle: 'How prepaid gas token recharge works',
     workflowIntro:
-      'The vending workflow links a customer purchase to a registered gas meter. Communication can support remote reading, but token issue, customer entry and valve procedures must be documented for the specific gas utility project.',
+      'The vending system links each credit purchase to a registered gas meter. Customers load the token at the keypad or configured interface, and the meter follows the gas operator’s credit and valve rules. Optional communication carries readings to the management platform.',
     workflowSteps: [
       {
         title: '1. Register the customer meter',

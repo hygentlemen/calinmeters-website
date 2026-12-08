@@ -1,7 +1,7 @@
 const features = [
   {
-    title: 'Published Specifications',
-    description: 'Compare parameters transcribed from the available product datasheets before confirming a model.',
+    title: 'Product Specifications',
+    description: 'Compare electrical or hydraulic parameters, installation formats and communication options across our meter range.',
   },
   {
     title: 'Token Prepayment',
@@ -9,7 +9,7 @@ const features = [
   },
   {
     title: 'Communication Options',
-    description: 'Select standalone, GPRS, LoRaWAN or other published options according to project coverage and operations.',
+    description: 'Choose standalone operation or a communication option such as GPRS or LoRaWAN to suit the model, network coverage and project operations.',
   },
   {
     title: 'Project Configuration',
@@ -22,9 +22,9 @@ export default function FeaturesSection() {
     <section className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-700">Buyer-focused information</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-700">Product selection</p>
           <h2 className="mt-3 text-3xl font-bold text-slate-950 md:text-4xl">Evaluate the product and the project together</h2>
-          <p className="mt-4 text-lg leading-8 text-slate-600">Metering products must be matched to service conditions, customer workflows, communication architecture and destination requirements.</p>
+          <p className="mt-4 text-lg leading-8 text-slate-600">Choose a meter for your service conditions, customer workflow, communication network and destination requirements.</p>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {features.map((feature, index) => (

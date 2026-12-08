@@ -47,7 +47,7 @@ const technicalDecisions = [
   },
   {
     title: 'Communication',
-    text: 'Indiquez si le projet fonctionne en mode autonome ou nécessite GPRS, LoRaWAN, PLC, RF ou une autre option publiée.',
+    text: 'Précisez les besoins de fonctionnement autonome ou de communication GPRS, LoRaWAN, PLC ou RF, selon le modèle et la couverture du site.',
   },
   {
     title: 'Vente de crédit STS',
@@ -133,6 +133,7 @@ function FrenchStructuredData() {
 }
 
 function FrenchHomePage() {
+  // Written French inquiries use translation assistance; technical quotation details are confirmed in writing.
   return (
     <div className="relative min-h-screen bg-white">
       <FrenchStructuredData />
@@ -146,7 +147,7 @@ function FrenchHomePage() {
                 {frenchHome.h1}
               </h1>
               <div className="mt-7 rounded-xl border border-white/20 bg-white/10 p-5 backdrop-blur">
-                <p className="text-sm font-bold uppercase tracking-[0.12em] text-primary-200">Réponse directe</p>
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-primary-200">Compteurs et solutions STS</p>
                 <p className="mt-2 max-w-3xl leading-8 text-slate-100">{frenchHome.directAnswer}</p>
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -228,7 +229,7 @@ function FrenchHomePage() {
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary-700">Décisions techniques</p>
               <h2 id="technical-decisions-heading" className="mt-2 text-3xl font-bold text-slate-950">Préparez les données qui orientent le devis</h2>
               <p className="mt-4 leading-8 text-slate-600">
-                Une demande structurée permet de comparer les modèles publiés sans supposer la configuration finale.
+                Partagez les conditions du site, les besoins de communication et les quantités pour choisir le compteur et préparer votre devis.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -252,7 +253,7 @@ function FrenchHomePage() {
             <div className="rounded-xl border border-slate-700 bg-slate-900 p-6">
               <h3 className="text-xl font-bold">{site.legalName}</h3>
               <p className="mt-3 leading-7 text-slate-300">
-                Fabricant basé à Shenzhen, en Chine. Les pages produit présentent les configurations publiées ; les paramètres définitifs et les documents applicables sont confirmés pour chaque projet.
+                Basé à Shenzhen, en Chine, CalinMeters fournit des compteurs prépayés, des unités d’interface client et des équipements de communication pour les projets de comptage. Notre siège assure le soutien technique aux distributeurs et intégrateurs.
               </p>
               <address className="mt-4 not-italic text-sm leading-7 text-slate-400">{site.address}</address>
             </div>
@@ -280,10 +281,10 @@ function FrenchHomePage() {
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary-700">Demande de projet</p>
               <h2 className="mt-2 text-3xl font-bold text-slate-950">Recevez une étude de configuration</h2>
               <p className="mt-4 leading-8 text-slate-600">
-                Décrivez l’application, les paramètres techniques, la quantité, le pays ou la région et la période cible. Nous vérifierons ces éléments par rapport aux modèles publiés.
+                Décrivez l’application, les paramètres techniques, la quantité, le pays ou la région et la période cible. Notre équipe vous aide à choisir le modèle et les options de communication adaptés à votre projet.
               </p>
               <p className="mt-5 text-sm leading-7 text-slate-500">
-                Le français écrit est traité avec assistance de traduction. Les paramètres techniques du devis doivent être validés par écrit.
+                Vous pouvez nous écrire en français. La configuration et les paramètres techniques retenus sont précisés dans le devis.
               </p>
             </div>
             <FrenchInquiryForm />

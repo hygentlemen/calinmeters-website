@@ -48,7 +48,7 @@ export function GprsSetupVideo() {
       Your browser does not support embedded video. <a href="/media/ca168-cs23-sim-ciu-setup.mp4">Download the setup video</a> or read the guide below.
     </video>
     <figcaption id="gprs-video-description" className="mt-4 text-sm leading-7 text-slate-600">
-      English hardware demonstration, about 2 minutes 30 seconds, with narration and captions. It shows one CA168-CS23 module and CIU configuration; it does not demonstrate a completed field connection or physical recharge. The text below also covers connection checks and recharge verification.
+      See the CA168-CS23 SIM-module layout and how to power the matching CIU with AAA batteries or USB Type-C. This 2½-minute video includes English narration and captions. Follow the text guide below for connection checks and token recharge.
     </figcaption>
     <div className="mt-4 flex flex-wrap gap-3" aria-label="Video chapters">
       {chapters.map(chapter => <button key={chapter.time} type="button" onClick={() => seek(chapter.time)} className="min-h-11 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-primary-800 hover:bg-primary-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">{chapter.label}</button>)}

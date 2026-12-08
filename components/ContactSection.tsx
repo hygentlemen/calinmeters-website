@@ -355,7 +355,7 @@ export default function ContactSection() {
               </>
             ) : (
               <div className="rounded-lg border border-white/30 bg-white/10 p-5 text-sm leading-7 text-primary-50">
-                The secure inquiry form is being configured. Please email us at{' '}
+                Send your project requirements to{' '}
                 <a href={`mailto:${site.email}`} className="font-semibold underline">{site.email}</a>{' '}
                 or contact us on WhatsApp.
               </div>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: '%s | CalinMeters',
   },
   description:
-    'Comparez les compteurs prépayés STS d’électricité et d’eau CalinMeters, leurs caractéristiques publiées et les informations nécessaires à une étude de projet.',
+    'Découvrez les compteurs prépayés STS d’électricité et d’eau CalinMeters, leurs caractéristiques techniques et les options de communication pour votre projet.',
   alternates: {
     canonical: '/fr/',
     languages: {

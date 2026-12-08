@@ -19,10 +19,10 @@ export const enCommon: CommonMessages = {
     whatsappUs: 'Contact on WhatsApp',
   },
   catalog: {
-    verifiedSpecifications: 'Verified Specifications',
+    verifiedSpecifications: 'Product Specifications',
     highlights: 'Highlights',
     applications: 'Applications',
-    confirmBeforeQuote: 'Confirm Before Quote',
+    confirmBeforeQuote: 'Configuration for Your Quote',
     relatedModels: 'Related Models',
     model: 'Model',
     home: 'Home',

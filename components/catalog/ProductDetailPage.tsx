@@ -76,7 +76,7 @@ export function ProductDetailPage({
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-700">{isFrench ? 'Configuration du produit' : 'Product configuration'}</p>
-          <h2 className="mt-2 text-3xl font-bold text-slate-950">{isFrench ? 'Points clés publiés' : 'Published highlights'}</h2>
+          <h2 className="mt-2 text-3xl font-bold text-slate-950">{isFrench ? 'Points forts' : 'Key features'}</h2>
           {product.highlights?.length ? (
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {product.highlights.map((highlight) => (
@@ -87,12 +87,12 @@ export function ProductDetailPage({
               ))}
             </ul>
           ) : (
-            <p className="mt-4 leading-7 text-slate-600">{isFrench ? 'Utilisez le résumé du produit et la liste du projet pour demander la configuration applicable.' : 'Use the product summary and project checklist to request the applicable configuration.'}</p>
+            <p className="mt-4 leading-7 text-slate-600">{isFrench ? 'Décrivez votre installation pour choisir les options adaptées à votre projet.' : 'Tell us about your installation to select the options for your project.'}</p>
           )}
 
           {product.applications?.length ? (
             <div className="mt-10">
-              <h2 className="text-2xl font-bold text-slate-950">{isFrench ? 'Applications courantes' : 'Typical buyer fit'}</h2>
+              <h2 className="text-2xl font-bold text-slate-950">{isFrench ? 'Applications courantes' : 'Applications'}</h2>
               <ul className="mt-5 space-y-3">
                 {product.applications.map((application) => (
                   <li key={application} className="flex gap-3 text-sm leading-7 text-slate-600">
@@ -109,8 +109,8 @@ export function ProductDetailPage({
           {product.verifiedSpecs?.length ? (
             <div className="overflow-hidden rounded-xl border border-slate-200">
               <div className="bg-slate-950 px-5 py-4 text-white">
-                <p className="text-sm font-semibold uppercase tracking-[0.15em] text-primary-300">{isFrench ? 'Valeurs de la fiche technique' : 'Datasheet values'}</p>
-                <h2 className="mt-1 text-2xl font-bold">{isFrench ? 'Caractéristiques publiées' : 'Published specifications'}</h2>
+                <p className="text-sm font-semibold uppercase tracking-[0.15em] text-primary-300">{isFrench ? 'Détails techniques' : 'Technical details'}</p>
+                <h2 className="mt-1 text-2xl font-bold">{isFrench ? 'Caractéristiques' : 'Specifications'}</h2>
               </div>
               <dl>
                 {product.verifiedSpecs.map((spec, index) => (
@@ -123,14 +123,14 @@ export function ProductDetailPage({
             </div>
           ) : (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-6">
-              <h2 className="text-xl font-bold text-slate-950">{isFrench ? 'Configuration à confirmer' : 'Configuration requires confirmation'}</h2>
-              <p className="mt-3 leading-7 text-slate-700">{isFrench ? "Aucune fiche technique publique n'est actuellement liée à ce modèle. Envoyez les paramètres du projet afin de confirmer la configuration et les documents applicables." : 'A public specification sheet is not currently linked for this model. Send the project parameters below so the applicable configuration and documents can be confirmed.'}</p>
+              <h2 className="text-xl font-bold text-slate-950">{isFrench ? 'Demandez la fiche technique' : 'Request the specification'}</h2>
+              <p className="mt-3 leading-7 text-slate-700">{isFrench ? 'Envoyez les paramètres de votre installation pour recevoir les caractéristiques et options adaptées à votre projet.' : 'Send your installation requirements to receive specifications and configuration options for your project.'}</p>
             </div>
           )}
 
           {product.confirmBeforeQuote?.length ? (
             <aside className="mt-6 rounded-xl border border-primary-100 bg-primary-50 p-6">
-              <h2 className="text-2xl font-bold text-slate-950">{isFrench ? 'À confirmer avant le devis' : 'Confirm before quotation'}</h2>
+              <h2 className="text-2xl font-bold text-slate-950">{isFrench ? 'Préparez votre devis' : 'Build your quotation'}</h2>
               <ul className="mt-5 space-y-3">
                 {product.confirmBeforeQuote.map((item) => (
                   <li key={item} className="flex gap-3 text-sm leading-7 text-slate-700">
@@ -173,8 +173,8 @@ export function ProductDetailPage({
           productId={product.id}
           productName={product.model ?? product.name}
           description={isFrench
-            ? "Envoyez les conditions de fonctionnement, l'installation, la communication, la quantité et les exigences de destination. Les caractéristiques publiées pourront être comparées à la configuration proposée."
-            : 'Send the operating conditions, installation, communication, quantity and destination requirements. The published specifications can then be checked against the proposed project configuration.'}
+            ? 'Envoyez les conditions de fonctionnement, le lieu de pose, la communication, la quantité et les exigences de votre réseau pour obtenir un devis adapté à votre projet.'
+            : 'Send your operating conditions, installation layout, communication needs, quantity and utility requirements for a quotation tailored to your project.'}
         />
       </section>
     </main>

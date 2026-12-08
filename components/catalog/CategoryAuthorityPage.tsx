@@ -96,7 +96,7 @@ export function CategoryAuthorityPage({
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-700">{seo.eyebrow}</p>
               <h1 className="mt-3 max-w-4xl text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">{seo.h1}</h1>
               <div className="mt-6 rounded-xl border-l-4 border-primary-600 bg-white p-5 shadow-sm">
-                <p className="text-sm font-bold uppercase tracking-[0.12em] text-primary-700">{isFrench ? 'Réponse directe' : 'Direct answer'}</p>
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-primary-700">{isFrench ? 'En bref' : 'At a glance'}</p>
                 <p className="mt-2 text-base leading-8 text-slate-700">{seo.directAnswer}</p>
               </div>
               <p className="mt-6 max-w-4xl text-base leading-8 text-slate-600">{seo.intro}</p>
@@ -132,21 +132,20 @@ export function CategoryAuthorityPage({
             ))}
           </div>
           {!isFrench && seo.slug === 'sts-prepaid-electricity-meter' && <p className="mt-6 text-sm leading-6 text-slate-600">
-            Reference context: <a className="underline hover:text-primary-700" href="https://www.sts.org.za/sts-introduction.html">STS system roles</a>
+            Project resources: <a className="underline hover:text-primary-700" href="https://www.sts.org.za/sts-introduction.html">How STS works</a>
             {' and '}<a className="underline hover:text-primary-700" href="https://www.dares.rea.gov.ng/mini-grid.html">REA DARES mini-grid programme</a>.
-            {' '}Use the applicable tender and programme documents to confirm your project requirements; these references do not establish approval of a CalinMeters model.
           </p>}
         </section>
       )}
 
       <section aria-labelledby="models-heading" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-700">{isFrench ? 'Modèles publiés' : 'Published models'}</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-700">{isFrench ? 'Notre gamme' : 'Product range'}</p>
           <h2 id="models-heading" className="mt-2 text-3xl font-bold text-slate-950">{isFrench ? 'Comparer les configurations disponibles' : 'Compare available configurations'}</h2>
           <p className="mt-4 leading-7 text-slate-600">
             {isFrench
-              ? 'Ouvrez une page modèle pour consulter les caractéristiques publiées, les applications, la fiche PDF actuelle et les paramètres qui restent à confirmer.'
-              : 'Open a model page for published specifications, application guidance, the current PDF and the project details that still need confirmation.'}
+              ? 'Consultez les caractéristiques, les applications et les options de chaque modèle, puis téléchargez sa fiche technique PDF.'
+              : 'Explore each model’s specifications, applications and configuration options, and download its PDF datasheet.'}
           </p>
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -165,7 +164,7 @@ export function CategoryAuthorityPage({
                 <thead className="bg-slate-950 text-white">
                   <tr>
                     <th scope="col" className="px-5 py-4 text-sm font-semibold">{isFrench ? 'Modèle et configuration' : 'Model and configuration'}</th>
-                    <th scope="col" className="px-5 py-4 text-sm font-semibold">{isFrench ? 'Paramètres publiés' : 'Published parameters'}</th>
+                    <th scope="col" className="px-5 py-4 text-sm font-semibold">{isFrench ? 'Caractéristiques clés' : 'Key specifications'}</th>
                     <th scope="col" className="px-5 py-4 text-sm font-semibold">{isFrench ? "Type d'application" : 'Buyer fit'}</th>
                     <th scope="col" className="px-5 py-4 text-sm font-semibold">{isFrench ? 'Fiche technique' : 'Specification'}</th>
                   </tr>
@@ -217,8 +216,8 @@ export function CategoryAuthorityPage({
             </div>
             <p className="mt-4 text-sm leading-6 text-slate-500">
               {seo.comparisonNote ?? (isFrench
-                ? 'Les valeurs publiées sont traduites à partir des fiches techniques actuelles. Confirmez dans le devis et le pilote le dimensionnement final, la plage de débit, la fréquence de communication, les conditions de pose et les exigences de destination.'
-                : 'Published values are transcribed from the current model datasheets. Confirm the final configuration, communication, installation conditions and destination requirements in the quotation and pilot.')}
+                ? 'Indiquez les conditions de service, la communication et la pose souhaitées pour choisir la configuration adaptée à votre projet.'
+                : 'Share your service conditions, communication network and installation layout to select the configuration for your project.')}
             </p>
           </div>
         </section>
@@ -233,14 +232,14 @@ export function CategoryAuthorityPage({
             <h3 className="text-xl font-bold text-slate-950">{step.title}</h3><p className="mt-3 leading-7 text-slate-600">{step.text}</p>
           </article>)}</div>
           <div className="my-8 rounded-xl border border-primary-100 bg-white p-6">
-            <h3 className="text-lg font-bold text-slate-950">{isFrench ? 'Vérifier les fiches des modèles' : 'Check the model datasheets'}</h3>
-            <p className="mt-2 text-sm leading-7 text-slate-600">{isFrench ? 'Confirmez la fonction et le matériau de la vanne pour la configuration commandée.' : 'Confirm the valve function and material for the ordered configuration.'}</p>
+            <h3 className="text-lg font-bold text-slate-950">{isFrench ? 'Fiches techniques des modèles' : 'Model datasheets'}</h3>
+            <p className="mt-2 text-sm leading-7 text-slate-600">{isFrench ? 'Comparez les débits et les diamètres, puis précisez la fonction et le matériau de vanne nécessaires à votre installation.' : 'Compare flow ranges and sizes, then specify the valve function and material required for your installation.'}</p>
             <ul className="mt-4 space-y-4">{products.map(({ product, subCategoryName }) => product.specs[0] && product.slug ? <li key={product.id} className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link href={productHref(product.slug)} className="font-semibold text-primary-800 underline">{product.model} — {subCategoryName ?? product.name}</Link>
               <ProductPdfLink productId={product.id} productName={product.name} href={product.specs[0].pdf} label={isFrench ? 'Fiche technique en anglais (PDF)' : 'Download PDF'} locale={locale} />
             </li> : null)}</ul>
           </div>
-          <InquiryCta topic={isFrench ? 'la vanne et l’exploitation de votre réseau d’eau' : 'water-meter valve and operating requirements'} locale={locale} description={isFrench ? 'Précisez le débit, la pression, la qualité de l’eau, le matériau de vanne demandé, les règles de crédit et la procédure de maintenance.' : 'Send flow, pressure, water quality, the required valve material, credit rules and maintenance workflow for a configuration review.'} />
+          <InquiryCta topic={isFrench ? 'la vanne et l’exploitation de votre réseau d’eau' : 'water-meter valve and operating requirements'} locale={locale} description={isFrench ? 'Précisez le débit, la pression, la qualité de l’eau, le matériau de vanne demandé, les règles de crédit et la procédure de maintenance.' : 'Send the flow range, pressure, water quality, valve material and credit rules so we can help select your water-meter configuration.'} />
         </div>
       </section>}
 
@@ -318,8 +317,8 @@ export function CategoryAuthorityPage({
             productName={seo.primaryKeyword}
             locale={locale}
             description={isFrench
-              ? 'Envoyez les conditions de service, le plan de communication, la quantité, les exigences de destination et les critères du pilote. CalinMeters pourra comparer ces éléments aux modèles publiés.'
-              : 'Send the service conditions, communication plan, quantity, destination requirements and pilot criteria. CalinMeters can then review the published models against your project.'}
+              ? 'Envoyez les conditions de service, le plan de communication, la quantité et les exigences de votre réseau. CalinMeters vous aide à choisir le modèle et à préparer votre devis.'
+              : 'Send your service conditions, communication plan, quantity and utility requirements. CalinMeters will help you select a model and prepare your quotation.'}
           />
         </div>
         <div className="rounded-xl border border-slate-200 p-6">

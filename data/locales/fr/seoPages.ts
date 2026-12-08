@@ -12,12 +12,12 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
     directAnswer:
       "Un compteur électrique prépayé STS mesure l'énergie et déduit le crédit chargé au moyen d'un jeton sécurisé à 20 chiffres. Un projet peut utiliser un modèle autonome avec clavier lorsque la connexion permanente n'est pas nécessaire, ou une option GPRS ou LoRaWAN pour la relève à distance. Le choix dépend de la phase, du courant, de la pose, de l'accès par clavier ou CIU, du système de vente de crédit et des exigences de destination.",
     intro:
-      "La gamme présentée comprend des compteurs monophasés, triphasés et sur rail DIN. Comparez uniquement les paramètres publiés, puis confirmez par écrit le raccordement, la communication, le périmètre du système de vente de crédit et les conditions du pilote avant la commande.",
+      "CalinMeters propose des compteurs monophasés, triphasés et sur rail DIN pour le prépaiement. Comparez les caractéristiques électriques, l’accès par clavier ou CIU et les options de communication pour composer la configuration adaptée à votre réseau.",
     comparisonTitle: 'Monophasé, triphasé ou rail DIN : quel compteur choisir ?',
     comparisonAnswer:
       "Choisissez un modèle monophasé pour un raccordement monophasé dont la tension et le courant correspondent à la configuration proposée. Utilisez un modèle triphasé quatre fils pour les services triphasés pris en charge. Un compteur sur rail DIN avec CIU séparée peut convenir lorsque le compteur principal doit rester dans un coffret protégé et que le client saisit ses jetons à l'intérieur.",
     comparisonNote:
-      'Les valeurs publiées sont traduites à partir des fiches techniques actuelles. Confirmez dans le devis et le pilote la phase, la tension, le courant ou le rapport de transformation, le câblage, la communication, les conditions de pose et les exigences de destination.',
+      'Pour choisir un modèle, indiquez la tension, le courant ou le rapport de transformation, le câblage, le lieu de pose et le réseau de communication souhaité.',
     selectionTitle: 'Comment choisir un compteur électrique prépayé STS',
     selectionSteps: [
       {
@@ -43,7 +43,7 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
     ],
     workflowTitle: "Comment fonctionne la recharge d'électricité par jeton STS",
     workflowIntro:
-      "La Standard Transfer Specification fournit une méthode de transfert du crédit prépayé vers un compteur enregistré. La communication réseau peut ajouter des fonctions distantes, mais la saisie du jeton au clavier n'oblige pas chaque compteur à rester connecté.",
+      "La Standard Transfer Specification transfère le crédit prépayé vers un compteur enregistré au moyen d’un jeton sécurisé. Le client saisit le jeton au clavier ou sur la CIU, même lorsque le compteur est hors ligne. Un réseau de communication ajoute la relève et la gestion à distance.",
     workflowSteps: [
       {
         title: '1. Enregistrer le compteur',
@@ -99,7 +99,7 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
     directAnswer:
       "Un compteur d'eau prépayé STS gère le crédit d'eau au moyen d'un jeton à 20 chiffres saisi sur un clavier ou une unité d'interface client. La gamme présentée comprend des configurations multijets à corps en plastique ou en laiton et un modèle ultrasonique sans pièce mobile de mesure. Le choix dépend du diamètre, du débit, de la pression, de la température, du principe de mesure, de l'accès client, de la vanne, de la communication et des exigences du service public.",
     intro:
-      "Comparez les dimensions et caractéristiques hydrauliques publiées pour les trois modèles, puis validez la qualité de l'eau, l'orientation de pose, le fonctionnement de la vanne, la couverture radio et les procédures d'exploitation au moyen d'un pilote représentatif.",
+      "Choisissez un compteur multijet en plastique ou en laiton pour la mesure mécanique, ou un modèle ultrasonique pour la mesure sans pièce mobile. Comparez les diamètres, plages de débit et communications pour organiser le service prépayé de votre réseau, communauté ou résidence.",
     buyerPaths: [
       {
         "id": "water_utility",
@@ -128,16 +128,16 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
     ],
     comparisonTitle: 'Plastique, laiton ou ultrasonique : quel modèle choisir ?',
     comparisonAnswer:
-      "Le modèle multijet en plastique couvre les diamètres publiés DN15 à DN25 et peut convenir aux installations sensibles au coût. Le multijet en laiton fournit un corps métallique et des diamètres publiés jusqu'au DN50. Le modèle ultrasonique utilise un principe de mesure sans pièce mobile et indique un rapport de plage R250. Le choix final doit suivre les conditions hydrauliques et les exigences du projet.",
+      "Le multijet en plastique couvre les diamètres DN15 à DN25 pour les installations sensibles au coût. Le multijet en laiton offre un corps métallique et des diamètres jusqu’au DN50. Le modèle ultrasonique associe un rapport de plage R250, une mesure sans pièce mobile et des options de relève à distance.",
     comparisonNote:
-      'Les valeurs publiées sont traduites à partir des fiches techniques actuelles. Confirmez dans le devis et le pilote le diamètre final, la plage de débit, la fréquence de communication, les conditions de pose et les exigences de destination.',
+      'Pour choisir un modèle, indiquez le diamètre, la plage de débit, la pression, la température de l’eau, le plan de pose et les besoins de relève à distance.',
     operationGuide: {
       "title": "Vanne, maintenance et rapprochement pour le comptage prépayé de l’eau",
       "intro": "Définissez la procédure d’exploitation en même temps que le compteur. Distinguez la vanne de coupure liée au crédit du clapet anti-retour, puis vérifiez la recharge, le rétablissement du service, la maintenance et les transactions avec la configuration retenue.",
       "steps": [
         {
           "title": "1. Préciser la vanne et les conditions de l’eau",
-          "text": "Confirmez diamètre, pression, débit, présence de sédiments et conditions de pose. Mentionnez toute exigence de vanne en céramique et demandez sa fiche. Les fiches CA568-R01 décrivent un clapet anti-retour sans établir le matériau de la vanne de coupure liée au crédit."
+          "text": "Adaptez la vanne au diamètre, à la pression, au débit et à la présence de sédiments. Le CA568-R01 comporte un clapet anti-retour. Précisez séparément le matériau de la vanne de coupure liée au crédit, notamment la céramique lorsque votre projet l’exige."
         },
         {
           "title": "2. Définir les règles de crédit et de service",
@@ -194,7 +194,7 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
       },
       {
         title: '4. Relever et gérer à distance',
-        text: 'Lorsque la configuration le prévoit, les passerelles et le système de gestion collectent les relevés et exécutent les fonctions distantes documentées.',
+        text: 'Lorsque la configuration le prévoit, les passerelles et le système de gestion collectent les relevés et exécutent les fonctions de gestion à distance prises en charge.',
       },
     ],
     quotationChecklist: [
