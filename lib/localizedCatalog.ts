@@ -80,6 +80,7 @@ export function getFrenchRelatedProducts(entry: FrenchCatalogProduct, limit = 3)
     .filter(
       (candidate) =>
         candidate.category.name === entry.category.name &&
+        candidate.product.model?.split('-')[0] === entry.product.model?.split('-')[0] &&
         candidate.product.id !== entry.product.id,
     )
     .slice(0, limit);

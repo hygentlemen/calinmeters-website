@@ -52,6 +52,9 @@ if (hasFailure) process.exitCode = 1;
 
 function parseInspectionUrls(value) {
   const defaults = [
+    'https://calinmeters.com/products/ca168-sts-prepaid-electricity-meter/',
+    'https://calinmeters.com/solutions/lorawan-prepaid-water-metering/',
+    'https://calinmeters.com/solutions/sts-vending-system-api/',
     'https://calinmeters.com/products/sts-prepaid-electricity-meter/',
     'https://calinmeters.com/products/sts-prepaid-water-meter/',
     'https://calinmeters.com/products/sts-prepaid-gas-meter/',

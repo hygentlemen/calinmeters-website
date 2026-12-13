@@ -4,6 +4,16 @@ export function ProjectSolutions({ locale = 'en' }: { locale?: 'en' | 'fr' }) {
   const fr = locale === 'fr';
   const links = [
     {
+      href: '/solutions/lorawan-prepaid-water-metering/',
+      title: fr ? 'Réseaux d’eau prépayés LoRaWAN' : 'LoRaWAN prepaid water networks',
+      text: fr ? 'Précisez le nombre de logements, les emplacements et le rythme de relève pour préparer un essai de couverture.' : 'Plan keypad access, gateway locations and reading intervals for a community, housing estate or utility network.',
+    },
+    {
+      href: '/solutions/sts-vending-system-api/',
+      title: fr ? 'Vente de crédit STS et intégration API' : 'STS vending and API integration',
+      text: fr ? 'Reliez le paiement mobile, l’émission du jeton et le rapprochement des transactions à votre plateforme de facturation.' : 'Map your payment provider, token service and billing platform. Define what to test before rolling out to customers or tenants.',
+    },
+    {
       href: '/solutions/solar-mini-grid-metering/',
       title: fr ? 'Comptage pour mini-réseaux solaires' : 'Solar mini-grid metering',
       text: fr ? 'Stock disponible, prestataire au Nigeria et assistance du siège en Chine. Préparez la vente de crédit, le déploiement et les critères du pilote.' : 'Stocked products, a Nigeria service provider and direct China headquarters support. Plan vending, field deployment and pilot acceptance for your sites.',

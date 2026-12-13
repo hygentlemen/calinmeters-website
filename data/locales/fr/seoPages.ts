@@ -4,7 +4,7 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
   'compteur-electricite-prepaye-sts': {
     slug: 'compteur-electricite-prepaye-sts',
     primaryKeyword: 'compteur électrique prépayé STS',
-    title: 'Compteurs électriques prépayés STS pour projets',
+    title: 'Compteurs STS à prépaiement monophasés et triphasés',
     description:
       'Comparez des compteurs électriques prépayés STS monophasés, triphasés, sur rail DIN, GPRS et LoRaWAN pour vos projets.',
     eyebrow: 'Comptage électrique prépayé',
@@ -91,7 +91,7 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
   'compteur-eau-prepaye-sts': {
     slug: 'compteur-eau-prepaye-sts',
     primaryKeyword: "compteur d'eau prépayé STS",
-    title: "Compteurs d'eau prépayés STS pour projets",
+    title: "Compteurs d’eau prépayés STS multijets et à ultrasons",
     description:
       "Comparez des compteurs d'eau prépayés STS multijets en plastique ou en laiton et un modèle ultrasonique pour vos projets.",
     eyebrow: "Comptage d'eau prépayé",

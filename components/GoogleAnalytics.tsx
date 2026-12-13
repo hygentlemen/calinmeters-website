@@ -28,7 +28,22 @@ export default function GoogleAnalytics() {
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('js', new Date());
-          gtag('config', '${GA_ID}');
+          // Do not attach editable inquiry prefill to page views or referrers.
+          (function () {
+            var options = {};
+            function cleanInquiryUrl(address, key) {
+              if (!address) return;
+              var url = new URL(address);
+              if (url.origin !== location.origin) return;
+              var fields = ['productName', 'product', 'source', 'buyer', 'category'];
+              if (!fields.some(function (name) { return url.searchParams.has(name); })) return;
+              fields.forEach(function (name) { url.searchParams.delete(name); });
+              options[key] = url.href;
+            }
+            cleanInquiryUrl(location.href, 'page_location');
+            cleanInquiryUrl(document.referrer, 'page_referrer');
+            gtag('config', '${GA_ID}', options);
+          })();
         `}
       </Script>
     </>

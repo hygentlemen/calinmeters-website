@@ -50,7 +50,7 @@ export const productCategories: ProductCategory[] = [
             id: 'ca168-lorawan',
             slug: 'ca168-lorawan-sts-prepaid-electricity-meter',
             model: 'CA168-S-NS06',
-            name: 'CA168 Smart STS Prepaid DIN Rail Energy Meter (LoRaWAN)',
+            name: 'CA168-S-NS06 DIN Rail STS Meter with LoRaWAN',
             description: 'DIN rail STS prepaid energy meter with LoRaWAN communication for remote meter reading and token management.',
             image: '/images/products/electricity/ca168-lorawan-1.png',
             specs: [
@@ -87,7 +87,7 @@ export const productCategories: ProductCategory[] = [
             id: 'ca168-gprs',
             slug: 'ca168-gprs-sts-prepaid-electricity-meter',
             model: 'CA168-CS23',
-            name: 'CA168 Smart STS Prepaid Energy Meter (GPRS)',
+            name: 'CA168-CS23 Single-Phase STS Meter with GPRS',
             description: 'STS prepaid single-phase meter with GPRS communication for remote monitoring and control.',
             image: '/images/products/electricity/ca168-gprs-1.png',
             specs: [
@@ -124,7 +124,7 @@ export const productCategories: ProductCategory[] = [
             id: 'ca168-sts',
             slug: 'ca168-sts-prepaid-electricity-meter',
             model: 'CA168-L01',
-            name: 'CA168-L01 STS Prepaid Single Phase Keypad Meter',
+            name: 'CA168-L01 Single-Phase STS Prepaid Keypad Meter',
             description: 'Standard STS prepaid single-phase energy meter with keypad for token entry.',
             image: '/images/products/electricity/ca168-sts-1.jpg',
             specs: [{ label: 'Specification (PDF)', pdf: '/specs/energy-meter/CA168-L01.pdf' }],
@@ -163,7 +163,7 @@ export const productCategories: ProductCategory[] = [
             id: 'ca368-gprs',
             slug: 'ca368-gprs-sts-prepaid-three-phase-electricity-meter',
             model: 'CA368-WS23',
-            name: 'CA368 Smart STS Prepaid Three Phase Energy Meter (GPRS)',
+            name: 'CA368-WS23 Three-Phase STS Meter with GPRS',
             description: 'Three-phase STS prepaid electricity meter for commercial, industrial, and utility service connections, with GPRS communication for remote reading and management.',
             image: '/images/products/electricity/ca368-gprs-1.png',
             specs: [
@@ -200,7 +200,7 @@ export const productCategories: ProductCategory[] = [
             id: 'ca368-sts',
             slug: 'ca368-sts-prepaid-three-phase-electricity-meter',
             model: 'CA368-WS21',
-            name: 'CA368 STS Prepaid Three Phase Energy Meter',
+            name: 'CA368-WS21 Three-Phase STS Prepaid Keypad Meter',
             description: 'Standalone three-phase STS prepaid electricity meter with keypad token entry for projects that do not require always-on remote communication.',
             image: '/images/products/electricity/ca368-sts-1.png',
             specs: [
@@ -242,7 +242,7 @@ export const productCategories: ProductCategory[] = [
             id: 'ct-meter',
             slug: 'ct-operated-electricity-meter',
             model: 'CA368-Z04',
-            name: 'CA368-Z04 Three Phase CT Operated Energy Meter',
+            name: 'CA368-Z04 Three-Phase CT-Operated Energy Meter',
             description: 'Transformer-operated (CT) energy meter for high-current commercial and industrial metering.',
             image: '/images/products/electricity/ct-meter.jpg',
             specs: [{ label: 'Specification (PDF)', pdf: '/specs/energy-meter/CA368-Z04.pdf' }],
@@ -287,7 +287,7 @@ export const productCategories: ProductCategory[] = [
             id: 'water-multi-jet-plastic',
             slug: 'sts-prepaid-multi-jet-water-meter-plastic',
             model: 'CA568-R01',
-            name: 'Smart STS Prepaid Multi-Jet Water Meter - LoRa WAN (Plastic)',
+            name: 'CA568-R01 Plastic Multi-Jet STS Water Meter with LoRaWAN',
             description: 'Plastic-body multi-jet water meter with STS prepayment and LoRaWAN communication for cost-sensitive residential and community rollouts.',
             image: '/images/products/water/multi-jet-plastic-1.webp',
             specs: [
@@ -329,7 +329,7 @@ export const productCategories: ProductCategory[] = [
             id: 'water-multi-jet-brass',
             slug: 'sts-prepaid-multi-jet-water-meter-brass',
             model: 'CA568-R01',
-            name: 'Smart STS Prepaid Multi-Jet Water Meter - LoRa WAN (Brass)',
+            name: 'CA568-R01 Brass Multi-Jet STS Water Meter with LoRaWAN',
             description: 'Brass-body multi-jet water meter with STS prepayment and LoRaWAN communication for projects that prefer a stronger metal enclosure in tougher installation environments.',
             image: '/images/products/water/multi-jet-brass-1.webp',
             specs: [
@@ -371,7 +371,7 @@ export const productCategories: ProductCategory[] = [
             id: 'water-ultrasonic',
             slug: 'sts-prepaid-ultrasonic-water-meter',
             model: 'CA568-R22',
-            name: 'Smart STS Prepaid Ultrasonic Water Meter - LoRa WAN GPRS',
+            name: 'CA568-R22 Ultrasonic STS Water Meter with LoRaWAN or GPRS',
             description: 'STS prepaid ultrasonic water meter with no moving measuring parts and LoRaWAN or GPRS communication for remote utility metering projects.',
             image: '/images/products/water/ultrasonic-1.webp',
             specs: [
@@ -422,7 +422,7 @@ export const productCategories: ProductCategory[] = [
             id: 'ca768-lorawan',
             slug: 'ca768-lorawan-sts-prepaid-gas-meter',
             model: 'CA768-K02',
-            name: 'CA768-K02 Smart STS Prepaid Gas Meter',
+            name: 'CA768-K02 STS Prepaid Gas Meter with LoRaWAN',
             description: 'STS prepaid gas meter with valve control and LoRaWAN communication for residential and commercial projects that need token-based credit management, remote reading, and operator visibility.',
             image: '/images/products/gas/ca768-1.png',
             specs: [

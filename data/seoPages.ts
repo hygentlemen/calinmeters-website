@@ -31,9 +31,9 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
   'sts-prepaid-electricity-meter': {
     slug: 'sts-prepaid-electricity-meter',
     primaryKeyword: 'STS prepaid electricity meter',
-    title: 'STS Prepaid Electricity Meters for Utility Projects',
+    title: 'STS Prepaid Electricity Meters – Single & Three Phase',
     description:
-      'Compare CalinMeters single-phase, three-phase, DIN-rail and communication-ready STS prepaid electricity meters for utility and sub-metering projects.',
+      'Compare single-phase, three-phase and CT-operated meters by installation, keypad or CIU access and remote reading. Request a configuration for your project.',
     eyebrow: 'Electricity metering',
     h1: 'STS Prepaid Electricity Meters for Utility Projects',
     directAnswer:
@@ -63,9 +63,9 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
       },
     ],
     comparisonTitle:
-      'Single-phase, three-phase, DIN-rail or CT-operated: which prepaid meter fits?',
+      'Which STS electricity meter should I choose?',
     comparisonAnswer:
-      'Choose a single-phase model for residential and small commercial connections, or a three-phase four-wire model for three-phase services. Match voltage and current to the supply; use a CT-operated model for services with external current transformers. A DIN-rail meter with a separate CIU keeps token entry accessible indoors while the meter stays in a protected cabinet. Add GPRS or LoRaWAN for remote reading, or choose standalone STS for local keypad recharge.',
+      'Start with CA168 for single-phase service or CA368 for three-phase loads. For external transformers, check the CT input. For locked cabinets, choose a compatible indoor keypad. Add cellular or LoRaWAN reading where needed.',
     comparisonNote:
       'For a model recommendation, send the service voltage, current or CT ratio, wiring, installation location and preferred communication network.',
     selectionTitle: 'How to select an STS prepaid electricity meter',
@@ -145,9 +145,9 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
   'sts-prepaid-water-meter': {
     slug: 'sts-prepaid-water-meter',
     primaryKeyword: 'STS prepaid water meter',
-    title: 'STS Prepaid Water Meters for Utility Projects',
+    title: 'STS Prepaid Water Meters – Multi-Jet & Ultrasonic',
     description:
-      'Compare plastic and brass multi-jet and ultrasonic STS prepaid water meters, with LoRaWAN options and buyer-focused selection guidance.',
+      'Compare brass, plastic and ultrasonic STS water meters. Choose a size, customer keypad and reading method for a utility, estate or community water project.',
     eyebrow: 'Water metering',
     h1: 'STS Prepaid Water Meters for Utility and Community Projects',
     directAnswer:

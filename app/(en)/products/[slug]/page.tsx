@@ -1,3 +1,5 @@
+import { PageInquiry } from '@/components/catalog/PageInquiry';
+import { modelLabel, categoryName } from '@/components/catalog/ModelChoice';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CategoryAuthorityPage } from '@/components/catalog/CategoryAuthorityPage';
@@ -70,7 +72,9 @@ export function generateMetadata({ params }: CatalogRouteProps): Metadata {
 
   const { product, category: productCategory } = entry;
   const path = productPath(productSlug);
-  const title = product.model ? `${product.model} ${product.name.replace(product.model, '').trim()}` : product.name;
+  const title = product.id === 'ca168-sts'
+    ? 'CA168-L01 STS Keypad Meter – Compare CA168 Models'
+    : product.name;
 
   return {
     title,
@@ -204,13 +208,13 @@ export default function CatalogRoute({ params }: CatalogRouteProps) {
     const structuredData = categoryStructuredData(params.slug);
 
     return (
-      <div className="min-h-screen bg-white">
+      <PageInquiry selection={{ category: categoryName(seo.slug), topic: seo.primaryKeyword }}>
         {structuredData && <JsonLd data={structuredData} />}
         <Navbar languageHref={alternateLanguages(productPath(params.slug))?.fr} />
         <CategoryAuthorityPage seo={seo} products={products} faqs={faqs} />
         <Footer />
         <SocialSidebar />
-      </div>
+      </PageInquiry>
     );
   }
 
@@ -220,12 +224,16 @@ export default function CatalogRoute({ params }: CatalogRouteProps) {
   const structuredData = productStructuredData(entry);
 
   return (
-    <div className="min-h-screen bg-white">
+    <PageInquiry selection={{
+      category: categoryName(entry.category.slug ?? ''),
+      topic: modelLabel(entry.product, 'en'),
+      productId: entry.product.id,
+    }}>
       {structuredData && <JsonLd data={structuredData} />}
       <Navbar languageHref={alternateLanguages(productPath(params.slug))?.fr} />
       <ProductDetailPage entry={entry} relatedProducts={getRelatedProducts(entry)} />
       <Footer />
       <SocialSidebar />
-    </div>
+    </PageInquiry>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { PageQuoteLink } from '@/components/catalog/PageInquiry';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/components/GoogleAnalytics';
@@ -57,13 +58,11 @@ export default function Navbar({
         { label: 'Solutions', href: '/fr/#solutions' },
         { label: 'À propos', href: '/fr/#about' },
         { label: 'FAQ', href: '/fr/#faq' },
-        { label: 'Demander un devis', href: '/fr/#contact' },
       ]
     : [
         { label: 'Solutions', href: '/#solutions' },
         { label: 'About Us', href: '/#about' },
         { label: 'FAQ', href: '/#faq' },
-        { label: 'Contact', href: '/#contact' },
       ];
   const productCategories = categories ?? targetProductCategories.map((category) => ({
     label: category.name,
@@ -86,7 +85,8 @@ export default function Navbar({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex min-h-16 items-center justify-between gap-6">
           <Link href={homeHref} className="max-w-[240px] text-base font-bold leading-tight text-primary-800 sm:max-w-none sm:text-xl">
-            Shenzhen Calinmeter Co., Ltd.
+            <span className="text-xl sm:hidden">CalinMeters</span>
+            <span className="hidden sm:inline">Shenzhen Calinmeter Co., Ltd.</span>
           </Link>
 
           <div className="hidden items-center gap-7 md:flex">
@@ -131,6 +131,7 @@ export default function Navbar({
                 {link.label}
               </Link>
             ))}
+            <PageQuoteLink locale={locale} context="navigation" className="text-sm font-semibold text-primary-800 hover:underline" />
             <a
               href={languageHref ?? (isFrench ? '/' : '/fr/')}
               hrefLang={isFrench ? 'en' : 'fr'}
@@ -185,6 +186,7 @@ export default function Navbar({
                 {link.label}
               </Link>
             ))}
+            <PageQuoteLink locale={locale} context="navigation" onChoose={() => setMobileOpen(false)} className="block rounded-lg px-4 py-2.5 font-semibold text-primary-800 hover:bg-slate-100" />
             <a
               href={languageHref ?? (isFrench ? '/' : '/fr/')}
               hrefLang={isFrench ? 'en' : 'fr'}

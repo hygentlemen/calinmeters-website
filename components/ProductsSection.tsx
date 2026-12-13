@@ -4,7 +4,9 @@ import { useRef, useState } from 'react';
 import Image from '@/components/StaticImage';
 import Link from 'next/link';
 import { productCategories, type ProductVariant, type ProductCategory } from '@/data/products';
-import { trackEvent } from '@/components/GoogleAnalytics';
+import { QuoteLink } from '@/components/catalog/QuoteLink';
+import { modelLabel } from '@/components/catalog/ModelChoice';
+import { ProductPdfLink } from '@/components/catalog/ProductPdfLink';
 import { productPath } from '@/lib/site';
 
 function getCategoryCount(category: ProductCategory) {
@@ -92,13 +94,13 @@ const tokenWorkflowSteps = [
 
 const threePhaseComparison = [
   {
-    model: 'CA368 Smart STS Prepaid Three Phase Energy Meter (GPRS)',
+    model: 'CA368-WS23 Three-Phase STS Meter with GPRS',
     communication: 'GPRS',
     bestFor: 'Utilities and commercial projects that need direct remote reading, monitoring, and meter management.',
     tokenOperation: 'STS 20-digit token entry remains available while GPRS adds remote data and management functions.',
   },
   {
-    model: 'CA368 STS Prepaid Three Phase Energy Meter',
+    model: 'CA368-WS21 Three-Phase STS Prepaid Keypad Meter',
     communication: 'Standalone STS',
     bestFor: 'Commercial or utility connections that need secure token prepayment without always-on remote communication.',
     tokenOperation: 'Customers enter 20-digit STS tokens directly on the meter keypad.',
@@ -206,7 +208,7 @@ function TokenWorkflowGuide() {
           Choose a split keypad prepaid meter or CIU when the meter is locked outdoors or mounted on a pole.
         </div>
         <div className="rounded-md bg-primary-50 p-4 text-sm leading-6 text-slate-700">
-          Choose API-ready vending support when the utility already has payment or customer management software.
+          <Link href="/solutions/sts-vending-system-api/" className="font-semibold underline">Review the STS vending API workflow</Link> for an existing payment or customer management platform.
         </div>
       </div>
     </div>
@@ -290,41 +292,20 @@ function VariantCard({ variant }: { variant: ProductVariant }) {
           ) : variant.name}
         </h5>
         <p className="mt-2 min-h-10 text-sm leading-6 text-slate-600">{variant.description}</p>
-        {(variant.slug || variant.specs.length > 0) && (
-          <div className="mt-auto flex flex-wrap gap-2 pt-5">
-            {variant.slug && (
-              <Link
-                href={productPath(variant.slug)}
-                className="inline-flex h-10 items-center justify-center rounded-md bg-primary-700 px-3 text-sm font-semibold text-white transition hover:bg-primary-800"
-              >
-                Product details
-              </Link>
-            )}
-            {variant.specs.map((spec, i) => (
-              <a
-                key={i}
-                href={spec.pdf}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent('specification_download', {
-                    file_name: spec.pdf.split('/').pop(),
-                    file_extension: 'pdf',
-                    link_url: spec.pdf,
-                    product_id: variant.id,
-                    product_name: variant.name,
-                  })
-                }
-                className="inline-flex h-10 items-center justify-center rounded-md border border-primary-200 px-3 text-sm font-semibold text-primary-700 transition hover:border-primary-600 hover:bg-primary-50"
-              >
-                <svg className="mr-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-                {spec.label}
-              </a>
-            ))}
-          </div>
-        )}
+        <div className="mt-auto flex flex-wrap gap-2 pt-5">
+          {variant.slug && (
+            <Link
+              href={productPath(variant.slug)}
+              className="inline-flex h-10 items-center justify-center rounded-md bg-primary-700 px-3 text-sm font-semibold text-white transition hover:bg-primary-800"
+            >
+              Product details
+            </Link>
+          )}
+          {variant.specs.map((spec) => (
+            <ProductPdfLink key={spec.pdf} productId={variant.id} productName={variant.name} href={spec.pdf} label={spec.label} />
+          ))}
+          {!variant.slug && <QuoteLink context="accessory_card" category="ami" topic={variant.name} productId={variant.id} label="Request a Quote" />}
+        </div>
       </div>
     </article>
   );
@@ -342,6 +323,8 @@ function CategoryOverviewCard({
   const [imgError, setImgError] = useState(false);
   const productCount = getCategoryCount(category);
   const summary = getCategorySummary(category);
+  const models = category.subCategories?.flatMap((group) => group.variants) ?? [];
+  const device = category.variants?.[0];
 
   return (
     <article
@@ -350,7 +333,7 @@ function CategoryOverviewCard({
       }`}
     >
       <button type="button" onClick={onSelect} className="flex flex-1 flex-col text-left">
-        <div className="flex h-64 w-full items-center justify-center overflow-hidden bg-slate-50 p-2">
+        <div className="flex h-44 sm:h-60 w-full items-center justify-center overflow-hidden bg-slate-50 p-2">
           {!imgError ? (
             <Image
               src={category.image}
@@ -374,6 +357,13 @@ function CategoryOverviewCard({
         </div>
       </button>
       <div className="px-5 pb-5">
+        <div className="flex flex-wrap items-center gap-x-4 text-sm">
+          {models.map((model) => model.slug && (
+            <Link key={model.id} href={productPath(model.slug)} className="inline-flex min-h-10 items-center text-slate-700 underline underline-offset-4 hover:text-primary-800">{modelLabel(model, 'en')}</Link>
+          ))}
+          {device && <Link href="/solutions/lorawan-prepaid-water-metering/#connectivity" className="inline-flex min-h-10 items-center text-slate-700 underline underline-offset-4">Compare the CIU, DCU and gateway</Link>}
+          {device?.specs.map((spec) => <ProductPdfLink key={spec.pdf} productId={device.id} productName={device.name} href={spec.pdf} label={spec.label} />)}
+        </div>
         {category.slug ? (
           <Link href={productPath(category.slug)} className="inline-flex min-h-10 items-center font-semibold text-primary-700 hover:text-primary-900">
             Explore the category guide
@@ -476,7 +466,7 @@ export default function ProductsSection() {
   };
 
   return (
-    <section id="products" className="bg-[#f6f8fb] py-20">
+    <section id="products" className="scroll-mt-20 bg-[#f6f8fb] py-10 lg:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12 grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
@@ -516,9 +506,11 @@ export default function ProductsSection() {
           ))}
         </div>
 
-        <ProjectSelectionGuide />
-
-        <TokenWorkflowGuide />
+        <details className="mt-8 rounded-lg border border-slate-200 bg-white px-5">
+          <summary className="cursor-pointer py-5 text-lg font-bold text-primary-800">How to select a meter and set up STS token sales</summary>
+          <ProjectSelectionGuide />
+          <TokenWorkflowGuide />
+        </details>
 
         <div ref={detailsRef} className="scroll-mt-24">
           {activeCategory && <ProductDetailSection category={activeCategory} />}

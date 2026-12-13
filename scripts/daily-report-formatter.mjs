@@ -23,6 +23,7 @@ export function buildDailyReportData(raw = {}) {
   const downloads = buildDownloads(raw.downloads);
   const french = buildFrenchSummary(raw.french, sources.ga4);
   const conversions = buildConversions({
+    date: raw.date,
     french,
     site: raw.siteConversions,
     downloadCount: downloads.total,
@@ -348,9 +349,10 @@ function summarizeInquiry(value) {
 }
 
 function summarizeActions(value) {
-  const summary = { whatsapp: 0, email: 0, pdf: 0, languageSwitches: 0 };
+  const summary = { cta: null, whatsapp: 0, email: 0, pdf: 0, languageSwitches: 0 };
   for (const row of rows(value?.rows)) {
     const count = number(row.eventCount);
+    if (row.eventName === 'inquiry_cta_click') summary.cta = (summary.cta || 0) + count;
     if (['fr_whatsapp_click', 'whatsapp_click'].includes(row.eventName)) summary.whatsapp += count;
     if (['fr_email_click', 'email_click'].includes(row.eventName)) summary.email += count;
     if (row.eventName === 'fr_specification_download') summary.pdf += count;
@@ -359,7 +361,13 @@ function summarizeActions(value) {
   return summary;
 }
 
-function buildConversions({ french, site, downloadCount, ga4Available }) {
+// A reliable empty row set implies zero only for full days after the CTA rollout.
+function quoteClicks(report, date, fullWindowFrom) {
+  if (!Array.isArray(report?.rows) || report.quality?.countsReliable === false) return null;
+  return summarizeActions(report).cta ?? (date >= fullWindowFrom && report.quality?.countsReliable === true ? 0 : null);
+}
+
+function buildConversions({ date, french, site, downloadCount, ga4Available }) {
   if (!ga4Available) return null;
   const inquiry = summarizeInquiry(site?.inquiryToday);
   const actions = summarizeActions(site?.actionsToday);
@@ -370,10 +378,15 @@ function buildConversions({ french, site, downloadCount, ga4Available }) {
     inquiries: site ? (inquiry.successKnown ? inquiry.successes : null)
       : (french?.inquirySuccessKnown ? french.inquirySuccesses : null),
     starts: site ? inquiry.starts : null,
+    verificationIssues: inquiry.countsReliable === false ? null
+      : sum(rows(site?.inquiryToday?.rows).filter((row) => row.eventName === 'inquiry_verification_issue'), 'eventCount'),
     attempts: site ? inquiry.attempts : null,
     errors: site && inquiry.successKnown ? inquiry.errors : null,
     dimensionStatus: inquiry.dimensionStatus,
     countsReliable: inquiry.countsReliable,
+    ctaToday: quoteClicks(site?.actionsToday, date, '2026-12-14'),
+    cta30: quoteClicks(site?.actions30, date, '2027-01-12'),
+    actionsLimited: [site?.actionsToday, site?.actions30].some((value) => value?.quality?.countsReliable === false),
     whatsapp: site ? actions.whatsapp : french?.whatsapp || 0,
     email: site ? actions.email : french?.email || 0,
     unclassifiedContacts: sum(rows(site?.actionsToday?.rows).filter((row) => row.eventName === 'contact_click'), 'eventCount'),
@@ -497,6 +510,11 @@ function renderConversions(data) {
   if (!value) return '';
   const lines = [];
   if (value.scope !== 'all') lines.push('- 历史数据仅含法语表单及联系点击，英语未知；PDF 为全站');
+  if (value.ctaToday != null || value.cta30 != null) {
+    lines.push(`- 询价入口点击（非提交） 今日 ${value.ctaToday ?? '未知'} | 近30天 ${value.cta30 ?? '未知'}`);
+  }
+  if (value.actionsLimited) lines.push('- 联系和询价入口的点击数据受限，请核对原始报告');
+  if (value.verificationIssues > 0) lines.push(`- 填写期间验证等待或异常 ${value.verificationIssues} 次，单独统计，不计为提交`);
   if (value.starts > 0 || value.attempts > 0) lines.push(`- 全站表单：开始 ${value.starts} | 提交回执 ${value.attempts} | 错误 ${value.errors ?? '未知'}`);
   if (!value.starts && !value.attempts && (value.recent30?.attempts > 0 || value.recent90?.attempts > 0)) {
     lines.push(`- 全站提交回执：近30天 ${value.recent30.attempts} | 近90天 ${value.recent90.attempts}`);

@@ -395,6 +395,19 @@ test('all-site totals combine English and French once and exclude failed submits
   assert.equal(result.attempts, 7);
 });
 
+test('quote clicks stay separate from submissions and truncated CTA counts stay unknown', () => {
+  const rows = [{ eventName: 'inquiry_cta_click', eventCount: '3' }, { eventName: 'inquiry_cta_click', eventCount: '5' }];
+  const raw = makeRaw({ siteConversions: {
+    inquiryToday: { controlledDimensionsAvailable: true, rows: [{ eventName: 'inquiry_verification_issue', eventCount: '9' }] },
+    actionsToday: { rows }, actions30: { rows, quality: { countsReliable: false } },
+  } });
+  assert.equal(buildDailyReportData(raw).conversions.inquiries, 0);
+  assert.equal(buildDailyReportData(raw).conversions.attempts, 0);
+  assert.match(render(raw), /验证等待或异常 9 次/);
+  assert.match(render(raw), /询价入口点击（非提交） 今日 8 \| 近30天 未知/);
+  assert.match(render(raw), /点击数据受限/);
+});
+
 test('unknown submit dimensions or unclassified results never mean zero successes', () => {
   for (const controlledDimensionsAvailable of [true, false]) {
     const raw = makeRaw({ siteConversions: {
@@ -473,4 +486,15 @@ test('rolling-window quality limits stay visible even when today is complete', (
   } });
   assert.match(render(raw), /近90天询盘数据受阈值、抽样或截断等限制/);
   assert.match(render(raw), /近90天 未知/);
+});
+
+test('an empty CTA report needs a complete measured period and reliable counts to mean zero', () => {
+  const empty = { rows: [], quality: { countsReliable: true } };
+  const at = (date) => buildDailyReportData({ ...makeRaw({ siteConversions: {
+    actionsToday: empty, actions30: empty,
+  } }), date }).conversions;
+  assert.equal(at('2026-12-13').ctaToday, null);
+  assert.equal(at('2026-12-14').ctaToday, 0);
+  assert.equal(at('2027-01-11').cta30, null);
+  assert.equal(at('2027-01-12').cta30, 0);
 });

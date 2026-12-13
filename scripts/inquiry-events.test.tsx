@@ -6,23 +6,31 @@ import { createRoot } from 'react-dom/client';
 import { JSDOM } from 'jsdom';
 import FrenchInquiryForm from '../components/FrenchInquiryForm';
 import ContactSection from '../components/ContactSection';
+import { inquiryContext, workerProductId } from '../lib/inquiryContext';
+
+// Run the actual validation module under tsx without compiling the separate
+// Worker package using Next's browser TypeScript target.
+const workerValidationFile = '../workers/inquiry/src/validation.ts';
 
 // The DOM never loads remote resources. fetch, Turnstile and gtag stay local.
 test('real form event handlers classify results without sending customer data', async () => {
+  const { validateInquiry } = await import(workerValidationFile);
   process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT = 'https://worker.example/v1/inquiries';
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = 'test-site-key';
   for (const language of ['fr', 'en'] as const) {
     for (const scenario of ['native_invalid', 'challenge_missing', 'success', 'honeypot', 'challenge_failed', 'rate_limited', 'invalid_payload', 'delivery_failed', 'network_error'] as const) {
       const dom = new JSDOM('<div id="root"></div>', {
-        url: `https://calinmeters.com/${language === 'fr' ? 'fr/' : ''}?product=water-multi-jet-brass`,
+        url: `https://calinmeters.com/${language === 'fr' ? 'fr/' : ''}?product=water-multi-jet-brass&productName=PRIVATE_PREFILL&buyer=water_utility&category=gas&source=/specs/water-meter/Multi-Jet-Brass.pdf%3Fprivate%3Dvalue#inquiry`,
       });
       const { window } = dom;
       Object.assign(globalThis, { window, document: window.document, FormData: window.FormData, IS_REACT_ACT_ENVIRONMENT: true });
       const events: Array<{ name: string; params: Record<string, unknown> }> = [];
       window.gtag = (_command: unknown, name: unknown, params: unknown) => events.push({ name: String(name), params: params as Record<string, unknown> });
       let networkCalls = 0;
-      globalThis.fetch = async () => {
+      const sent: unknown[] = [];
+      globalThis.fetch = async (_url, init) => {
         networkCalls += 1;
+        sent.push(JSON.parse(String(init?.body)));
         if (scenario === 'network_error') throw new TypeError('synthetic offline');
         const outcome = {
           challenge_failed: [400, 'turnstile_failed'], rate_limited: [429, 'rate_limited'],
@@ -47,6 +55,8 @@ test('real form event handlers classify results without sending customer data', 
         });
         assert.equal(renderCalls, 1, `${language}/${scenario}: challenge initializes, including cached-script remounts`);
         const form = window.document.querySelector('form')!;
+        assert.ok(form.closest('#inquiry.scroll-mt-24'));
+        assert.equal(form.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled, scenario === 'challenge_missing');
         const startName = language === 'fr' ? 'fr_quote_start' : 'contact_form_start';
         const submitName = language === 'fr' ? 'fr_quote_submit' : 'contact_form_submit';
         if (scenario !== 'native_invalid') {
@@ -63,6 +73,11 @@ test('real form event handlers classify results without sending customer data', 
         }
         if (scenario === 'honeypot') form.querySelector<HTMLInputElement>('input[name="website"]')!.value = 'synthetic-spam';
         await act(async () => { form.requestSubmit(); });
+        if (scenario === 'challenge_missing' || scenario === 'challenge_failed') {
+          await act(async () => { form.requestSubmit(); });
+          assert.ok(form.querySelector('a[href^="mailto:"]'));
+          assert.ok(form.querySelector('a[href^="https://wa.me/"]'));
+        }
         assert.equal(events.filter(e => e.name === startName).length, 1, `${language}/${scenario}: one start`);
         const submits = events.filter(e => e.name === submitName);
         if (scenario === 'honeypot') {
@@ -71,13 +86,20 @@ test('real form event handlers classify results without sending customer data', 
         } else {
           const expected = { native_invalid: 'validation_error', challenge_missing: 'challenge_error', success: 'success', challenge_failed: 'challenge_error', rate_limited: 'rate_limited', invalid_payload: 'validation_error', delivery_failed: 'server_error', network_error: 'server_error' }[scenario];
           assert.deepEqual(submits.map(e => e.params.result), [expected], `${language}/${scenario}`);
+          assert.equal(submits[0].params.source_page, '/specs/water-meter/Multi-Jet-Brass.pdf');
+          assert.equal(submits[0].params.product_category, 'water');
+          assert.equal(submits[0].params.product_id, 'water-multi-jet-brass');
+          if (language === 'en') assert.equal(submits[0].params.buyer_type, 'water_utility');
+          if (scenario === 'challenge_missing') assert.equal(submits[0].params.challenge_reason, 'missing_token');
+          if (scenario === 'challenge_failed') assert.equal(submits[0].params.challenge_reason, 'siteverify_failed');
           if (language === 'fr') {
             assert.equal(submits[0].params.product_id, 'water-multi-jet-brass');
             if (scenario !== 'native_invalid') assert.equal(submits[0].params.buyer_type, 'distributor');
           }
         }
         assert.equal(networkCalls, ['native_invalid', 'challenge_missing'].includes(scenario) ? 0 : 1);
-        assert.doesNotMatch(JSON.stringify(events), /PRIVATE_TEST_VALUE|private-test@|synthetic-token|synthetic-spam/);
+        if (sent.length) assert.equal(validateInquiry(sent[0]).ok, true, 'actual Worker validation accepts the form payload');
+        assert.doesNotMatch(JSON.stringify(events), /PRIVATE_TEST_VALUE|PRIVATE_PREFILL|private-test@|synthetic-token|synthetic-spam|private=value/);
         if (scenario === 'native_invalid') {
           await new Promise(resolve => setTimeout(resolve, 1));
           await act(async () => { form.requestSubmit(); });
@@ -89,5 +111,82 @@ test('real form event handlers classify results without sending customer data', 
         dom.window.close();
       }
     }
+  }
+});
+
+test('query parameters are allowlisted and accessories stay outside the Worker product enum', async () => {
+  const { validateInquiry } = await import(workerValidationFile);
+  const dom = new JSDOM('', { url: 'https://calinmeters.com/' });
+  Object.assign(globalThis, { window: dom.window });
+  try {
+    for (const id of ['gateway', 'dcu', 'ciu']) {
+      dom.window.history.replaceState({}, '', '/?buyer=water_integrator&category=water&product=' + id + '&source=/specs/gateway/CAL-025.pdf');
+      const context = inquiryContext('en');
+      assert.equal(context.product_id, id);
+      assert.equal(context.product_category, 'ami');
+      assert.equal(context.buyer_type, 'water_integrator');
+      assert.equal(context.source_page, '/specs/gateway/CAL-025.pdf');
+      assert.equal(workerProductId(context.product_id), '');
+      assert.equal(validateInquiry({
+        productId: workerProductId(context.product_id), productName: id, sourcePage: context.source_page,
+        language: 'en', turnstileToken: 'mock', contactName: 'Example', email: 'test@example.org', message: 'Sample',
+      }).ok, true);
+    }
+    for (const source of ['https://external.example/', '/private-text/', 'https://private:abc@calinmeters.com/fr/']) {
+      dom.window.history.replaceState({}, '', '/?product=__proto__&category=private&buyer=private&source=' + encodeURIComponent(source));
+      assert.deepEqual(inquiryContext('en'), {
+        source_page: '/', product_id: 'not_selected', product_category: 'not_selected', buyer_type: 'not_selected', interface_language: 'en',
+      });
+    }
+  } finally {
+    dom.window.close();
+  }
+});
+
+test('expired and failed widgets preserve the draft until a new token is available', async () => {
+  process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT = 'https://worker.example/v1/inquiries';
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = 'test-site-key';
+  const dom = new JSDOM('<div id="root"></div>', { url: 'https://calinmeters.com/?buyer=integrator&category=water#inquiry' });
+  const { window } = dom;
+  Object.assign(globalThis, { window, document: window.document, FormData: window.FormData, IS_REACT_ACT_ENVIRONMENT: true });
+  let controls!: Parameters<NonNullable<Window['turnstile']>['render']>[1];
+  const issues: string[] = [];
+  window.gtag = (_command, event, params) => {
+    if (event === 'inquiry_verification_issue') issues.push((params as { challenge_reason: string }).challenge_reason);
+  };
+  window.turnstile = {
+    render: (_target, options) => {
+      controls = options;
+      options.callback('test-token');
+      return 'test-widget';
+    },
+    reset: () => controls.callback('new-token'),
+  };
+  const root = createRoot(window.document.getElementById('root')!);
+  try {
+    for (const locale of ['en', 'fr']) {
+      await act(async () => { root.render(locale === 'en' ? <ContactSection /> : <FrenchInquiryForm />); });
+      const form = window.document.querySelector('form')!;
+      const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const draft = form.querySelector('textarea')!;
+      draft.value = 'local-only';
+      if (locale === 'fr') {
+        assert.equal(form.querySelector<HTMLSelectElement>('#buyerType')!.value, 'integrator');
+        assert.equal(form.querySelector<HTMLSelectElement>('#productCategory')!.value, 'water');
+      }
+      await act(async () => { form.querySelector('select')!.dispatchEvent(new window.FocusEvent('focusin', { bubbles: true })); });
+      for (const callback of ['expired-callback', 'error-callback'] as const) {
+        assert.equal(submit.disabled, false);
+        await act(async () => { controls[callback](); controls[callback](); });
+        assert.equal(submit.disabled, true);
+        await act(async () => { form.querySelector<HTMLButtonElement>('button[type=button]')!.click(); });
+        assert.equal(submit.disabled, false);
+        assert.equal(draft.value, 'local-only');
+      }
+      assert.deepEqual(issues.splice(0), ['expired', 'widget_error']);
+    }
+  } finally {
+    await act(async () => { root.unmount(); });
+    window.close();
   }
 });

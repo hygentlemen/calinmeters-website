@@ -66,6 +66,10 @@ export default function FaqSection() {
           ))}
         </div>
 
+        <p className="mx-auto mb-6 max-w-3xl text-center text-sm text-slate-700">
+          Already use a payment app? <a className="font-semibold text-primary-800 underline underline-offset-4" href="/solutions/sts-vending-system-api/#transaction-flow">Follow a mobile money payment through STS vending and reconciliation.</a>
+        </p>
+
         {/* FAQ items */}
         <div className="max-w-3xl mx-auto space-y-3">
           {faqCategories[activeTopic]?.items.map((item, i) => (

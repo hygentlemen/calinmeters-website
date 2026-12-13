@@ -22,8 +22,11 @@ const SEARCH_CONSOLE_DELAY_DAYS = 3;
 const GA_REPORT_CONCURRENCY = 3;
 const GA_REPORT_RETRY_ATTEMPTS = 3;
 const GA_REPORT_RETRY_BASE_DELAY_MS = 750;
-const SITE_INQUIRY_EVENTS = ['contact_form_start', 'contact_form_submit', 'fr_quote_start', 'fr_quote_submit'];
+const SITE_INQUIRY_EVENTS = [
+  'contact_form_start', 'contact_form_submit', 'fr_quote_start', 'fr_quote_submit', 'inquiry_verification_issue',
+];
 const SITE_ACTION_EVENTS = [
+  'inquiry_cta_click',
   'whatsapp_click',
   'email_click',
   'contact_click',
@@ -661,9 +664,11 @@ async function getEventDimensionStatus({ analyticsData, gaProperty, dateRange })
     }));
     if (!Array.isArray(response.data.dimensions)) throw new Error('Missing metadata response');
     const names = new Set(response.data.dimensions.map(({ apiName }) => apiName));
+    const optional = ['customEvent:source_page', 'customEvent:challenge_reason'].filter((name) => names.has(name));
     return {
       lookupStatus: 'available',
       available: expected.filter((name) => names.has(name)),
+      optional,
       missing: expected.filter((name) => !names.has(name)),
     };
   } catch {
@@ -674,7 +679,9 @@ async function getEventDimensionStatus({ analyticsData, gaProperty, dateRange })
 }
 
 async function runControlledEventReport({ analyticsData, gaProperty, dimensionStatus, dateRange, events, customDimensions }) {
-  let selected = customDimensions.filter((name) => dimensionStatus.available.includes(name));
+  const optional = (dimensionStatus.optional || []).filter((name) =>
+    name !== 'customEvent:challenge_reason' || events === SITE_INQUIRY_EVENTS);
+  let selected = [...customDimensions.filter((name) => dimensionStatus.available.includes(name)), ...optional];
   const options = {
     analyticsData, gaProperty, dateRange,
     metrics: ['eventCount'], limit: 100, includeQuality: true,
@@ -692,7 +699,7 @@ async function runControlledEventReport({ analyticsData, gaProperty, dimensionSt
     report = await runGaReport({ ...options, dimensions: ['eventName', ...selected] });
   }
   return {
-    controlledDimensionsAvailable: selected.length === customDimensions.length,
+    controlledDimensionsAvailable: customDimensions.every((name) => selected.includes(name)),
     resultDimensionAvailable: selected.includes('customEvent:result'),
     dimensionStatus: {
       lookupStatus,
@@ -719,19 +726,25 @@ function normalizeInquiryRows(rows) {
     productId: row['customEvent:product_id'] || '',
     buyerType: row['customEvent:buyer_type'] || '',
     result: row['customEvent:result'] || '',
+    sourcePage: row['customEvent:source_page'] || '',
+    challengeReason: row['customEvent:challenge_reason'] || '',
     eventCount: row.eventCount || '0',
   }));
 }
 
 async function runSiteActionReport(options) {
   const report = await runControlledEventReport({
-    ...options, events: SITE_ACTION_EVENTS, customDimensions: ['customEvent:product_id'],
+    ...options, events: SITE_ACTION_EVENTS,
+    customDimensions: ['customEvent:product_id', 'customEvent:product_category', 'customEvent:buyer_type'],
   });
   return {
     ...report,
     rows: report.rows.map((row) => ({
       eventName: row.eventName,
       productId: row['customEvent:product_id'] || '',
+      productCategory: row['customEvent:product_category'] || '',
+      buyerType: row['customEvent:buyer_type'] || '',
+      sourcePage: row['customEvent:source_page'] || '',
       eventCount: row.eventCount || '0',
     })),
   };
