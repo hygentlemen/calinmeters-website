@@ -1,4 +1,5 @@
 import { CalinVideo } from '@/components/guides/CalinVideo';
+import videos from '@/data/calin-videos.json';
 import { categoryName, buyerFit, modelLabel, ProjectLinks } from '@/components/catalog/ModelChoice';
 import { QuoteLink } from '@/components/catalog/QuoteLink';
 import { BuyerInquiryLink } from '@/components/catalog/BuyerInquiryLink';
@@ -130,17 +131,52 @@ export function CategoryAuthorityPage({
       </section>
 
       {category === 'electricity' && (
-        <section id="keypad-guide" className="mx-auto grid max-w-7xl scroll-mt-24 items-center gap-6 px-4 pt-10 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
+        <section id="keypad-guide" className="mx-auto grid max-w-7xl scroll-mt-24 items-center gap-6 px-4 pt-10 sm:px-6 lg:grid-cols-2 lg:gap-x-14 lg:px-8">
           <div>
             <h2 className="text-2xl font-bold text-slate-950 sm:text-3xl">{isFrench ? 'Clavier intégré ou CIU séparée ?' : 'Built-in keypad or separate CIU?'}</h2>
             <p className="mt-4 leading-7 text-slate-700">{isFrench
               ? 'Si le compteur se trouve sur un poteau ou dans un coffret fermé, une CIU compatible permet la saisie du jeton à l’intérieur. Vérifiez la liaison locale séparément du réseau de télérelève.'
               : 'Check where residents will enter their tokens. A compatible indoor keypad can serve a meter in a locked cabinet. Choose the local keypad link separately from the network used to collect readings.'}</p>
-            <Link className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-4" href="/guides/split-vs-integrated-prepaid-electricity-meter/" hrefLang="en">
+            <Link className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-4" href={videos.split.path} hrefLang="en">
               {isFrench ? 'Voir la vidéo et le comparatif en anglais' : 'Compare five CALIN electricity meters'} →
             </Link>
           </div>
-          {!isFrench && <CalinVideo id="split" />}
+          {!isFrench && <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1"><CalinVideo id="split" /></div>}
+          <nav aria-label={isFrench ? 'Autres vidéos de sélection en anglais' : 'More selection videos'} className="border-t border-slate-200 pt-4 text-sm">
+            <p className="font-bold text-slate-950">{isFrench ? 'Autres vidéos en anglais' : 'More selection videos'}</p>
+            <div className="flex flex-wrap gap-x-6">
+              <Link href={videos.phase.path} hrefLang="en" className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-4">
+                {isFrench ? 'Monophasé ou triphasé ?' : 'Single-phase or three-phase?'}
+              </Link>
+              <Link href={videos.network.path} hrefLang="en" className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-4">
+                {isFrench ? 'CA168 autonome, GPRS ou LoRaWAN ?' : 'CA168 standalone, GPRS or LoRaWAN?'}
+              </Link>
+            </div>
+          </nav>
+        </section>
+      )}
+
+      {category === 'water' && (
+        <section id="water-selection-guide" className="mx-auto grid max-w-7xl scroll-mt-24 items-center gap-6 px-4 pt-10 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
+          <div>
+            <h2 className="text-2xl font-bold text-slate-950 sm:text-3xl">
+              {isFrench ? 'Compteur multijet ou à ultrasons ?' : 'Multi-jet or ultrasonic water meter?'}
+            </h2>
+            <p className="mt-4 leading-7 text-slate-700">{isFrench
+              ? 'Pour un branchement DN40, examinez le CA568-R01 multijet en laiton. Si votre cahier des charges impose le DN20 et un rapport R250, le CA568-R22 à ultrasons répond à ces deux critères.'
+              : 'For a DN40 connection, consider the CA568-R01 brass multi-jet meter. If you need DN20 and a range ratio of R250, the CA568-R22 ultrasonic model meets both requirements.'}</p>
+            <Link href={videos.water.path} hrefLang="en" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-4">
+              {isFrench ? 'Voir la vidéo et les fiches techniques en anglais' : 'Compare CA568 models and datasheets'}
+            </Link>
+          </div>
+          {isFrench ? (
+            <Link href={videos.water.path} hrefLang="en" className="block overflow-hidden rounded-xl shadow-sm hover:shadow-md">
+              {/* The video cover is a static media asset outside the product image manifest. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/media/calin/water.jpg" width={1920} height={1080} loading="lazy" className="aspect-video w-full object-cover"
+                alt="Regarder la vidéo en anglais sur les compteurs d’eau prépayés multijets et à ultrasons" />
+            </Link>
+          ) : <CalinVideo id="water" />}
         </section>
       )}
 

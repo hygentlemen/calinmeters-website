@@ -163,6 +163,7 @@ export function WaterTroubleshootingGuide() {
 
         <nav aria-label="Related water meter pages" className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 py-8 text-sm font-semibold text-primary-700">
           <Link className="underline underline-offset-4" href="/products/sts-prepaid-water-meter/">Compare prepaid water meters</Link>
+          <Link className="underline underline-offset-4" href="/guides/multi-jet-vs-ultrasonic-prepaid-water-meter/">Multi-jet vs. ultrasonic selection video</Link>
           <Link className="underline underline-offset-4" href="/products/sts-prepaid-multi-jet-water-meter-brass/">Brass multi-jet water meter</Link>
           <Link className="underline underline-offset-4" href="/products/sts-prepaid-ultrasonic-water-meter/">Ultrasonic water meter</Link>
         </nav>

@@ -1,4 +1,5 @@
 import { TrackedContactLink } from '@/components/TrackedContactLink';
+import videos from '@/data/calin-videos.json';
 import { categoryName, buyerFit, modelLabel, ProjectLinks } from '@/components/catalog/ModelChoice';
 import { QuoteLink } from '@/components/catalog/QuoteLink';
 import Image from '@/components/StaticImage';
@@ -100,14 +101,29 @@ export function ProductDetailPage({
                 </li>
               ))}
             </ul>
-            {family === 'CA168' && <nav aria-label={isFrench ? 'Vidéos en anglais' : 'Video guides'} className="mt-5 flex flex-wrap items-center gap-x-6 border-t border-slate-200 pt-2 text-sm">
+            {kind === 'electricity' && <nav aria-label={isFrench ? 'Vidéos en anglais' : 'Video guides'} className="mt-5 flex flex-wrap items-center gap-x-6 border-t border-slate-200 pt-2 text-sm">
               <span className="font-bold text-slate-950">{isFrench ? 'Vidéos en anglais' : 'Video guides'}</span>
               {[
-                ['/guides/split-vs-integrated-prepaid-electricity-meter/', isFrench ? 'Choisir le clavier' : 'Choose a keypad'],
-                ['/guides/how-to-top-up-ca168-prepaid-electricity-meter/', isFrench ? 'Exemple de recharge CA168' : 'CA168 top-up example'],
-                ['/guides/sts-token-rejected/', isFrench ? 'Jeton refusé' : 'Check a rejected token'],
+                [videos.phase.path, isFrench ? 'Monophasé ou triphasé ?' : 'Single-phase or three-phase?'],
+                ...(family === 'CA168' ? [
+                  [videos.network.path, isFrench ? 'Autonome, GPRS ou LoRaWAN ?' : 'Standalone, GPRS or LoRaWAN?'],
+                  [videos.split.path, isFrench ? 'Choisir le clavier' : 'Choose a keypad'],
+                  [videos.topup.path, isFrench ? 'Exemple de recharge CA168' : 'CA168 top-up example'],
+                  [videos.rejected.path, isFrench ? 'Jeton refusé' : 'Check a rejected token'],
+                ] : []),
               ].map(([href, label]) => <Link key={href} href={href} hrefLang="en" className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-4">{label} →</Link>)}
             </nav>}
+            {kind === 'water' && (
+              <nav aria-label={isFrench ? 'Guide vidéo en anglais' : 'Water meter video guide'} className="mt-5 flex flex-wrap items-center gap-x-6 border-t border-slate-200 pt-2 text-sm">
+                <span className="font-bold text-slate-950">{isFrench ? 'Vidéo en anglais' : 'Video guide'}</span>
+                <Link href={videos.water.path} hrefLang="en" className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-4">
+                  {isFrench ? 'Comparer les compteurs multijets et à ultrasons' : 'Compare multi-jet and ultrasonic water meters'}
+                </Link>
+                <Link href={videos.water.path + '#comparison'} hrefLang="en" className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-4">
+                  {isFrench ? 'Diamètres et plages de débit' : 'Pipe sizes and flow ranges'}
+                </Link>
+              </nav>
+            )}
             <ProjectLinks category={kind} locale={locale} manufacturing={family === 'CA368'} />
           </div>
         </section>

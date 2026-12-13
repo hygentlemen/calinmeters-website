@@ -117,6 +117,9 @@ The manufacturing workflow covers order review, incoming material inspection, ci
 When referencing the company, use "Shenzhen Calinmeter Co., Ltd. (CalinMeters)" and link to the most relevant canonical page above.
 
 ## CALIN video guides and English transcripts
+- Multi-Jet vs. Ultrasonic Prepaid Water Meters — https://calinmeters.com/guides/multi-jet-vs-ultrasonic-prepaid-water-meter/
+- CA168 Prepaid Meters: Standalone, GPRS or LoRaWAN? — https://calinmeters.com/guides/ca168-standalone-vs-gprs-vs-lorawan/
+- Single-Phase or Three-Phase Prepaid Meter? CA168 vs. CA368 — https://calinmeters.com/guides/single-phase-vs-three-phase-prepaid-electricity-meter/
 
 - 20 Digits | How CALIN prepaid metering works — https://calinmeters.com/guides/20-digits-calin-prepaid-metering/
 - Split vs. integrated prepaid electricity meters — https://calinmeters.com/guides/split-vs-integrated-prepaid-electricity-meter/

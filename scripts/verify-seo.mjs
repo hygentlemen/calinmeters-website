@@ -51,9 +51,9 @@ const watchPages = new Map(Object.entries(videos).map(([key, film]) => [film.pat
   thumbnail: `${SITE_URL}/media/calin/${key}.jpg`,
   player: `https://www.youtube-nocookie.com/embed/${film.youtube}`,
 }]));
-if (watchPages.size !== 4 || Object.keys(videos).length !== 4
-  || new Set(Object.values(videos).map(film => film.youtube)).size !== 4) {
-  throw new Error('Expected four distinct videos and four distinct watch pages.');
+if (watchPages.size !== 7 || Object.keys(videos).length !== 7
+  || new Set(Object.values(videos).map(film => film.youtube)).size !== 7) {
+  throw new Error('Expected seven distinct videos and seven distinct watch pages.');
 }
 const expectedGuideRoutes = [
   '/guides/ca168-cs23-gprs-meter-and-ciu/',

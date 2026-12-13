@@ -74,8 +74,22 @@ export function BrandFilm() {
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
           <QuoteLink context="home_film" topic="Prepaid meter configuration and project quote" label="Request a project quote" />
-          <Link className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-4" href="/guides/split-vs-integrated-prepaid-electricity-meter/">Compare keypad setups</Link>
         </div>
+        <nav aria-label="Meter selection videos" className="mt-6 border-t border-slate-200 pt-4">
+          <h3 className="font-semibold text-slate-900">Which meter fits your project?</h3>
+          <div className="mt-1 grid gap-x-4 text-sm sm:grid-cols-2">
+            {([
+              ['phase', 'Single or three phase?'],
+              ['network', 'GPRS, LoRaWAN or standalone?'],
+              ['split', 'Built-in or separate keypad?'],
+              ['water', 'Multi-jet or ultrasonic water meter?'],
+            ] as const).map(([key, label]) => (
+              <Link key={key} href={videos[key].path} className="inline-flex min-h-11 items-center py-2 font-semibold text-primary-800 underline decoration-primary-200 underline-offset-4 hover:decoration-primary-700">
+                {label}
+              </Link>
+            ))}
+          </div>
+        </nav>
       </div>
       <CalinVideo id="brand" />
     </section>

@@ -137,6 +137,7 @@ export default function GprsMeterGuidePage() {
         <nav aria-label="Related metering guides" className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 py-8 text-sm font-semibold text-primary-700">
           <Link className="underline underline-offset-4" href={productHref}>CA168-CS23 product details</Link>
           <Link className="underline underline-offset-4" href="/products/sts-prepaid-electricity-meter/">Compare electricity meters</Link>
+          <Link className="underline underline-offset-4" href="/guides/ca168-standalone-vs-gprs-vs-lorawan/">CA168 standalone, GPRS and LoRaWAN comparison</Link>
           <Link className="underline underline-offset-4" href="/solutions/solar-mini-grid-metering/">Solar mini-grid metering</Link>
         </nav>
       </div>
