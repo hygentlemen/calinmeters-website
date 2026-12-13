@@ -34,5 +34,32 @@
     "duration": 54,
     "uploadDate": "2026-12-13T11:20:49+08:00",
     "transcript": "Your prepaid meter rejected a top-up. Do you need to buy another token? Hold on to your receipt. Here are three things to check first. One. Does the meter number on your receipt match the meter you're topping up? A token is issued for one specific meter. Two. Check all twenty digits, in order. Look for a missing digit, or two numbers that changed places. If you spot a typing mistake, enter the correct code. Three. Was this token already accepted? Entering the same token again won't add credit twice. Still having trouble? Note the exact message on the display. Contact your electricity provider privately with your meter number and transaction reference. Ask them to check the payment and token history before you buy again."
+  },
+  "water": {
+    "path": "/guides/multi-jet-vs-ultrasonic-prepaid-water-meter/",
+    "youtube": "-fyp0TNk0E4",
+    "title": "Multi-Jet vs. Ultrasonic Prepaid Water Meters",
+    "description": "Compare CA568-R01 plastic and brass multi-jet meters with the CA568-R22 ultrasonic meter. See how DN40 and DN20 R250 requirements change the choice.",
+    "duration": 71,
+    "uploadDate": "2026-12-13T11:21:50+08:00",
+    "transcript": "Multi-jet or ultrasonic? Which prepaid water meter fits your project? Start with two details. Your pipe size, and the flow range you need. For a residential project on a budget, consider a plastic multi-jet meter. Need a metal body, or a larger connection? The brass range goes up to DN50. Both versions measure flow mechanically, with a range ratio of R80 or R100. The ultrasonic meter uses sound waves to measure flow. It has no moving measuring parts. Here's how to choose. If your plan calls for DN40, look at the brass model. For DN20 with an R250 requirement, choose the ultrasonic model. Both designs support STS prepayment. Customers enter a 20-digit token on the keypad. For remote readings, check network coverage and decide how often you need updates. Send your pipe sizes and flow requirements to CALIN. We'll help you choose a meter."
+  },
+  "network": {
+    "path": "/guides/ca168-standalone-vs-gprs-vs-lorawan/",
+    "youtube": "a3eqtlIsScE",
+    "title": "CA168 Prepaid Meters: Standalone, GPRS or LoRaWAN?",
+    "description": "Compare the CA168-L01, CS23 and S-NS06 for local STS top-ups and remote readings. Check SIM coverage, shared gateways and indoor keypad options.",
+    "duration": 62,
+    "uploadDate": "2026-12-13T14:03:37+08:00",
+    "transcript": "Can residents top up if the mobile signal drops? Yes, with a valid STS token. But can you read that meter from the office? That depends on the network. For a rental property with an accessible meter, the CA168-L01 takes a twenty-digit token on its own keypad. The meter can accept it offline. For scattered sites, consider the CA168-CS23 with a GPRS module. Check that the local operator still supports 2G. Test coverage at the meter and budget for each SIM. For homes close together, look at the CA168-S-NS06. It mounts on a DIN rail. Several LoRaWAN meters can share a gateway. The gateway needs a connection back to your platform. An optional indoor keypad lets residents top up when the meter is locked away. Planning a project? Send us your site layout, meter count and coverage details. Visit calinmeters.com."
+  },
+  "phase": {
+    "path": "/guides/single-phase-vs-three-phase-prepaid-electricity-meter/",
+    "youtube": "8FQJaIIW9_0",
+    "title": "Single-Phase or Three-Phase Prepaid Meter? CA168 vs. CA368",
+    "description": "Choose a CALIN prepaid electricity meter by supply phase and current rating. Compare the CA168-L01 and CA368-WS23 and check when a CT meter is needed.",
+    "duration": 58,
+    "uploadDate": "2026-12-13T14:03:37+08:00",
+    "transcript": "Two shops on the same street can need different prepaid meters. Check the incoming supply first. For a home or shop with single-phase service, consider the CA168. The L01 comes in two maximum current ratings: 80 or 100 amps. For a shop with three-phase, four-wire service, consider the CA368. The WS23 is a direct-connected meter rated up to 100 amps per phase. Compare that limit with the current specified for your site. If the design calls for current transformers, send the CT ratio and secondary rating. Confirm STS prepayment for that exact configuration. For a quote, send Calin your country, supply voltage, phase count, current and meter quantity."
   }
 }

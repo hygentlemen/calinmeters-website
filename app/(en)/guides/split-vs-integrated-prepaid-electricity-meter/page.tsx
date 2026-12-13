@@ -147,6 +147,8 @@ export default function SplitMeterGuidePage() {
           <nav aria-label="Related electricity meter guides" className="flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 py-7 text-sm">
             <Link href={`${category}#comparison`} className={guideLink}>All prepaid electricity meters</Link>
             <Link href="/guides/how-to-top-up-ca168-prepaid-electricity-meter/" className={guideLink}>CA168 top-up demonstration</Link>
+            <Link href="/guides/ca168-standalone-vs-gprs-vs-lorawan/" className={guideLink}>CA168 remote reading options</Link>
+            <Link href="/guides/single-phase-vs-three-phase-prepaid-electricity-meter/" className={guideLink}>Single-phase vs. three-phase selection</Link>
             <Link href={buyerGuides.gprs.href} className={guideLink}>CA168-CS23 and CIU setup</Link>
             <Link href="/solutions/solar-mini-grid-metering/#meter-selection" className={guideLink}>Mini-grid meter selection</Link>
           </nav>

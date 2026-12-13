@@ -25,6 +25,9 @@ const roles = new Set([
   'utility', 'property_operator', 'industrial', 'other',
 ]);
 const paths = new Set([
+  '/guides/multi-jet-vs-ultrasonic-prepaid-water-meter/',
+  '/guides/ca168-standalone-vs-gprs-vs-lorawan/',
+  '/guides/single-phase-vs-three-phase-prepaid-electricity-meter/',
   '/guides/20-digits-calin-prepaid-metering/',
   '/guides/split-vs-integrated-prepaid-electricity-meter/',
   '/guides/how-to-top-up-ca168-prepaid-electricity-meter/',
