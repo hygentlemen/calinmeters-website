@@ -25,6 +25,10 @@ const roles = new Set([
   'utility', 'property_operator', 'industrial', 'other',
 ]);
 const paths = new Set([
+  '/guides/20-digits-calin-prepaid-metering/',
+  '/guides/split-vs-integrated-prepaid-electricity-meter/',
+  '/guides/how-to-top-up-ca168-prepaid-electricity-meter/',
+  '/guides/sts-token-rejected/',
   '/specs/dcu/CAL-II03.pdf',
   '/specs/gateway/CAL-025.pdf',
   '/specs/energy-meter/CA168-GPRS.pdf',

@@ -115,3 +115,10 @@ The manufacturing workflow covers order review, incoming material inspection, ci
 ## Preferred Citation
 
 When referencing the company, use "Shenzhen Calinmeter Co., Ltd. (CalinMeters)" and link to the most relevant canonical page above.
+
+## CALIN video guides and English transcripts
+
+- 20 Digits | How CALIN prepaid metering works — https://calinmeters.com/guides/20-digits-calin-prepaid-metering/
+- Split vs. integrated prepaid electricity meters — https://calinmeters.com/guides/split-vs-integrated-prepaid-electricity-meter/
+- How to top up a CALIN CA168 prepaid electricity meter — https://calinmeters.com/guides/how-to-top-up-ca168-prepaid-electricity-meter/
+- Prepaid electricity token rejected? Three checks — https://calinmeters.com/guides/sts-token-rejected/

@@ -1,3 +1,4 @@
+import { BrandFilm } from '@/components/guides/CalinVideo';
 import { QuoteLink } from '@/components/catalog/QuoteLink';
 import { BuyerRoutes } from '@/components/BuyerRoutes';
 import Image from '@/components/StaticImage';
@@ -174,6 +175,9 @@ function FrenchHomePage() {
         </section>
 
         <BuyerRoutes locale="fr" />
+        <div className="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8">
+          <Link href="/guides/20-digits-calin-prepaid-metering/" hrefLang="en" className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-4">Vidéo en anglais · Le prépaiement CALIN en 45 secondes →</Link>
+        </div>
         <section id="produits" aria-labelledby="french-products-heading" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary-700">{frenchHome.productSection.eyebrow}</p>
@@ -315,6 +319,7 @@ export default function HomePage({ locale }: HomePageProps) {
       <main>
         <BannerCarousel />
         <BuyerRoutes />
+        <BrandFilm />
         <ProductsSection />
         <SolutionsSection />
         <FeaturesSection />

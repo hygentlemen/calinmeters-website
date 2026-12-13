@@ -21,6 +21,8 @@ export function ServiceSupport({ locale = 'en' }: { locale?: 'en' | 'fr' }) {
       <h2 className="w-full text-xl font-bold text-slate-950">{fr ? 'Aide pour un compteur installé' : 'Help with an installed meter'}</h2>
       <a className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline" href="/guides/ca168-cs23-gprs-meter-and-ciu/">{fr ? 'CA168-CS23 et CIU (anglais)' : 'CA168-CS23 meter and CIU setup'}</a>
       <a className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline" href="/guides/water-meter-and-ciu-troubleshooting/">{fr ? 'Compteur d’eau et CIU (anglais)' : 'Water meter and CIU troubleshooting'}</a>
+      <a className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline" href="/guides/how-to-top-up-ca168-prepaid-electricity-meter/">{fr ? 'Recharge CA168 (anglais)' : 'CA168 top-up video'}</a>
+      <a className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline" href="/guides/sts-token-rejected/">{fr ? 'Jeton STS refusé (anglais)' : 'Why was my token rejected?'}</a>
       <QuoteLink locale={locale} context="meter_support" buyer="support" topic={fr ? 'Assistance pour un compteur installé' : 'Installed meter support'}
         label={fr ? 'Demander une assistance' : 'Request technical support'} />
     </div>

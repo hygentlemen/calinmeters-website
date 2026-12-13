@@ -1,0 +1,38 @@
+{
+  "brand": {
+    "path": "/guides/20-digits-calin-prepaid-metering/",
+    "youtube": "oUGSsr_sG8Y",
+    "title": "20 Digits | How CALIN prepaid metering works",
+    "description": "See how a resident loads an STS token, how a utility collects readings and how CALIN tests meters before dispatch.",
+    "duration": 45,
+    "uploadDate": "2026-12-13T11:12:20+08:00",
+    "transcript": "What can twenty digits do? With a Calin prepaid meter, they can light up a home. Enter the code on the keypad. The meter adds credit, even when it's offline. And if the meter is up on a pole? An indoor keypad lets you top up and check your balance from home. For utility teams, connected meters send readings straight to the office. No need to visit every home. At Calin, we build prepaid meters for electricity, water, and gas. We inspect the circuit boards, calibrate the meters, and test them before they ship. Planning a utility or mini-grid project? Talk to Calin."
+  },
+  "split": {
+    "path": "/guides/split-vs-integrated-prepaid-electricity-meter/",
+    "youtube": "30qFrczh2Ug",
+    "title": "Split vs. integrated prepaid electricity meters",
+    "description": "Compare a built-in keypad with a separate indoor CIU for a meter mounted on a pole or inside a locked cabinet.",
+    "duration": 58,
+    "uploadDate": "2026-12-13T11:21:20+08:00",
+    "transcript": "Split or integrated? When choosing a prepaid electricity meter, start with one question. Can residents reach the keypad? If the meter is easy to reach, a built-in keypad keeps things simple. Residents enter their twenty-digit token directly on the meter. But what if the meter sits high on a pole, or inside a locked cabinet? Choose a split setup. The main meter stays in place. A separate indoor keypad is called a customer interface unit, or CIU. Residents can top up and check their balance from home. Before ordering, check the distance between the two units. Ask which local link the model supports. Options include a cable, power line communication, or radio. Remote meter reading is a separate choice. Tell Calin where the meter will go. We'll help you match the keypad to the site."
+  },
+  "topup": {
+    "path": "/guides/how-to-top-up-ca168-prepaid-electricity-meter/",
+    "youtube": "U_4HbasCxnQ",
+    "title": "How to top up a CALIN CA168 prepaid electricity meter",
+    "description": "Follow the 20-digit STS token from the receipt to the keypad. See the acceptance message and balance check on the demonstration meter.",
+    "duration": 56,
+    "uploadDate": "2026-12-13T11:21:04+08:00",
+    "transcript": "Here's how to top up your CALIN prepaid electricity meter. First, check the meter number on your receipt. It must match the meter you're topping up. Find the 20-digit token on your receipt or in your text message. That's the code you'll enter on the keypad. Read it in groups of four, from left to right. Take your time. Check each group as you go. After the last digit, press the bottom right key with the bent arrow. Watch the screen. When it says “Accept”, your credit has been added. On this model, you can also check your remaining credit. Press 0, then 7, then the same arrow key. If your token is rejected, check the digits and the meter number. Still stuck? Contact your electricity provider with your transaction reference. For more meter guides, visit calinmeters.com."
+  },
+  "rejected": {
+    "path": "/guides/sts-token-rejected/",
+    "youtube": "D_KYPEECue0",
+    "title": "Prepaid electricity token rejected? Three checks",
+    "description": "Check the meter number, the sequence of all 20 digits and whether the credit was already accepted before you buy another token.",
+    "duration": 54,
+    "uploadDate": "2026-12-13T11:20:49+08:00",
+    "transcript": "Your prepaid meter rejected a top-up. Do you need to buy another token? Hold on to your receipt. Here are three things to check first. One. Does the meter number on your receipt match the meter you're topping up? A token is issued for one specific meter. Two. Check all twenty digits, in order. Look for a missing digit, or two numbers that changed places. If you spot a typing mistake, enter the correct code. Three. Was this token already accepted? Entering the same token again won't add credit twice. Still having trouble? Note the exact message on the display. Contact your electricity provider privately with your meter number and transaction reference. Ask them to check the payment and token history before you buy again."
+  }
+}

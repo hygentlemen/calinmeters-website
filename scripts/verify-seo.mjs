@@ -1,5 +1,6 @@
 import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { JSDOM } from 'jsdom';
 import { validatePageModified } from './page-modified.mjs';
 
 const SITE_URL = 'https://calinmeters.com';
@@ -44,9 +45,20 @@ const categorySlugs = new Set([
   'sts-prepaid-electricity-meter', 'sts-prepaid-water-meter', 'sts-prepaid-gas-meter',
   'compteur-electricite-prepaye-sts', 'compteur-eau-prepaye-sts',
 ]);
+const videos = JSON.parse(await readFile(path.resolve('data/calin-videos.json'), 'utf8'));
+const watchPages = new Map(Object.entries(videos).map(([key, film]) => [film.path, {
+  ...film,
+  thumbnail: `${SITE_URL}/media/calin/${key}.jpg`,
+  player: `https://www.youtube-nocookie.com/embed/${film.youtube}`,
+}]));
+if (watchPages.size !== 4 || Object.keys(videos).length !== 4
+  || new Set(Object.values(videos).map(film => film.youtube)).size !== 4) {
+  throw new Error('Expected four distinct videos and four distinct watch pages.');
+}
 const expectedGuideRoutes = [
   '/guides/ca168-cs23-gprs-meter-and-ciu/',
   '/guides/water-meter-and-ciu-troubleshooting/',
+  ...watchPages.keys(),
 ];
 const expectedSolutions = [
   'solar-mini-grid-metering', 'oem-skd-ckd-meter-manufacturing',
@@ -122,6 +134,82 @@ async function exists(filePath) {
   } catch {
     return false;
   }
+}
+
+async function verifyWatchPage(route, html, nodes) {
+  const film = watchPages.get(route);
+  const objects = nodes.filter(node => [node['@type']].flat().includes('VideoObject'));
+  if (!film) {
+    if (objects.length) report(route, 'VideoObject belongs on the primary watch page only');
+    return;
+  }
+  const canonical = new URL(route, SITE_URL).href;
+  const video = objects[0];
+  const webpage = nodes.find(node => node['@type'] === 'WebPage');
+  if (!Number.isInteger(film.duration) || film.duration <= 0 || !Number.isFinite(Date.parse(film.uploadDate))
+    || !/^[\w-]{11}$/.test(film.youtube) || !film.title || !film.description || !film.transcript) {
+    report(route, 'invalid watch page registry entry');
+  }
+  if (objects.length !== 1 || video?.['@id'] !== canonical + '#video'
+    || video.mainEntityOfPage?.['@id'] !== canonical + '#webpage'
+    || webpage?.mainEntity?.['@id'] !== canonical + '#video'
+    || webpage?.['@id'] !== canonical + '#webpage' || webpage.url !== canonical) {
+    report(route, 'expected one VideoObject linked to its canonical WebPage');
+  }
+  if (video?.name !== film.title || video?.description !== film.description
+    || video?.duration !== 'PT' + film.duration + 'S' || video?.uploadDate !== film.uploadDate
+    || video?.embedUrl !== film.player || ![video?.thumbnailUrl].flat().includes(film.thumbnail)
+    || video?.transcript !== film.transcript) {
+    report(route, 'VideoObject fields do not match the registered video');
+  }
+  // Parse the initial HTML without running scripts or fetching the player.
+  const dom = new JSDOM(html);
+  const doc = dom.window.document;
+  const frames = doc.querySelectorAll('main #video iframe');
+  if (frames.length !== 1 || frames[0].getAttribute('src') !== film.player
+    || frames[0].getAttribute('loading') === 'lazy' || frames[0].getAttribute('title') !== film.title) {
+    report(route, 'missing or incorrect initial watch page iframe');
+  }
+  if (doc.querySelector('meta[property="og:image"]')?.content !== film.thumbnail
+    || doc.querySelector('meta[name="twitter:image"]')?.content !== film.thumbnail) {
+    report(route, 'watch page social previews must use its own thumbnail');
+  }
+  dom.window.close();
+  const thumbnailPath = new URL(film.thumbnail).pathname;
+  const original = path.join('public', thumbnailPath);
+  const exported = routeTarget(thumbnailPath);
+  if (!await exists(original) || !await exists(exported)
+    || !(await readFile(original)).equals(await readFile(exported))) {
+    report(route, 'missing or stale video thumbnail ' + thumbnailPath);
+  }
+}
+
+function verifyVideoSitemap(xml) {
+  const ns = 'http://www.google.com/schemas/sitemap-video/1.1';
+  const dom = new JSDOM(xml, { contentType: 'application/xml' });
+  const doc = dom.window.document;
+  if (doc.documentElement.lookupNamespaceURI('video') !== ns
+    || doc.getElementsByTagNameNS(ns, 'video').length !== watchPages.size) {
+    failures.push('sitemap must declare the video namespace and list one video per watch page');
+  }
+  for (const entry of doc.getElementsByTagName('url')) {
+    const loc = entry.getElementsByTagName('loc')[0]?.textContent;
+    if (!loc) continue;
+    const route = new URL(loc).pathname;
+    const film = watchPages.get(route);
+    const entries = entry.getElementsByTagNameNS(ns, 'video');
+    if (entries.length !== (film ? 1 : 0)) report(route, 'incorrect video count in sitemap');
+    if (!film || !entries.length) continue;
+    const expected = {
+      thumbnail_loc: film.thumbnail, title: film.title, description: film.description,
+      player_loc: film.player, duration: String(film.duration), publication_date: film.uploadDate,
+    };
+    for (const [name, value] of Object.entries(expected)) {
+      const tags = entries[0].getElementsByTagNameNS(ns, name);
+      if (tags.length !== 1 || tags[0].textContent !== value) report(route, 'incorrect sitemap video:' + name);
+    }
+  }
+  dom.window.close();
 }
 
 const allFiles = await walk(OUT_DIR);
@@ -237,6 +325,7 @@ for (const page of pages) {
   // The current catalog has no published offer/review evidence. Do not reintroduce
   // ineligible Product markup, including nested nodes or alternate Product types.
   const allNodes = structuredNodes(parsedJsonLd);
+  await verifyWatchPage(route, html, allNodes);
   for (const node of allNodes) {
     const types = [node['@type']].flat();
     if (types.some((type) => ['Product', 'ProductGroup', 'ProductModel', 'IndividualProduct',
@@ -315,6 +404,7 @@ for (const slug of expectedFrenchSlugs) {
 }
 
 const sitemap = await readFile(path.join(OUT_DIR, 'sitemap.xml'), 'utf8');
+verifyVideoSitemap(sitemap);
 if (!sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) {
   failures.push('sitemap is missing the XHTML namespace');
 }
@@ -389,4 +479,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`SEO verification passed: ${pages.length} HTML pages, ${sitemapUrls.length} sitemap URLs, ${localizedRoutePairs.length} reciprocal locale pairs.`);
+console.log(`SEO verification passed: ${pages.length} HTML pages, ${sitemapUrls.length} sitemap URLs, ${watchPages.size} watch pages, ${localizedRoutePairs.length} reciprocal locale pairs.`);

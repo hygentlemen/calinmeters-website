@@ -4,6 +4,8 @@ import { validatePageModified } from './page-modified.mjs';
 
 const SITE_URL = 'https://calinmeters.com';
 const OUT_DIR = path.resolve('out');
+const videos = JSON.parse(await readFile(path.resolve('data/calin-videos.json'), 'utf8'));
+const watchPages = new Map(Object.entries(videos).map(([key, film]) => [film.path, { key, ...film }]));
 const localizedRoutePairs = JSON.parse(
   await readFile(path.resolve('data/i18n-routes.json'), 'utf8'),
 );
@@ -42,6 +44,27 @@ function escapeXml(value) {
     .replaceAll("'", '&apos;');
 }
 
+function videoEntry(route) {
+  // A secondary embed belongs to its own watch page in the sitemap.
+  const film = watchPages.get(route);
+  if (!film) return '';
+  const fields = {
+    thumbnail_loc: `${SITE_URL}/media/calin/${film.key}.jpg`,
+    title: film.title,
+    description: film.description,
+    player_loc: `https://www.youtube-nocookie.com/embed/${film.youtube}`,
+    duration: String(film.duration),
+    publication_date: film.uploadDate,
+  };
+  return [
+    '    <video:video>',
+    ...Object.entries(fields).map(([name, value]) =>
+      `      <video:${name}>${escapeXml(value)}</video:${name}>`,
+    ),
+    '    </video:video>',
+  ].join('\n');
+}
+
 await copyFile(path.resolve('public/CNAME'), path.join(OUT_DIR, 'CNAME'));
 
 const htmlFiles = await walk(OUT_DIR);
@@ -74,6 +97,7 @@ const urlEntries = routes
       `    <loc>${escapeXml(new URL(route, SITE_URL).toString())}</loc>`,
       pageModified[route] ? `    <lastmod>${pageModified[route]}</lastmod>` : '',
       alternates,
+      videoEntry(route),
       '  </url>',
     ].filter(Boolean).join('\n');
   })
@@ -81,6 +105,7 @@ const urlEntries = routes
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urlEntries}
 </urlset>
