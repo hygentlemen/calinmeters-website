@@ -121,6 +121,12 @@ export default function GprsMeterGuidePage() {
             <h2 className="mt-2 text-2xl font-bold text-slate-950 sm:text-3xl">{step.title}</h2>
             <p className="mt-4 leading-7 text-slate-700">{step.intro}</p>
             <ol className="mt-5 list-decimal space-y-4 pl-5 text-sm leading-7 text-slate-600">{step.points.map(point => <li key={point} className="pl-2">{point}</li>)}</ol>
+            {step.id === 'recharge' && (
+              <p className="mt-5 leading-7 text-slate-700">
+                Watch a <Link className="font-semibold text-primary-800 underline" href="/guides/how-to-top-up-ca168-prepaid-electricity-meter/">CA168 keypad example</Link> or
+                review <Link className="font-semibold text-primary-800 underline" href="/guides/sts-token-rejected/">three checks for a rejected token</Link>. Use the balance code supplied for your own model and utility.
+              </p>
+            )}
           </section>)}</div>
         </div>
         <section className="mt-4 rounded-2xl border border-primary-100 bg-primary-50 p-6 sm:p-8">

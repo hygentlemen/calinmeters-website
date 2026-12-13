@@ -61,6 +61,7 @@ export default function Footer({ locale = 'en', categories }: FooterProps) {
             <ul className="mt-4 space-y-3 text-sm text-slate-400">
               <li><TrackedContactLink locale={locale} method="email" sourceContext="footer" href={`mailto:${site.email}`} className="hover:text-white">{site.email}</TrackedContactLink></li>
               <li><TrackedContactLink locale={locale} method="whatsapp" sourceContext="footer" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp: {site.phone}</TrackedContactLink></li>
+              <li><a href="https://www.youtube.com/channel/UC7TaDKl_r_BTFEMdEozhlgw" target="_blank" rel="noopener noreferrer" className="hover:text-white">{isFrench ? 'Vidéos CALIN sur YouTube' : 'CALIN on YouTube'}</a></li>
               <li><a href="https://www.linkedin.com/in/qiscott/" target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a></li>
             </ul>
           </div>

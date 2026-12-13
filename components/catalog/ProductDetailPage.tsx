@@ -100,6 +100,14 @@ export function ProductDetailPage({
                 </li>
               ))}
             </ul>
+            {family === 'CA168' && <nav aria-label={isFrench ? 'Vidéos en anglais' : 'Video guides'} className="mt-5 flex flex-wrap items-center gap-x-6 border-t border-slate-200 pt-2 text-sm">
+              <span className="font-bold text-slate-950">{isFrench ? 'Vidéos en anglais' : 'Video guides'}</span>
+              {[
+                ['/guides/split-vs-integrated-prepaid-electricity-meter/', isFrench ? 'Choisir le clavier' : 'Choose a keypad'],
+                ['/guides/how-to-top-up-ca168-prepaid-electricity-meter/', isFrench ? 'Exemple de recharge CA168' : 'CA168 top-up example'],
+                ['/guides/sts-token-rejected/', isFrench ? 'Jeton refusé' : 'Check a rejected token'],
+              ].map(([href, label]) => <Link key={href} href={href} hrefLang="en" className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-4">{label} →</Link>)}
+            </nav>}
             <ProjectLinks category={kind} locale={locale} manufacturing={family === 'CA368'} />
           </div>
         </section>

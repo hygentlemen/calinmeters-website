@@ -1,3 +1,4 @@
+import { CalinVideo } from '@/components/guides/CalinVideo';
 import { categoryName, buyerFit, modelLabel, ProjectLinks } from '@/components/catalog/ModelChoice';
 import { QuoteLink } from '@/components/catalog/QuoteLink';
 import { BuyerInquiryLink } from '@/components/catalog/BuyerInquiryLink';
@@ -127,6 +128,21 @@ export function CategoryAuthorityPage({
           </div>
         </div>
       </section>
+
+      {category === 'electricity' && (
+        <section id="keypad-guide" className="mx-auto grid max-w-7xl scroll-mt-24 items-center gap-6 px-4 pt-10 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
+          <div>
+            <h2 className="text-2xl font-bold text-slate-950 sm:text-3xl">{isFrench ? 'Clavier intégré ou CIU séparée ?' : 'Built-in keypad or separate CIU?'}</h2>
+            <p className="mt-4 leading-7 text-slate-700">{isFrench
+              ? 'Si le compteur se trouve sur un poteau ou dans un coffret fermé, une CIU compatible permet la saisie du jeton à l’intérieur. Vérifiez la liaison locale séparément du réseau de télérelève.'
+              : 'Check where residents will enter their tokens. A compatible indoor keypad can serve a meter in a locked cabinet. Choose the local keypad link separately from the network used to collect readings.'}</p>
+            <Link className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-800 underline underline-offset-4" href="/guides/split-vs-integrated-prepaid-electricity-meter/" hrefLang="en">
+              {isFrench ? 'Voir la vidéo et le comparatif en anglais' : 'Compare five CALIN electricity meters'} →
+            </Link>
+          </div>
+          {!isFrench && <CalinVideo id="split" />}
+        </section>
+      )}
 
       {seo.buyerPaths && (
         <section id="project-buyers" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">

@@ -1,3 +1,4 @@
+import { CalinVideo } from '@/components/guides/CalinVideo';
 import { PageInquiry } from '@/components/catalog/PageInquiry';
 import type { Metadata } from 'next';
 import Image from '@/components/StaticImage';
@@ -68,6 +69,14 @@ export default function SolutionPage({ params }: { params: { slug: string } }) {
         {vending && <VendingProject />}
         {miniGrid && <MiniGridSelection inquiry={page.inquiry} />}
         {manufacturing && <ManufacturingSelection />}
+        {manufacturing && <section className="grid items-center gap-8 border-t border-slate-200 py-10 md:grid-cols-2">
+          <div>
+            <h2 className="text-3xl font-bold text-slate-950">From token entry to the factory test bench</h2>
+            <p className="mt-4 leading-7 text-slate-700">Watch the 45-second CALIN film. The production sequence starts at 00:31 and shows board inspection, calibration and finished meter testing.</p>
+            <a href="#factory-quality-flow" className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary-800 underline">See the production and quality checks →</a>
+          </div>
+          <CalinVideo id="brand" />
+        </section>}
         {page.sections?.map(section => <section key={section.title} id={section.id} className="scroll-mt-24 border-t border-slate-200 py-10 sm:py-14">
           <h2 className="max-w-4xl text-3xl font-bold text-slate-950">{section.title}</h2>
           {section.intro && <p className="mt-4 max-w-4xl leading-7 text-slate-600">{section.intro}</p>}
