@@ -1,3 +1,5 @@
+import { categoryName, buyerFit, modelLabel, ProjectLinks } from '@/components/catalog/ModelChoice';
+import { QuoteLink } from '@/components/catalog/QuoteLink';
 import { BuyerInquiryLink } from '@/components/catalog/BuyerInquiryLink';
 import Image from '@/components/StaticImage';
 import Link from 'next/link';
@@ -75,6 +77,8 @@ export function CategoryAuthorityPage({
   relatedCategories,
 }: CategoryAuthorityPageProps) {
   const isFrench = locale === 'fr';
+  const category = categoryName(seo.slug);
+  const hasComparison = seo.comparisonTitle && seo.comparisonAnswer;
   const heroImage = products[0]?.product.image;
   const availableRelatedCategories = relatedCategories
     ?? Object.values(categorySeoPages).filter((page) => page.slug !== seo.slug);
@@ -82,7 +86,7 @@ export function CategoryAuthorityPage({
   return (
     <main className="bg-white">
       <section className="border-b border-slate-200 bg-gradient-to-br from-slate-50 via-white to-primary-50">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-14">
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8 lg:py-14">
           <Breadcrumbs
             locale={locale}
             items={[
@@ -91,15 +95,22 @@ export function CategoryAuthorityPage({
               { label: seo.primaryKeyword },
             ]}
           />
-          <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+          <div className="mt-5 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-700">{seo.eyebrow}</p>
-              <h1 className="mt-3 max-w-4xl text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">{seo.h1}</h1>
+              <h1 className="mt-3 max-w-4xl text-3xl font-bold tracking-tight text-slate-950 sm:text-5xl">{seo.h1}</h1>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <QuoteLink locale={locale} topic={seo.primaryKeyword} category={category} context="category_hero" label={isFrench ? 'Demander un devis' : 'Request a Quote'} />
+                <a href={hasComparison ? '#comparison' : '#models-heading'} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-primary-700 px-4 font-semibold text-primary-800 hover:bg-primary-50">
+                  {isFrench ? 'Comparer les modèles' : hasComparison ? 'Compare models' : 'View gas meter'}
+                </a>
+              </div>
               <div className="mt-6 rounded-xl border-l-4 border-primary-600 bg-white p-5 shadow-sm">
                 <p className="text-sm font-bold uppercase tracking-[0.12em] text-primary-700">{isFrench ? 'En bref' : 'At a glance'}</p>
                 <p className="mt-2 text-base leading-8 text-slate-700">{seo.directAnswer}</p>
               </div>
               <p className="mt-6 max-w-4xl text-base leading-8 text-slate-600">{seo.intro}</p>
+              <ProjectLinks category={category} locale={locale} manufacturing={category === 'electricity'} />
             </div>
             {heroImage && (
               <div className="flex min-h-80 items-center justify-center rounded-2xl border border-slate-200 bg-white p-8 shadow-lg">
@@ -126,7 +137,7 @@ export function CategoryAuthorityPage({
               <article key={buyer.id} className="flex flex-col rounded-2xl border border-slate-200 p-6">
                 <h3 className="text-xl font-bold text-slate-950">{buyer.title}</h3>
                 <p className="mb-6 mt-3 flex-1 leading-7 text-slate-600">{buyer.text}</p>
-                <BuyerInquiryLink buyer={buyer.id} label={buyer.action} topic={buyer.title} category={seo.eyebrow} locale={locale} />
+                <BuyerInquiryLink buyer={buyer.id} label={buyer.action} topic={buyer.title} category={category} locale={locale} />
                 {buyer.guideHref && <Link href={buyer.guideHref} className="mt-4 py-2 text-center font-semibold text-primary-700 underline">{isFrench ? 'Voir la solution (anglais)' : 'Explore the solution'}</Link>}
               </article>
             ))}
@@ -141,7 +152,7 @@ export function CategoryAuthorityPage({
       <section aria-labelledby="models-heading" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-700">{isFrench ? 'Notre gamme' : 'Product range'}</p>
-          <h2 id="models-heading" className="mt-2 text-3xl font-bold text-slate-950">{isFrench ? 'Comparer les configurations disponibles' : 'Compare available configurations'}</h2>
+          <h2 id="models-heading" className="scroll-mt-24 mt-2 text-3xl font-bold text-slate-950">{isFrench ? 'Comparer les configurations disponibles' : 'Compare available configurations'}</h2>
           <p className="mt-4 leading-7 text-slate-600">
             {isFrench
               ? 'Consultez les caractéristiques, les applications et les options de chaque modèle, puis téléchargez sa fiche technique PDF.'
@@ -154,14 +165,14 @@ export function CategoryAuthorityPage({
       </section>
 
       {seo.comparisonTitle && seo.comparisonAnswer && (
-        <section aria-labelledby="comparison-heading" className="border-y border-slate-200 bg-white py-16">
+        <section id="comparison" aria-labelledby="comparison-heading" className="scroll-mt-20 border-y border-slate-200 bg-white py-7 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-700">{isFrench ? 'Comparaison des modèles' : 'Model comparison'}</p>
-            <h2 id="comparison-heading" className="mt-2 max-w-4xl text-3xl font-bold text-slate-950">{seo.comparisonTitle}</h2>
+            <h2 id="comparison-heading" className="mt-2 max-w-4xl text-2xl sm:text-3xl font-bold text-slate-950">{seo.comparisonTitle}</h2>
             <p className="mt-4 max-w-4xl leading-8 text-slate-600">{seo.comparisonAnswer}</p>
             <div className="mt-8 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-              <table className="min-w-[900px] w-full border-collapse text-left">
-                <thead className="bg-slate-950 text-white">
+              <table className="block w-full border-collapse text-left lg:table">
+                <thead className="sr-only bg-slate-950 lg:not-sr-only text-white">
                   <tr>
                     <th scope="col" className="px-5 py-4 text-sm font-semibold">{isFrench ? 'Modèle et configuration' : 'Model and configuration'}</th>
                     <th scope="col" className="px-5 py-4 text-sm font-semibold">{isFrench ? 'Caractéristiques clés' : 'Key specifications'}</th>
@@ -169,33 +180,36 @@ export function CategoryAuthorityPage({
                     <th scope="col" className="px-5 py-4 text-sm font-semibold">{isFrench ? 'Fiche technique' : 'Specification'}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="block divide-y divide-slate-200 lg:table-row-group">
                   {products.map(({ product, subCategoryName }) => {
                     const specification = product.specs[0];
 
                     return (
-                      <tr key={product.id} className="align-top">
-                        <th scope="row" className="px-5 py-5 font-normal">
+                      <tr key={product.id} className="block py-3 align-top lg:table-row lg:py-0">
+                        <th scope="row" className="block px-5 py-2 font-normal lg:table-cell lg:py-5">
                           {product.slug ? (
-                            <Link href={productHref(product.slug)} className="font-bold text-slate-950 hover:text-primary-700">
-                              {product.model ?? product.name}
+                            <Link href={productHref(product.slug)} className="font-bold text-primary-800 underline underline-offset-4 hover:text-primary-700">
+                              {modelLabel(product, locale)}
                             </Link>
                           ) : (
-                            <span className="font-bold text-slate-950">{product.model ?? product.name}</span>
+                            <span className="font-bold text-slate-950">{modelLabel(product, locale)}</span>
                           )}
                           <span className="mt-1 block text-sm leading-6 text-slate-600">{subCategoryName ?? product.name}</span>
                         </th>
-                        <td className="px-5 py-5">
+                        <td className="block px-5 py-2 lg:table-cell lg:py-5">
                           <ul className="space-y-2 text-sm leading-6 text-slate-600">
-                            {product.verifiedSpecs?.slice(0, 3).map((spec) => (
+                            {product.verifiedSpecs?.filter(({ label }) => category === 'water'
+                              ? /^(Nominal sizes|Diamètres nominaux|Range ratio|Rapport de plage|Prepayment input|Saisie du prépaiement|Communication)$/.test(label)
+                              : /^(Phase|Current|CT input current|Courant|Communication|CIU communication|Options de communication)/.test(label)
+                            ).map((spec) => (
                               <li key={spec.label}>
                                 <span className="font-semibold text-slate-800">{spec.label}:</span> {spec.value}
                               </li>
                             ))}
                           </ul>
                         </td>
-                        <td className="px-5 py-5 text-sm leading-6 text-slate-600">{product.applications?.[0] ?? product.description}</td>
-                        <td className="px-5 py-5">
+                        <td className="block px-5 py-2 lg:table-cell lg:py-5 text-sm leading-6 text-slate-600">{buyerFit(product, locale)}</td>
+                        <td className="block px-5 py-2 lg:table-cell lg:py-5">
                           {specification ? (
                             <ProductPdfLink
                               productId={product.id}
@@ -207,6 +221,9 @@ export function CategoryAuthorityPage({
                           ) : (
                             <span className="text-sm text-slate-500">{isFrench ? 'Demander la fiche technique actuelle' : 'Request current specification'}</span>
                           )}
+                          <QuoteLink category={category} topic={modelLabel(product, locale)} productId={product.id} locale={locale} context="comparison"
+                            label={isFrench ? 'Demander un devis' : 'Request a Quote'}
+                            className="mt-1 flex min-h-11 items-center text-sm font-semibold text-primary-800 underline underline-offset-4" />
                         </td>
                       </tr>
                     );
@@ -239,7 +256,7 @@ export function CategoryAuthorityPage({
               <ProductPdfLink productId={product.id} productName={product.name} href={product.specs[0].pdf} label={isFrench ? 'Fiche technique en anglais (PDF)' : 'Download PDF'} locale={locale} />
             </li> : null)}</ul>
           </div>
-          <InquiryCta topic={isFrench ? 'la vanne et l’exploitation de votre réseau d’eau' : 'water-meter valve and operating requirements'} locale={locale} description={isFrench ? 'Précisez le débit, la pression, la qualité de l’eau, le matériau de vanne demandé, les règles de crédit et la procédure de maintenance.' : 'Send the flow range, pressure, water quality, valve material and credit rules so we can help select your water-meter configuration.'} />
+          <InquiryCta category="water" topic={isFrench ? 'la vanne et l’exploitation de votre réseau d’eau' : 'water-meter valve and operating requirements'} locale={locale} description={isFrench ? 'Précisez le débit, la pression, la qualité de l’eau, le matériau de vanne demandé, les règles de crédit et la procédure de maintenance.' : 'Send the flow range, pressure, water quality, valve material and credit rules so we can help select your water-meter configuration.'} />
         </div>
       </section>}
 
@@ -284,6 +301,9 @@ export function CategoryAuthorityPage({
               </li>
             ))}
           </ul>
+          <a className="mt-6 inline-flex min-h-11 items-center font-semibold text-primary-200 underline underline-offset-4" href={isFrench ? '/downloads/grille-technique.csv' : '/downloads/tender-response.csv'} download>
+            {isFrench ? 'Télécharger la grille de réponse technique (CSV)' : 'Download a blank tender response sheet (CSV)'}
+          </a>
         </aside>
       </section>
 
@@ -313,6 +333,7 @@ export function CategoryAuthorityPage({
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mb-12">
           <InquiryCta
+            category={category}
             topic={seo.primaryKeyword}
             productName={seo.primaryKeyword}
             locale={locale}

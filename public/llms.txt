@@ -25,6 +25,11 @@ https://calinmeters.com/
 
 ## Project Solutions and Support
 
+- LoRaWAN prepaid water metering: https://calinmeters.com/solutions/lorawan-prepaid-water-metering/
+  - Separates local STS token entry, remote reading and payment reconciliation. Covers CIUs, DCUs, gateways and a hypothetical estate pilot.
+- STS vending system API: https://calinmeters.com/solutions/sts-vending-system-api/
+  - Explains mobile money confirmation, vending, token delivery, retry checks, tenant accounts and pilot costs. Interface availability depends on the platform and configuration.
+
 - Solar mini-grid metering: https://calinmeters.com/solutions/solar-mini-grid-metering/
   - Mini-grid products are kept in stock; confirm the configuration, quantity and dispatch schedule for an order.
   - CalinMeters has a service provider in Nigeria. Cooperation with service providers in other countries is being developed.

@@ -1,5 +1,6 @@
 'use client';
 
+import { usePageContact } from '@/components/catalog/PageInquiry';
 import type { ComponentProps } from 'react';
 import { trackEvent } from '@/components/GoogleAnalytics';
 
@@ -10,7 +11,9 @@ type Props = ComponentProps<'a'> & {
 };
 
 export function TrackedContactLink({ locale, method, sourceContext, ...props }: Props) {
-  return <a {...props} onClick={() => trackEvent(`${locale === 'fr' ? 'fr_' : ''}${method}_click`, {
+  const page = usePageContact(locale);
+  return <a {...props} href={page[method] ?? props.href} onClick={() => trackEvent(`${locale === 'fr' ? 'fr_' : ''}${method}_click`, {
+    ...page.fields,
     interface_language: locale,
     source_context: sourceContext,
     source_page: window.location.pathname,

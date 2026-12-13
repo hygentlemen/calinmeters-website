@@ -1,10 +1,12 @@
 'use client';
 
+import { usePageContact } from '@/components/catalog/PageInquiry';
 import Image from 'next/image';
 import { trackEvent } from '@/components/GoogleAnalytics';
 import { site } from '@/lib/site';
 
 export default function SocialSidebar({ locale = 'en' }: { locale?: 'en' | 'fr' }) {
+  const page = usePageContact(locale);
   const isFrench = locale === 'fr';
   const frenchWhatsAppUrl = `${site.whatsappUrl}?text=${encodeURIComponent(
     'Bonjour CalinMeters,\n\nPays :\nEntreprise :\nProduit recherché :\nQuantité estimée :\nApplication :\nCommunication requise :\nDélai du projet :',
@@ -13,7 +15,7 @@ export default function SocialSidebar({ locale = 'en' }: { locale?: 'en' | 'fr' 
     <div className="fixed right-0 top-1/2 z-50 hidden -translate-y-1/2 transform flex-col gap-0 xl:flex">
       {/* WhatsApp */}
       <a
-        href={isFrench ? frenchWhatsAppUrl : site.whatsappUrl}
+        href={page.whatsapp ?? (isFrench ? frenchWhatsAppUrl : site.whatsappUrl)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={isFrench ? 'Contacter CalinMeters sur WhatsApp' : 'Contact CalinMeters on WhatsApp'}
@@ -21,7 +23,7 @@ export default function SocialSidebar({ locale = 'en' }: { locale?: 'en' | 'fr' 
         title="WhatsApp"
         onClick={() => trackEvent(isFrench ? 'fr_whatsapp_click' : 'whatsapp_click', {
           interface_language: locale,
-          source_context: 'sidebar',
+          source_context: 'sidebar', ...page.fields,
           source_page: window.location.pathname,
         })}
       >
@@ -60,13 +62,13 @@ export default function SocialSidebar({ locale = 'en' }: { locale?: 'en' | 'fr' 
       {/* Email */}
       <div className="relative group">
         <a
-          href={`mailto:${site.email}`}
+          href={page.email ?? `mailto:${site.email}`}
           aria-label={`Email ${site.email}`}
           className="bg-red-500 hover:bg-red-600 text-white p-3 flex items-center justify-center transition-all duration-300 cursor-pointer"
           title="Email"
           onClick={() => trackEvent(isFrench ? 'fr_email_click' : 'email_click', {
             interface_language: locale,
-            source_context: 'sidebar',
+            source_context: 'sidebar', ...page.fields,
             source_page: window.location.pathname,
           })}
         >

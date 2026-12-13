@@ -1,3 +1,4 @@
+import { QuoteLink } from '@/components/catalog/QuoteLink';
 import { ProjectSolutions } from '@/components/ProjectSolutions';
 
 const solutions = [
@@ -216,9 +217,9 @@ export default function SolutionsSection() {
             Plan LoRaWAN coverage around gateway placement, building materials, terrain, meter-box location and local radio conditions. Verify coverage in a site survey and pilot before rollout.
           </p>
 
-          <a href="#contact" className="mt-7 inline-flex h-11 items-center justify-center rounded-md bg-primary-700 px-5 text-sm font-semibold text-white transition hover:bg-primary-800">
-            Request water meter configuration
-          </a>
+          <div className="mt-7">
+            <QuoteLink context="home_solution" category="water" topic="Water meter configuration" label="Request water meter configuration" />
+          </div>
         </div>
 
         <div id="prepaid-gas-meter-guide" className="mt-16 scroll-mt-24 border-t border-slate-200 pt-12">
@@ -245,9 +246,9 @@ export default function SolutionsSection() {
             Match the gas meter size, valve operation and communication to the local installation rules, required approvals and customer workflow. Test token recharge, valve operation, radio coverage and back-end data in a representative pilot before rollout.
           </p>
 
-          <a href="#contact" className="mt-7 inline-flex h-11 items-center justify-center rounded-md bg-primary-700 px-5 text-sm font-semibold text-white transition hover:bg-primary-800">
-            Request gas meter configuration
-          </a>
+          <div className="mt-7">
+            <QuoteLink context="home_solution" category="gas" topic="Gas meter configuration" label="Request gas meter configuration" />
+          </div>
         </div>
 
         <div className="mt-16 border-t border-slate-200 pt-12">
@@ -270,9 +271,9 @@ export default function SolutionsSection() {
             ))}
           </dl>
 
-          <a href="#contact" className="mt-7 inline-flex h-11 items-center justify-center rounded-md bg-primary-700 px-5 text-sm font-semibold text-white transition hover:bg-primary-800">
-            Request project configuration
-          </a>
+          <div className="mt-7">
+            <QuoteLink context="home_solution" category="project" topic="Project configuration" label="Request project configuration" />
+          </div>
         </div>
       </div>
     </section>

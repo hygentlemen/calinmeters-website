@@ -36,7 +36,7 @@ The homepage is the company and product-portfolio hub. Three canonical authority
 - `/products/sts-prepaid-water-meter/`
 - `/products/sts-prepaid-gas-meter/`
 
-Ten model pages are statically generated from the product catalog. English category and model routes are implemented in `app/(en)/products/[slug]/page.tsx` through `generateStaticParams`. Two solution pages cover solar mini-grid metering and OEM/SKD/CKD manufacturing cooperation, including a source-scoped factory quality-flow overview. Two English practical guides cover CA168-CS23 setup and water-meter/CIU first checks. There are 29 public HTML routes in total.
+Ten model pages are statically generated from the product catalog. English category and model routes are implemented in `app/(en)/products/[slug]/page.tsx` through `generateStaticParams`. Four solution pages cover LoRaWAN prepaid water networks, STS vending integration, solar mini-grid metering and OEM/SKD/CKD manufacturing cooperation, including a source-scoped factory quality-flow overview. Two English practical guides cover CA168-CS23 setup and water-meter/CIU first checks. There are 31 public HTML routes in total.
 
 Model pages use `WebPage` and `BreadcrumbList` JSON-LD. This is a quote-only catalog without published price/review evidence; do not emit `Product` rich-result markup or invent its required commercial/rating fields. See [the Product snippets decision](docs/PRODUCT-SNIPPETS-2026-10-12.md).
 

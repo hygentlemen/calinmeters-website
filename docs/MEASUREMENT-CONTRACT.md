@@ -1,15 +1,20 @@
-# Acquisition measurement contract — 2026-09-08
+# Acquisition measurement contract — 2026-12-13
 
 ## Event meanings
 
 | Action | English | French | Interpretation |
 | --- | --- | --- | --- |
-| First interaction with form | contact_form_start | fr_quote_start | Once per mounted form, not a qualified lead |
+| First interaction with form | contact_form_start | fr_quote_start | Once per draft, reset after endpoint acceptance |
 | Submission response | contact_form_submit | fr_quote_submit | Read `result`; only success is endpoint acceptance |
 | Email link | email_click | fr_email_click | Opens mail client, does not prove sending |
 | WhatsApp link | whatsapp_click | fr_whatsapp_click | Opens a conversation, does not prove sending |
 | Download | GA enhanced file_download | GA enhanced file_download | Daily download total; do not add custom PDF events to it |
-| Buyer entry | inquiry_cta_click | existing inquiry_cta_click | English buyer_type is mini_grid / utility_tender / manufacturing_partner |
+| Buyer entry | inquiry_cta_click | inquiry_cta_click | All-site daily and rolling 30-day click counts, separate from submits |
+| Verification delay or failure | inquiry_verification_issue | inquiry_verification_issue | First issue during active form entry until a new token or draft. Excludes idle visits and does not count as a submission |
+
+The page accepts product, category, buyer and source parameters from the approved catalog, project routes and specification PDFs. Only allowlisted values enter the form analytics. A manual role selection overrides the entry role. Editing the English product name clears the model and category attribution. Unknown selections use `not_selected`. Free text stays out of event parameters. GA configuration strips inquiry prefill from page and same-origin referrer URLs.
+
+The button is enabled after verification. Repeated missing-token attempts before a fresh token count once. A rejected or unavailable server verification keeps the existing `challenge_error` result with a separate `challenge_reason`. An active draft still waiting for verification after 20 seconds shows a retry option and direct contact links. A user may subsequently submit successfully. Compare this instrumentation with older periods cautiously.
 
 `contact_click` remains a legacy unclassified count. New English handlers emit only the named method event, avoiding duplicates. Footer, catalog CTA, sidebar and contact-section links are covered. French legacy event names are preserved.
 
@@ -17,7 +22,7 @@ Report GA4 queries still use bounded concurrency and retries. The same all-site 
 
 ## GA4 configuration dependency
 
-The 2026-09-06 artifact indicates missing custom dimensions. A property administrator must confirm event-scoped `result`, `product_category`, `product_id`, `buyer_type`; optional drilldowns use `interface_language` and `source_context`. Registering a custom dimension does not backfill historical data. Until usable result rows are returned, the report explicitly displays successful submissions as unknown. API read access does not confer configuration access.
+The four core event dimensions are `result`, `product_category`, `product_id` and `buyer_type`. The collector requests optional `source_page` and `challenge_reason` only when GA4 metadata confirms the definitions. Check registration before interpreting those breakdowns. Registering a custom dimension does not backfill historical data. API read access does not confer configuration access.
 
 After deployment, inspect one internal test in GA4 DebugView (exclude internal traffic) and verify result attribution in a subsequent processed report. Do not use production customer forms to send test emails without authorization. No names, email addresses, company names, messages, phone numbers or free-text inquiry content are event parameters in this change.
 

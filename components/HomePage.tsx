@@ -1,3 +1,5 @@
+import { QuoteLink } from '@/components/catalog/QuoteLink';
+import { BuyerRoutes } from '@/components/BuyerRoutes';
 import Image from '@/components/StaticImage';
 import Link from 'next/link';
 import AboutSection from '@/components/AboutSection';
@@ -140,23 +142,22 @@ function FrenchHomePage() {
       <Navbar locale="fr" languageHref="/" categories={frenchCategories} />
       <main>
         <section className="overflow-hidden border-b border-slate-200 bg-gradient-to-br from-slate-950 via-primary-900 to-primary-700 text-white">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8 lg:py-24">
+          <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8 lg:py-24">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary-200">{frenchHome.eyebrow}</p>
-              <h1 className="mt-4 max-w-4xl text-balance text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 max-w-4xl text-balance text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
                 {frenchHome.h1}
               </h1>
-              <div className="mt-7 rounded-xl border border-white/20 bg-white/10 p-5 backdrop-blur">
-                <p className="text-sm font-bold uppercase tracking-[0.12em] text-primary-200">Compteurs et solutions STS</p>
-                <p className="mt-2 max-w-3xl leading-8 text-slate-100">{frenchHome.directAnswer}</p>
-              </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/fr/#produits" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-5 py-3 font-semibold text-primary-900 transition hover:bg-primary-50">
                   {frenchHome.primaryAction}
                 </Link>
-                <Link href="/fr/#contact" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/60 px-5 py-3 font-semibold text-white transition hover:bg-white/10">
-                  {frenchHome.secondaryAction}
-                </Link>
+                <QuoteLink locale="fr" context="home_hero" topic="Projet de comptage prépayé" label={frenchHome.secondaryAction}
+                  className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/60 px-5 py-3 font-semibold text-white transition hover:bg-white/10" />
+              </div>
+              <div className="mt-7 rounded-xl border border-white/20 bg-white/10 p-5 backdrop-blur">
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-primary-200">Compteurs et solutions STS</p>
+                <p className="mt-2 max-w-3xl leading-8 text-slate-100">{frenchHome.directAnswer}</p>
               </div>
             </div>
             <div className="rounded-2xl bg-white p-8 shadow-2xl">
@@ -166,13 +167,13 @@ function FrenchHomePage() {
                 width={900}
                 priority
                 sizes="(min-width: 1024px) 38vw, 90vw"
-                className="h-auto max-h-[470px] w-full object-contain"
+                className="h-48 lg:h-auto max-h-[470px] w-full object-contain"
               />
             </div>
           </div>
         </section>
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><ServiceSupport locale="fr" /></div>
+        <BuyerRoutes locale="fr" />
         <section id="produits" aria-labelledby="french-products-heading" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary-700">{frenchHome.productSection.eyebrow}</p>
@@ -243,6 +244,7 @@ function FrenchHomePage() {
           </div>
         </section>
 
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><ServiceSupport locale="fr" /></div>
         <section id="about" className="scroll-mt-24 bg-slate-950 py-16 text-white">
           <div className="mx-auto grid max-w-7xl gap-9 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <div>
@@ -312,10 +314,11 @@ export default function HomePage({ locale }: HomePageProps) {
       <Navbar languageHref="/fr/" />
       <main>
         <BannerCarousel />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><ServiceSupport /></div>
+        <BuyerRoutes />
         <ProductsSection />
         <SolutionsSection />
         <FeaturesSection />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><ServiceSupport /></div>
         <AboutSection />
         <FaqSection />
         <ContactSection />

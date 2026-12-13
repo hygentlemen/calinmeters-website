@@ -28,12 +28,10 @@ export function ProductPdfLink({
           file_extension: 'pdf',
           link_url: href,
           product_id: productId,
-          ...(locale === 'fr'
-            ? {
-                interface_language: 'fr',
-                product_category: productId.startsWith('water-') ? 'water' : 'electricity',
-              }
-            : { product_name: productName }),
+          interface_language: locale,
+          product_category: productId.startsWith('water-') ? 'water' : productId.startsWith('ca768') ? 'gas'
+            : ['dcu', 'gateway', 'ciu'].includes(productId) ? 'ami' : 'electricity',
+          product_name: productName,
           source_page: window.location.pathname,
         })
       }

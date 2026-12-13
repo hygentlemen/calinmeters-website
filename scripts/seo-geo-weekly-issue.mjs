@@ -153,6 +153,9 @@ The current release has no country pages. A country/query row or one market sign
 
 ## GEO Optimization
 
+- [ ] Compare the same buyer questions using fresh, web-enabled sessions. Record language, date, engine, cited URL, model accuracy and a working purchase path. Use docs/GEO-CHECKS.md and separate references from clicks.
+- [ ] Compare project inquiries to clicks for CA168, LoRaWAN water networks, STS vending, mini-grids and local assembly. Separate support, distribution and project requests. Keep individual lead details private.
+
 - [ ] Add answer-style content that an AI engine can quote accurately.
 - [ ] Use precise entity names: Shenzhen Calinmeter Co., Ltd., CalinMeters, STS prepaid meter, LoRaWAN smart water meter, prepaid gas meter, AMI solution.
 - [ ] Add comparison or selection guidance for utility buyers where useful.

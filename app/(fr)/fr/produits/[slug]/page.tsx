@@ -1,3 +1,5 @@
+import { PageInquiry } from '@/components/catalog/PageInquiry';
+import { modelLabel, categoryName } from '@/components/catalog/ModelChoice';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CategoryAuthorityPage } from '@/components/catalog/CategoryAuthorityPage';
@@ -241,7 +243,7 @@ export default function FrenchCatalogRoute({
       }));
 
     return (
-      <div className="min-h-screen bg-white">
+      <PageInquiry selection={{ category: categoryName(seo.slug), topic: seo.primaryKeyword }}>
         {structuredData && <JsonLd data={structuredData} />}
         <Navbar
           locale="fr"
@@ -264,7 +266,7 @@ export default function FrenchCatalogRoute({
           }))}
         />
         <SocialSidebar locale="fr" />
-      </div>
+      </PageInquiry>
     );
   }
 
@@ -274,7 +276,11 @@ export default function FrenchCatalogRoute({
   const structuredData = productStructuredData(entry);
 
   return (
-    <div className="min-h-screen bg-white">
+    <PageInquiry selection={{
+      category: categoryName(entry.category.slug ?? ''),
+      topic: modelLabel(entry.product, 'fr'),
+      productId: entry.product.id,
+    }}>
       {structuredData && <JsonLd data={structuredData} />}
       <Navbar
         locale="fr"
@@ -296,6 +302,6 @@ export default function FrenchCatalogRoute({
         }))}
       />
       <SocialSidebar locale="fr" />
-    </div>
+    </PageInquiry>
   );
 }

@@ -48,7 +48,12 @@ const expectedGuideRoutes = [
   '/guides/ca168-cs23-gprs-meter-and-ciu/',
   '/guides/water-meter-and-ciu-troubleshooting/',
 ];
-const expectedPageCount = 27 + expectedGuideRoutes.length;
+const expectedSolutions = [
+  'solar-mini-grid-metering', 'oem-skd-ckd-meter-manufacturing',
+  'lorawan-prepaid-water-metering', 'sts-vending-system-api',
+];
+const expectedPageCount = 2 + expectedProductSlugs.length + expectedFrenchSlugs.length
+  + expectedSolutions.length + expectedGuideRoutes.length;
 const quoteOnlyModelRoutes = new Set([
   ...expectedProductSlugs.filter((slug) => !categorySlugs.has(slug)).map((slug) => `/products/${slug}/`),
   ...expectedFrenchSlugs.filter((slug) => !categorySlugs.has(slug)).map((slug) => `/fr/produits/${slug}/`),
@@ -148,6 +153,18 @@ for (const page of pages) {
   const html = await readFile(page.file, 'utf8');
   const route = page.route;
   const expectedLanguage = route.startsWith('/fr/') ? 'fr' : 'en';
+  const hero = html.match(/<main[^>]*>[\s\S]*?<\/section>/i)?.[0] ?? '';
+  if (route === '/' || route === '/fr/') {
+    if (!html.includes('id="inquiry"')) report(route, 'missing inquiry anchor');
+    for (const slug of expectedSolutions) {
+      if (!html.includes('href="/solutions/' + slug + '/"')) report(route, 'missing solution link ' + slug);
+    }
+  }
+  if (quoteOnlyModelRoutes.has(route)) {
+    if (!/href="[^"]*product=[^"]+#inquiry"/.test(hero) || !hero.includes('href="/specs/')) {
+      report(route, 'model hero needs a product-specific inquiry link and datasheet');
+    }
+  }
   const htmlLanguage = html.match(/<html[^>]*\slang=["']([^"']+)["']/i)?.[1];
   if (htmlLanguage !== expectedLanguage) {
     report(route, `html lang should be ${expectedLanguage}, received ${htmlLanguage ?? 'missing'}`);
@@ -288,7 +305,7 @@ for (const slug of expectedProductSlugs) {
   const file = path.join(OUT_DIR, 'products', slug, 'index.html');
   if (!(await exists(file))) failures.push(`missing expected product route /products/${slug}/`);
 }
-for (const slug of ['solar-mini-grid-metering', 'oem-skd-ckd-meter-manufacturing']) {
+for (const slug of expectedSolutions) {
   const file = path.join(OUT_DIR, 'solutions', slug, 'index.html');
   if (!(await exists(file))) failures.push(`missing expected solution route /solutions/${slug}/`);
 }

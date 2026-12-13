@@ -27,9 +27,34 @@ test('collector retains English events in site totals and reuses responses for t
   for (const window of ['Today', '30', '90']) {
     assert.ok(data.siteConversions[`inquiry${window}`].rows.some(row => row.eventName === 'contact_form_submit'));
     assert.ok(data.siteConversions[`actions${window}`].rows.some(row => row.eventName === 'email_click'));
+    assert.ok(data.siteConversions[`actions${window}`].rows.some(row => row.eventName === 'inquiry_cta_click'));
     assert.ok(data.french[`inquiry${window}`].rows.every(row => row.eventName.startsWith('fr_')));
     assert.ok(data.french[`actions${window}`].rows.every(row => row.eventName.startsWith('fr_') || row.eventName === 'language_switch'));
   }
+});
+
+test('available optional source and verification fields do not displace core action dimensions', async () => {
+  const data = await collect(metadataClient(['product_category', 'product_id', 'buyer_type', 'result', 'source_page', 'challenge_reason'], (body) => {
+    const actions = body.dimensionFilter.filter.inListFilter.values.includes('inquiry_cta_click');
+    const values = {
+      eventName: actions ? 'inquiry_cta_click' : 'contact_form_submit',
+      'customEvent:buyer_type': 'mini_grid', 'customEvent:product_id': 'ca168-gprs',
+      'customEvent:product_category': 'electricity', 'customEvent:result': 'challenge_error',
+      'customEvent:source_page': '/solutions/solar-mini-grid-metering/',
+      'customEvent:challenge_reason': 'siteverify_failed',
+    };
+    return { data: { rows: [{
+      dimensionValues: body.dimensions.map(({ name }) => ({ value: values[name] })),
+      metricValues: [{ value: '2' }],
+    }] } };
+  }));
+  const { actionsToday, inquiryToday } = data.siteConversions;
+  assert.equal(actionsToday.controlledDimensionsAvailable, true);
+  assert.equal(actionsToday.rows[0].buyerType, 'mini_grid');
+  assert.equal(actionsToday.rows[0].productCategory, 'electricity');
+  assert.equal(actionsToday.rows[0].sourcePage, '/solutions/solar-mini-grid-metering/');
+  assert.equal(inquiryToday.rows[0].challengeReason, 'siteverify_failed');
+  assert.equal(inquiryToday.resultDimensionAvailable, true);
 });
 
 test('all four daily GSC queries use the same delayed day while French windows remain independent', async () => {
