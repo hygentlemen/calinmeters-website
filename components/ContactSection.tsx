@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { trackEvent } from '@/components/GoogleAnalytics';
 import { site } from '@/lib/site';
-import { inquiryContext, inquiryName, workerProductId } from '@/lib/inquiryContext';
+import { inquiryContext, inquiryName, observeInquirySelection, workerProductId } from '@/lib/inquiryContext';
 import { TURNSTILE_SCRIPT_URL, useTurnstileReady, type ChallengeReason } from '@/components/useTurnstileReady';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -94,10 +94,11 @@ export default function ContactSection() {
   const [editedProduct, setEditedProduct] = useState(false);
   const [buyer, setBuyer] = useState('');
 
-  useEffect(() => {
+  useEffect(() => observeInquirySelection(() => {
     setProductName(inquiryName());
+    setEditedProduct(false);
     setBuyer(inquiryBuyer());
-  }, []);
+  }), []);
 
   function analyticsContext() {
     const context = inquiryContext('en');
@@ -298,7 +299,7 @@ export default function ContactSection() {
             </div>
           </div>
 
-          <div id="inquiry" className="min-w-0 scroll-mt-24 rounded-xl bg-white/10 p-4 backdrop-blur sm:p-8">
+          <div id="inquiry" tabIndex={-1} className="min-w-0 scroll-mt-24 rounded-xl bg-white/10 p-4 backdrop-blur sm:p-8">
             <h3 className="mb-2 text-2xl font-bold">Tell us about your project</h3>
             <p className="mb-6 text-sm leading-6 text-primary-100">Ask for samples, a pilot configuration or a volume quote. Only your name, email and message are required.</p>
             {formAvailable ? (

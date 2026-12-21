@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { trackEvent } from '@/components/GoogleAnalytics';
 import { site } from '@/lib/site';
-import { inquiryContext, inquiryName } from '@/lib/inquiryContext';
+import { inquiryContext, inquiryName, observeInquirySelection } from '@/lib/inquiryContext';
 import { TURNSTILE_SCRIPT_URL, useTurnstileReady, type ChallengeReason } from '@/components/useTurnstileReady';
 
 const BUYER_TYPES = [
@@ -214,7 +214,7 @@ export default function FrenchInquiryForm() {
     setBuyerType(buyer);
   }
 
-  useEffect(() => { resetSelection(); }, []);
+  useEffect(() => observeInquirySelection(resetSelection), []);
 
   function analyticsContext() {
     const entry = inquiryContext('fr');
@@ -352,7 +352,7 @@ export default function FrenchInquiryForm() {
 
   if (!endpoint || !siteKey) {
     return (
-      <div id="inquiry" className="min-w-0 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
+      <div id="inquiry" tabIndex={-1} className="min-w-0 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
         <h3 className="text-2xl font-bold text-slate-950">Parlez-nous de votre projet</h3>
         {projectSummary}
         <p className="mt-3 leading-7 text-slate-600">
@@ -374,6 +374,7 @@ export default function FrenchInquiryForm() {
       />
       <form
         id="inquiry"
+        tabIndex={-1}
         ref={formRef}
         onSubmit={handleSubmit}
         onFocusCapture={(event) => {

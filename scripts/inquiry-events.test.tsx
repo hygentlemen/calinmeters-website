@@ -6,7 +6,7 @@ import { createRoot } from 'react-dom/client';
 import { JSDOM } from 'jsdom';
 import FrenchInquiryForm from '../components/FrenchInquiryForm';
 import ContactSection from '../components/ContactSection';
-import { inquiryContext, workerProductId } from '../lib/inquiryContext';
+import { inquiryContext, inquiryName, observeInquirySelection, workerProductId } from '../lib/inquiryContext';
 
 // Run the actual validation module under tsx without compiling the separate
 // Worker package using Next's browser TypeScript target.
@@ -140,6 +140,38 @@ test('query parameters are allowlisted and accessories stay outside the Worker p
     }
   } finally {
     dom.window.close();
+  }
+});
+
+test('inquiry fragments preserve the selection across anchors and release it on unmount', () => {
+  const dom = new JSDOM('<div id="inquiry" tabindex="-1"></div>', {
+    url: 'https://calinmeters.com/fr/?utm_source=sample#inquiry?product=ca168-gprs&productName=CA168-CS23&source=%2Ffr%2F',
+  });
+  const { window } = dom;
+  Object.assign(globalThis, { window, document: window.document });
+  try {
+    const selected: string[] = [];
+    const cleanup = observeInquirySelection(() => selected.push(inquiryName()));
+    const navigate = (hash: string) => {
+      window.history.replaceState({}, '', hash);
+      window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+    };
+    assert.deepEqual(selected, ['CA168-CS23']);
+    assert.equal(window.document.activeElement?.id, 'inquiry');
+    assert.equal(window.location.search, '?utm_source=sample');
+    navigate('#contact');
+    assert.equal(inquiryContext('fr').product_id, 'ca168-gprs');
+    navigate('#inquiry?productName=Eau+%26+CIU&product=water-ultrasonic&category=gas&source=https://invalid.example/');
+    assert.deepEqual(selected, ['CA168-CS23', 'Eau & CIU']);
+    assert.equal(inquiryContext('fr').product_category, 'water');
+    assert.equal(inquiryContext('fr').source_page, '/fr/');
+    assert.doesNotMatch(JSON.stringify(inquiryContext('fr')), /Eau|invalid\.example/);
+    cleanup();
+    navigate('#inquiry');
+    assert.equal(inquiryName(), '');
+    assert.equal(selected.length, 2);
+  } finally {
+    window.close();
   }
 });
 

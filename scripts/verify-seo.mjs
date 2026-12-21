@@ -247,6 +247,18 @@ for (const page of pages) {
   const html = await readFile(page.file, 'utf8');
   const route = page.route;
   const expectedLanguage = route.startsWith('/fr/') ? 'fr' : 'en';
+  for (const [, href] of html.matchAll(/<a\b[^>]*\shref="(\/[^"]*)"/gi)) {
+    const target = new URL(href.replaceAll('&amp;', '&'), SITE_URL);
+    if (target.searchParams.has('productName') || target.searchParams.has('buyer')) {
+      report(route, 'inquiry selections must not create crawlable query variants');
+    }
+    if (!target.hash.startsWith('#inquiry?')) continue;
+    const selection = new URLSearchParams(target.hash.slice('#inquiry?'.length));
+    if (target.pathname !== (expectedLanguage === 'fr' ? '/fr/' : '/') || target.search
+      || !selection.get('productName') || !selection.get('category') || selection.get('source') !== route) {
+      report(route, 'inquiry link must preserve the source, language, topic and category');
+    }
+  }
   const hero = html.match(/<main[^>]*>[\s\S]*?<\/section>/i)?.[0] ?? '';
   if (route === '/' || route === '/fr/') {
     if (!html.includes('id="inquiry"')) report(route, 'missing inquiry anchor');
@@ -255,7 +267,7 @@ for (const page of pages) {
     }
   }
   if (quoteOnlyModelRoutes.has(route)) {
-    if (!/href="[^"]*product=[^"]+#inquiry"/.test(hero) || !hero.includes('href="/specs/')) {
+    if (!/href="\/(?:fr\/)?#inquiry\?[^"]*\bproduct=[^"&]+/.test(hero) || !hero.includes('href="/specs/')) {
       report(route, 'model hero needs a product-specific inquiry link and datasheet');
     }
   }
