@@ -75,6 +75,21 @@ describe('inquiry handler', () => {
     }), expect.anything());
   });
 
+  it('verifies the short French form and preserves the selected meter for delivery', async () => {
+    const payload = {
+      language: 'fr', contactName: 'Exemple', email: 'contact@example.com',
+      message: 'Devis pour 100 compteurs', turnstileToken: 'token',
+      productId: 'water-ultrasonic', productCategory: 'water',
+      sourcePage: 'https://calinmeters.com/fr/produits/ca568-compteur-eau-prepaye-ultrasonique/',
+    };
+    const response = await createHandler(deps)(request(payload), env());
+    expect(response.status).toBe(200);
+    expect(deps.verifyTurnstile).toHaveBeenCalledOnce();
+    expect(deps.sendInquiryEmail).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
+      ...payload, turnstileToken: '', country: '', company: '', buyerType: '', vendingStatus: '',
+    }), expect.anything());
+  });
+
   it('accepts an English contact inquiry', async () => {
     const response = await createHandler(deps)(request({
       contactName: 'John Smith',
