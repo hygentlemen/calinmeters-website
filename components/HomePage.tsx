@@ -287,7 +287,7 @@ function FrenchHomePage() {
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-primary-700">Demande de projet</p>
               <h2 className="mt-2 text-3xl font-bold text-slate-950">Recevez une étude de configuration</h2>
               <p className="mt-4 leading-8 text-slate-600">
-                Décrivez l’application, les paramètres techniques, la quantité, le pays ou la région et la période cible. Notre équipe vous aide à choisir le modèle et les options de communication adaptés à votre projet.
+                Décrivez votre projet en quelques mots. Notre équipe vous aidera à choisir le compteur et le mode de communication adaptés. Si vous connaissez déjà les quantités ou les caractéristiques techniques, ajoutez-les à votre demande.
               </p>
               <p className="mt-5 text-sm leading-7 text-slate-500">
                 Vous pouvez nous écrire en français. La configuration et les paramètres techniques retenus sont précisés dans le devis.
