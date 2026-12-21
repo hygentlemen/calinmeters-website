@@ -88,23 +88,25 @@ function TextField({
   id,
   label,
   type = 'text',
+  required = false,
   autoComplete,
   maxLength,
 }: {
   id: string;
   label: string;
   type?: 'text' | 'email' | 'tel';
+  required?: boolean;
   autoComplete?: string;
   maxLength: number;
 }) {
   return (
     <label className="block text-sm font-semibold text-slate-800" htmlFor={id}>
-      {label} <span aria-hidden="true" className="text-red-600">*</span>
+      {label}{required && <span aria-hidden="true" className="text-red-600"> *</span>}
       <input
         id={id}
         name={id}
         type={type}
-        required
+        required={required}
         autoComplete={autoComplete}
         maxLength={maxLength}
         className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-950 shadow-sm outline-none transition focus:border-primary-600 focus:ring-2 focus:ring-primary-200"
@@ -116,7 +118,7 @@ function TextField({
 function TextAreaField({
   id,
   label,
-  required = true,
+  required = false,
   rows = 4,
   maxLength,
 }: {
@@ -287,7 +289,6 @@ export default function FrenchInquiryForm() {
         signal: AbortSignal.timeout(15_000),
         body: JSON.stringify({
           ...payload,
-          message: String(payload.technicalRequirements ?? ''),
           productName,
           productUrl: sourcePath.startsWith('/fr/produits/') ? sourcePage : '',
           sourcePage,
@@ -385,84 +386,89 @@ export default function FrenchInquiryForm() {
       >
         <h3 className="text-xl font-bold text-slate-950">Demander un devis</h3>
         {projectSummary}
-        <p className="mt-2 text-sm text-slate-600">Pour un échantillon, un pilote ou une commande en volume, remplissez les champs marqués d’un astérisque.</p>
-        <DirectContactFallback compact context={analyticsContext} />
-        <div className="my-5 border-t border-slate-200" />
-        <div className="grid gap-5 sm:grid-cols-2">
-          <TextField id="contactName" label="Nom du contact" autoComplete="name" maxLength={120} />
-          <TextField id="jobRole" label="Fonction" autoComplete="organization-title" maxLength={120} />
-          <TextField id="company" label="Entreprise" autoComplete="organization" maxLength={160} />
-          <TextField id="email" label="E-mail professionnel" type="email" autoComplete="email" maxLength={254} />
-          <TextField id="whatsapp" label="Numéro WhatsApp" type="tel" autoComplete="tel" maxLength={40} />
-          <TextField id="country" label="Pays ou région" autoComplete="country-name" maxLength={80} />
-
-          <label className="block text-sm font-semibold text-slate-800" htmlFor="buyerType">
-            Type d&apos;acheteur <span aria-hidden="true" className="text-red-600">*</span>
-            <select
-              id="buyerType"
-              name="buyerType"
-              required
-              value={buyerType}
-              onChange={(event) => setBuyerType(event.target.value as BuyerType)}
-              className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-950 shadow-sm outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-200"
-            >
-              <option value="">Sélectionner</option>
-              {BUYER_TYPES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-            </select>
-          </label>
-
-          <label className="block text-sm font-semibold text-slate-800" htmlFor="productCategory">
-            Produit recherché <span aria-hidden="true" className="text-red-600">*</span>
-            <select
-              id="productCategory"
-              name="productCategory"
-              required
-              value={productCategory}
-              onChange={(event) => {
-                const nextCategory = event.target.value as ProductCategory;
-                setProductCategory(nextCategory);
-                const initial = defaults();
-                setProductId(nextCategory === initial.category ? initial.product : '');
-                setRequestTopic(!initial.category || nextCategory === initial.category ? inquiryName() : '');
-                setProjectLabel(!initial.category || nextCategory === initial.category
-                  ? projectLabels.get(inquiryContext('fr').buyer_type) || '' : '');
-              }}
-              className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-950 shadow-sm outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-200"
-            >
-              <option value="">Sélectionner</option>
-              {PRODUCT_CATEGORIES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-            </select>
-          </label>
-
+        <p className="mt-2 text-sm text-slate-600">Les trois champs marqués d’un astérisque sont obligatoires.</p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <TextField id="contactName" label="Votre nom" autoComplete="name" maxLength={120} required />
+          <TextField id="email" label="Votre adresse e-mail" type="email" autoComplete="email" maxLength={254} required />
           <div className="sm:col-span-2">
-            <TextAreaField id="application" label="Application" rows={3} maxLength={1000} />
-          </div>
-          <TextField id="estimatedQuantity" label="Quantité estimée" maxLength={80} />
-          <TextField id="targetPeriod" label="Période cible du pilote ou de l'achat" maxLength={120} />
-          <div className="sm:col-span-2">
-            <TextAreaField
-              id="technicalRequirements"
-              label="Phase/courant ou diamètre, communication et autres exigences"
-              maxLength={2000}
-            />
-          </div>
-          <label className="block text-sm font-semibold text-slate-800 sm:col-span-2" htmlFor="vendingStatus">
-            Système de vente de crédit STS <span aria-hidden="true" className="text-red-600">*</span>
-            <select
-              id="vendingStatus"
-              name="vendingStatus"
-              required
-              defaultValue=""
-              className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-950 shadow-sm outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-200"
-            >
-              <option value="">Sélectionner</option>
-              {VENDING_STATUSES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-            </select>
-          </label>
-          <div className="sm:col-span-2">
-            <TextAreaField id="notes" label="Notes du projet (facultatif)" required={false} rows={3} maxLength={4000} />
+            <TextAreaField id="message" label="Votre demande" maxLength={4000} required />
           </div>
         </div>
+
+        <details className="mt-4 rounded-lg border border-slate-200 bg-slate-50">
+          <summary className="cursor-pointer rounded-lg px-4 py-3 text-sm font-semibold text-primary-800 focus-visible:outline-offset-4">
+            Ajouter des détails sur le projet (facultatif)
+          </summary>
+          <div className="grid gap-4 border-t border-slate-200 p-4 sm:grid-cols-2">
+            <TextField id="company" label="Entreprise" autoComplete="organization" maxLength={160} />
+            <TextField id="jobRole" label="Fonction" autoComplete="organization-title" maxLength={120} />
+            <TextField id="country" label="Pays ou région" autoComplete="country-name" maxLength={80} />
+            <TextField id="whatsapp" label="Numéro WhatsApp" type="tel" autoComplete="tel" maxLength={40} />
+            <label className="block text-sm font-semibold text-slate-800" htmlFor="buyerType">
+              Type d&apos;acheteur
+              <select
+                id="buyerType"
+                name="buyerType"
+                value={buyerType}
+                onChange={(event) => setBuyerType(event.target.value as BuyerType)}
+                className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-950 shadow-sm outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-200"
+              >
+                <option value="">Sélectionner</option>
+                {BUYER_TYPES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
+
+            <label className="block text-sm font-semibold text-slate-800" htmlFor="productCategory">
+              Produit recherché
+              <select
+                id="productCategory"
+                name="productCategory"
+                value={productCategory}
+                onChange={(event) => {
+                  const nextCategory = event.target.value as ProductCategory;
+                  setProductCategory(nextCategory);
+                  const initial = defaults();
+                  setProductId(nextCategory === initial.category ? initial.product : '');
+                  setRequestTopic(!initial.category || nextCategory === initial.category ? inquiryName() : '');
+                  setProjectLabel(!initial.category || nextCategory === initial.category
+                    ? projectLabels.get(inquiryContext('fr').buyer_type) || '' : '');
+                }}
+                className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-950 shadow-sm outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-200"
+              >
+                <option value="">Sélectionner</option>
+                {PRODUCT_CATEGORIES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
+
+            <div className="sm:col-span-2">
+              <TextAreaField id="application" label="Utilisation prévue" rows={3} maxLength={1000} />
+            </div>
+            <TextField id="estimatedQuantity" label="Quantité estimée" maxLength={80} />
+            <TextField id="targetPeriod" label="Date souhaitée pour le pilote ou la commande" maxLength={120} />
+            <div className="sm:col-span-2">
+              <TextAreaField
+                id="technicalRequirements"
+                label="Caractéristiques techniques (phase, courant, diamètre, communication)"
+                maxLength={2000}
+              />
+            </div>
+            <label className="block text-sm font-semibold text-slate-800 sm:col-span-2" htmlFor="vendingStatus">
+              Système de vente de crédit STS
+              <select
+                id="vendingStatus"
+                name="vendingStatus"
+                defaultValue=""
+                className="mt-2 min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-950 shadow-sm outline-none focus:border-primary-600 focus:ring-2 focus:ring-primary-200"
+              >
+                <option value="">Sélectionner</option>
+                {VENDING_STATUSES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
+            <div className="sm:col-span-2">
+              <TextAreaField id="notes" label="Autres précisions" rows={3} maxLength={4000} />
+            </div>
+          </div>
+        </details>
 
         <div
           aria-hidden="true"
@@ -514,7 +520,7 @@ export default function FrenchInquiryForm() {
         <p className="mt-3 text-xs leading-5 text-slate-500">
           Les informations sont utilisées uniquement pour répondre à votre demande de projet.
         </p>
-        {(needsHelp || messageKind === 'error') && <DirectContactFallback compact context={analyticsContext} />}
+        <DirectContactFallback compact context={analyticsContext} />
       </form>
     </>
   );

@@ -50,6 +50,25 @@ describe('renderInquiryEmail', () => {
 });
 
 describe('sendInquiryEmail', () => {
+  it('keeps the original delivery and reply addresses when optional fields are blank', async () => {
+    const resend = new Resend('re_test');
+    const send = vi.spyOn(resend.emails, 'send').mockResolvedValue({
+      data: { id: 'mock' }, error: null, headers: null,
+    });
+    const payload: InquiryPayload = {
+      ...inquiry, country: '', company: '', jobRole: '', buyerType: '', productCategory: '',
+      whatsapp: '', application: '', estimatedQuantity: '', technicalRequirements: '',
+      vendingStatus: '', targetPeriod: '', notes: '', message: 'Je souhaite un devis.',
+    };
+    await expect(sendInquiryEmail(payload, env, resend)).resolves.toEqual({ ok: true });
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({
+      from: env.RESEND_FROM, to: [env.INQUIRY_RECIPIENT], replyTo: payload.email,
+      subject: expect.stringContaining(payload.contactName),
+      text: expect.stringContaining(payload.message),
+    }));
+    expect(send.mock.calls[0][0].text).not.toContain('Technical Requirements:');
+  });
+
   it('sends through Resend with the visitor as reply-to', async () => {
     const resend = new Resend('re_test');
     const send = vi.spyOn(resend.emails, 'send').mockResolvedValue({
