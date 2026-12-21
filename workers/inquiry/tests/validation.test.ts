@@ -41,6 +41,40 @@ const validEnglish = {
 };
 
 describe('validateInquiry', () => {
+  const shortFrench = {
+    language: 'fr', contactName: '  Exemple  ', email: 'CONTACT@example.com',
+    message: 'Je souhaite un devis.', sourcePage: 'https://calinmeters.com/fr/', turnstileToken: 'test-token',
+  };
+
+  it('accepts three French buyer fields with the usual source and verification token', () => {
+    for (const optional of [{}, { buyerType: '', productCategory: '', vendingStatus: '', company: '' }]) {
+      const result = validateInquiry({ ...shortFrench, ...optional });
+      expect(result.ok).toBe(true);
+      if (result.ok) expect(result.value).toMatchObject({
+        language: 'fr', contactName: 'Exemple', email: 'contact@example.com', message: shortFrench.message,
+        company: '', country: '', buyerType: '', productCategory: '', vendingStatus: '', technicalRequirements: '',
+      });
+    }
+  });
+
+  it('requires a non-blank French message, identity, source and Turnstile token', () => {
+    const result = validateInquiry({ ...shortFrench, contactName: ' ', email: '', message: '  ', sourcePage: '', turnstileToken: '' });
+    expect(result).toEqual({
+      ok: false, code: 'invalid_payload', fields: ['contactName', 'email', 'message', 'sourcePage', 'turnstileToken'],
+    });
+    const { message: _omit, ...noMessage } = shortFrench;
+    expect(validateInquiry(noMessage).ok).toBe(false);
+    const legacy = validateInquiry({ ...noMessage, technicalRequirements: 'Ancien formulaire' });
+    expect(legacy.ok && legacy.value.message).toBe('Ancien formulaire');
+  });
+
+  it('validates optional French selections and lengths when supplied', () => {
+    expect(validateInquiry({ ...shortFrench, whatsapp: '1'.repeat(41), company: 42, jobRole: 'x'.repeat(121),
+      buyerType: {}, productCategory: 'other', vendingStatus: 'not_supported' })).toEqual({
+      ok: false, code: 'invalid_payload', fields: ['company', 'jobRole', 'whatsapp', 'buyerType', 'productCategory', 'vendingStatus'],
+    });
+  });
+
   it('normalizes a valid French inquiry', () => {
     const result = validateInquiry(valid);
     expect(result.ok).toBe(true);

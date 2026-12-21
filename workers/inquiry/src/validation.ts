@@ -29,6 +29,10 @@ function optionalText(value: unknown, max: number) {
   return normalized.length <= max ? normalized : null;
 }
 
+function validOptionalChoice(value: unknown, choices: readonly string[]) {
+  return value === undefined || value === '' || (typeof value === 'string' && choices.includes(value));
+}
+
 function siteUrl(value: unknown, max: number, required: boolean) {
   const parsed = required ? requiredText(value, max) : optionalText(value, max);
   if (parsed === null || parsed === '') return parsed;
@@ -61,29 +65,24 @@ export function validateInquiry(value: unknown): ValidationResult {
     ? input.language
     : null;
   const isFrench = language === 'fr';
-  const country = isFrench ? requiredText(input.country, 80) : optionalText(input.country, 80);
-  const company = isFrench ? requiredText(input.company, 160) : optionalText(input.company, 160);
+  const country = optionalText(input.country, 80);
+  const company = optionalText(input.company, 160);
   const contactName = requiredText(input.contactName, 120);
-  const jobRole = isFrench ? requiredText(input.jobRole, 120) : optionalText(input.jobRole, 120);
+  const jobRole = optionalText(input.jobRole, 120);
   const rawEmail = requiredText(input.email, 254);
   const email = rawEmail?.toLowerCase() ?? null;
   const phone = optionalText(input.phone, 40);
-  const whatsapp = isFrench ? requiredText(input.whatsapp, 40) : optionalText(input.whatsapp, 40);
-  const application = isFrench ? requiredText(input.application, 1000) : optionalText(input.application, 1000);
-  const estimatedQuantity = isFrench
-    ? requiredText(input.estimatedQuantity, 80)
-    : optionalText(input.estimatedQuantity, 80);
+  const whatsapp = optionalText(input.whatsapp, 40);
+  const application = optionalText(input.application, 1000);
+  const estimatedQuantity = optionalText(input.estimatedQuantity, 80);
   const quantity = optionalText(input.quantity, 80);
-  const technicalRequirements = isFrench
-    ? requiredText(input.technicalRequirements, 2000)
-    : optionalText(input.technicalRequirements, 2000);
+  const technicalRequirements = optionalText(input.technicalRequirements, 2000);
+  // Older French forms sent their message as technicalRequirements.
   const fallbackMessage = isFrench && input.message === undefined
     ? technicalRequirements
     : input.message;
   const message = requiredText(fallbackMessage, 4000);
-  const targetPeriod = isFrench
-    ? requiredText(input.targetPeriod, 120)
-    : optionalText(input.targetPeriod, 120);
+  const targetPeriod = optionalText(input.targetPeriod, 120);
   const notes = optionalText(input.notes, 4000);
   const productName = optionalText(input.productName, 200);
   const productUrl = siteUrl(input.productUrl, 500, false);
@@ -134,10 +133,10 @@ export function validateInquiry(value: unknown): ValidationResult {
     ? input.vendingStatus
     : '';
 
-  if (isFrench && !BUYER_TYPES.includes(buyerType as never)) fields.push('buyerType');
-  if (isFrench && !PRODUCT_CATEGORIES.includes(productCategory as never)) {
-    fields.push('productCategory');
-  } else if (!isFrench && productCategory && !PRODUCT_CATEGORIES.includes(productCategory as never)) {
+  if (isFrench && !validOptionalChoice(input.buyerType, BUYER_TYPES)) {
+    fields.push('buyerType');
+  }
+  if (!validOptionalChoice(isFrench ? input.productCategory : productCategory, PRODUCT_CATEGORIES)) {
     fields.push('productCategory');
   }
   if (productId && !PRODUCT_IDS.includes(productId as never)) {
@@ -151,9 +150,7 @@ export function validateInquiry(value: unknown): ValidationResult {
       fields.push('productId');
     }
   }
-  if (isFrench && !VENDING_STATUSES.includes(vendingStatus as never)) {
-    fields.push('vendingStatus');
-  } else if (!isFrench && vendingStatus && !VENDING_STATUSES.includes(vendingStatus as never)) {
+  if (!validOptionalChoice(isFrench ? input.vendingStatus : vendingStatus, VENDING_STATUSES)) {
     fields.push('vendingStatus');
   }
   if (!language) fields.push('language');
