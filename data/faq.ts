@@ -211,7 +211,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         question: 'Can STS prepaid meters work with mobile money in Africa?',
-        answer: 'Yes, when the vending and payment integration is configured for the project. A customer can pay through a mobile money channel, the payment platform can request an STS token through the vending system or API, and the token can be delivered to the customer for keypad or CIU entry. Remote token delivery may also be available when the selected meter and communication architecture support it.',
+        answer: 'Yes. After the customer pays by mobile money, the integrated payment platform requests a 20-digit STS token from the vending system. The customer enters the token on the meter or its paired CIU, even when the meter is offline. Automatic remote loading also requires a compatible meter and a working communication link.',
       },
     ],
   },
