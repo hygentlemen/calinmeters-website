@@ -4,18 +4,18 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
   'compteur-electricite-prepaye-sts': {
     slug: 'compteur-electricite-prepaye-sts',
     primaryKeyword: 'compteur électrique prépayé STS',
-    title: 'Compteurs STS à prépaiement monophasés et triphasés',
+    title: 'Compteurs électriques prépayés STS CA168 et CA368',
     description:
-      'Comparez des compteurs électriques prépayés STS monophasés, triphasés, sur rail DIN, GPRS et LoRaWAN pour vos projets.',
+      'Choisissez le CA168 en monophasé ou le CA368 en triphasé. Comparez la recharge par jeton STS, le clavier séparé et la télérelève par GPRS ou LoRaWAN.',
     eyebrow: 'Comptage électrique prépayé',
-    h1: 'Compteurs électriques prépayés STS pour vos projets',
+    h1: 'Compteurs électriques prépayés STS monophasés et triphasés',
     directAnswer:
-      "Un compteur électrique prépayé STS mesure l'énergie et déduit le crédit chargé au moyen d'un jeton sécurisé à 20 chiffres. Un projet peut utiliser un modèle autonome avec clavier lorsque la connexion permanente n'est pas nécessaire, ou une option GPRS ou LoRaWAN pour la relève à distance. Le choix dépend de la phase, du courant, de la pose, de l'accès par clavier ou CIU, du système de vente de crédit et des exigences de destination.",
+      "Pour un branchement monophasé, choisissez un CA168. Pour un branchement triphasé à quatre fils, choisissez un CA368. Dans les deux cas, le client peut saisir un jeton STS à 20 chiffres sans connexion Internet au compteur.",
     intro:
-      "CalinMeters propose des compteurs monophasés, triphasés et sur rail DIN pour le prépaiement. Comparez les caractéristiques électriques, l’accès par clavier ou CIU et les options de communication pour composer la configuration adaptée à votre réseau.",
-    comparisonTitle: 'Monophasé, triphasé ou rail DIN : quel compteur choisir ?',
+      "Pour la télérelève par réseau mobile, comparez le CA168-CS23 et le CA368-WS23 avec module GPRS. Pour un coffret fermé, choisissez le CA168-S-NS06 sur rail DIN avec un clavier intérieur en option. La liaison LoRaWAN relie le compteur à la passerelle de l’exploitant.",
+    comparisonTitle: 'Quel compteur choisir pour chaque branchement ?',
     comparisonAnswer:
-      "Choisissez un modèle monophasé pour un raccordement monophasé dont la tension et le courant correspondent à la configuration proposée. Utilisez un modèle triphasé quatre fils pour les services triphasés pris en charge. Un compteur sur rail DIN avec CIU séparée peut convenir lorsque le compteur principal doit rester dans un coffret protégé et que le client saisit ses jetons à l'intérieur.",
+      "Pour la recharge locale au clavier, retenez le CA168-L01 en monophasé ou le CA368-WS21 en triphasé. Si le compteur est hors de portée, prévoyez une unité d’interface client (CIU) compatible. Sur le CA168-S-NS06, la CIU communique avec le compteur par M-Bus, courant porteur ou radio selon la configuration.",
     comparisonNote:
       'Pour choisir un modèle, indiquez la tension, le courant ou le rapport de transformation, le câblage, le lieu de pose et le réseau de communication souhaité.',
     selectionTitle: 'Comment choisir un compteur électrique prépayé STS',
@@ -51,7 +51,7 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
       },
       {
         title: "2. Acheter le crédit d'électricité",
-        text: 'Le client achète un montant de crédit par un canal de vente ou de paiement approuvé par le projet.',
+        text: 'Le client indique son numéro de compteur et règle le montant choisi auprès d’un point de vente ou par un service de paiement mobile intégré au système de vente.',
       },
       {
         title: '3. Générer le jeton',
@@ -79,6 +79,7 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
       'Quand faut-il choisir un compteur prépayé avec clavier séparé ?',
       'Un compteur prépayé doit-il utiliser une carte SIM ?',
       'Comment fonctionne un compteur prépayé à jeton ?',
+      'Comment recharger un compteur STS par paiement mobile ?',
     ],
     productIds: [
       'ca168-lorawan',
@@ -93,13 +94,13 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
     primaryKeyword: "compteur d'eau prépayé STS",
     title: "Compteurs d’eau prépayés STS multijets et à ultrasons",
     description:
-      "Comparez des compteurs d'eau prépayés STS multijets en plastique ou en laiton et un modèle ultrasonique pour vos projets.",
+      "Comparez les compteurs CA568-R01 multijets et CA568-R22 à ultrasons selon le diamètre, le débit, le clavier séparé (CIU) et la télérelève LoRaWAN ou GPRS.",
     eyebrow: "Comptage d'eau prépayé",
-    h1: "Compteurs d'eau prépayés STS pour vos projets",
+    h1: "Compteurs d'eau prépayés STS CA568 avec clavier intégré ou séparé",
     directAnswer:
-      "Un compteur d'eau prépayé STS gère le crédit d'eau au moyen d'un jeton à 20 chiffres saisi sur un clavier ou une unité d'interface client. La gamme présentée comprend des configurations multijets à corps en plastique ou en laiton et un modèle ultrasonique sans pièce mobile de mesure. Le choix dépend du diamètre, du débit, de la pression, de la température, du principe de mesure, de l'accès client, de la vanne, de la communication et des exigences du service public.",
+      "Le client recharge son compteur d’eau avec un jeton STS à 20 chiffres. Pour un compteur installé dans un regard, prévoyez une unité d’interface client (CIU) à l’intérieur du logement. La CIU sert à saisir le jeton. La télérelève permet à l’exploitant de suivre les consommations.",
     intro:
-      "Choisissez un compteur multijet en plastique ou en laiton pour la mesure mécanique, ou un modèle ultrasonique pour la mesure sans pièce mobile. Comparez les diamètres, plages de débit et communications pour organiser le service prépayé de votre réseau, communauté ou résidence.",
+      "Pour les diamètres DN15 à DN25, comparez le CA568-R01 multijet et le CA568-R22 à ultrasons. Pour les DN32, DN40 et DN50, choisissez le CA568-R01 en laiton. Pour une plage de mesure R250, choisissez le CA568-R22.",
     buyerPaths: [
       {
         "id": "water_utility",
@@ -128,7 +129,7 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
     ],
     comparisonTitle: 'Plastique, laiton ou ultrasonique : quel modèle choisir ?',
     comparisonAnswer:
-      "Le multijet en plastique couvre les diamètres DN15 à DN25 pour les installations sensibles au coût. Le multijet en laiton offre un corps métallique et des diamètres jusqu’au DN50. Le modèle ultrasonique associe un rapport de plage R250, une mesure sans pièce mobile et des options de relève à distance.",
+      "Le CA568-R01 multijet existe en plastique ou en laiton avec une option de télérelève LoRaWAN. Le CA568-R22 à ultrasons mesure le débit sans pièce mobile et propose une liaison LoRaWAN ou GPRS. Pour LoRaWAN, prévoyez la couverture des passerelles. Pour le GPRS, vérifiez le réseau mobile au point de pose.",
     comparisonNote:
       'Pour choisir un modèle, indiquez le diamètre, la plage de débit, la pression, la température de l’eau, le plan de pose et les besoins de relève à distance.',
     operationGuide: {

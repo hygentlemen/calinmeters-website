@@ -76,7 +76,7 @@ export const frenchProducts = [
     slug: 'ca168-compteur-electricite-prepaye-sts-gprs',
     name: 'Compteur électrique prépayé STS CA168-CS23 avec communication GPRS',
     description:
-      'Compteur électrique prépayé STS monophasé avec clavier intégré et options de communication cellulaire pour la relève et la gestion à distance.',
+      'Le CA168-CS23 équipe les branchements monophasés de 230 V. Le client saisit ses jetons STS sur le clavier intégré. Le module GPRS assure la télérelève.',
     categoryName: "Compteurs d'électricité",
     subCategoryName: 'Compteurs monophasés',
     highlights: [

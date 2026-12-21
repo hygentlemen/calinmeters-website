@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/catalog/Breadcrumbs';
 import { InquiryCta } from '@/components/catalog/InquiryCta';
-import { CalinVideo } from '@/components/guides/CalinVideo';
+import { WatchIntro } from '@/components/guides/CalinVideo';
 import videos from '@/data/calin-videos.json';
 import { absoluteUrl } from '@/lib/site';
 
@@ -36,9 +36,7 @@ export default function FilmPage() {
     ] }} />
     <main className="mx-auto max-w-5xl px-4 pb-16 pt-5 sm:px-6 lg:px-8">
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: '20 Digits' }]} />
-      <h1 className="mt-6 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">20 Digits — How CALIN prepaid metering works</h1>
-      <p className="mb-5 mt-3 max-w-3xl leading-7 text-slate-700">{description}</p>
-      <CalinVideo id="brand" watchPage />
+      <WatchIntro id="brand" heading="20 Digits — How CALIN prepaid metering works" summary={description} />
       <div className="my-10 grid gap-7 md:grid-cols-3">
         {topics.map(([heading, text, href, label]) => <section key={href} className="flex flex-col">
           <h2 className="text-xl font-bold text-slate-950">{heading}</h2>

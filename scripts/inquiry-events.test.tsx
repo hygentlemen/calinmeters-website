@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import React from 'react';
 import { act } from 'react-dom/test-utils';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
+import { QuoteLink } from '../components/catalog/QuoteLink';
 import { JSDOM } from 'jsdom';
 import FrenchInquiryForm from '../components/FrenchInquiryForm';
 import ContactSection from '../components/ContactSection';
-import { inquiryContext, workerProductId } from '../lib/inquiryContext';
+import { inquiryContext, inquiryName, observeInquirySelection, workerProductId } from '../lib/inquiryContext';
 
 // Run the actual validation module under tsx without compiling the separate
 // Worker package using Next's browser TypeScript target.
@@ -160,6 +162,103 @@ test('query parameters are allowlisted and accessories stay outside the Worker p
     }
   } finally {
     dom.window.close();
+  }
+});
+
+test('quote links navigate without JavaScript and add local selection only after hydration', async () => {
+  for (const locale of ['en', 'fr'] as const) {
+    const home = locale === 'fr' ? '/fr/' : '/';
+    const link = (
+      <QuoteLink locale={locale} topic="Water & CIU" productId="water-ultrasonic"
+        category="water" buyer="utility" context="product" label="CA568-R22" />
+    );
+    const dom = new JSDOM(`<div id="root">${renderToString(link)}</div>`, {
+      url: 'https://calinmeters.com' + home,
+    });
+    const { window } = dom;
+    Object.assign(globalThis, { window, document: window.document, IS_REACT_ACT_ENVIRONMENT: true });
+    const anchor = window.document.querySelector('a')!;
+    const expected = anchor.dataset.inquiry;
+    assert.equal(anchor.getAttribute('href'), home + '#inquiry');
+    assert.ok(expected);
+    let root: ReturnType<typeof hydrateRoot> | undefined;
+    try {
+      await act(async () => { root = hydrateRoot(window.document.getElementById('root')!, link); });
+      assert.equal(anchor.pathname, home);
+      assert.equal(anchor.search, '');
+      assert.equal(anchor.hash, '#inquiry?' + expected);
+      const selection = new URLSearchParams(anchor.hash.slice('#inquiry?'.length));
+      assert.equal(selection.get('productName'), 'Water & CIU');
+      assert.equal(selection.get('buyer'), 'utility');
+      assert.equal(selection.get('product'), 'water-ultrasonic');
+      assert.equal(selection.get('category'), 'water');
+    } finally {
+      await act(async () => root?.unmount());
+      window.close();
+    }
+  }
+});
+
+test('inquiry fragments preserve the selection across anchors and release it on unmount', () => {
+  const dom = new JSDOM('<div id="inquiry" tabindex="-1"></div>', {
+    url: 'https://calinmeters.com/fr/?utm_source=sample#inquiry?product=ca168-gprs&productName=CA168-CS23&source=%2Ffr%2F',
+  });
+  const { window } = dom;
+  Object.assign(globalThis, { window, document: window.document });
+  try {
+    const selected: string[] = [];
+    const cleanup = observeInquirySelection(() => selected.push(inquiryName()));
+    const navigate = (hash: string) => {
+      window.history.replaceState({}, '', hash);
+      window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+    };
+    assert.deepEqual(selected, ['CA168-CS23']);
+    assert.equal(window.document.activeElement?.id, 'inquiry');
+    assert.equal(window.location.search, '?utm_source=sample');
+    navigate('#contact');
+    assert.equal(inquiryContext('fr').product_id, 'ca168-gprs');
+    navigate('#inquiry?productName=Eau+%26+CIU&product=water-ultrasonic&category=gas&source=https://invalid.example/');
+    assert.deepEqual(selected, ['CA168-CS23', 'Eau & CIU']);
+    assert.equal(inquiryContext('fr').product_category, 'water');
+    assert.equal(inquiryContext('fr').source_page, '/fr/');
+    assert.doesNotMatch(JSON.stringify(inquiryContext('fr')), /Eau|invalid\.example/);
+    cleanup();
+    navigate('#inquiry');
+    assert.equal(inquiryName(), '');
+    assert.equal(selected.length, 2);
+  } finally {
+    window.close();
+  }
+});
+
+test('support and sales destinations update both forms without replacing the visitor message', async () => {
+  process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT = 'https://worker.example/v1/inquiries';
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = 'test-site-key';
+  for (const locale of ['en', 'fr'] as const) {
+    const home = locale === 'fr' ? '/fr/' : '/';
+    const dom = new JSDOM('<div id="root"></div>', { url: 'https://calinmeters.com' + home });
+    const { window } = dom;
+    Object.assign(globalThis, { window, document: window.document, FormData: window.FormData, IS_REACT_ACT_ENVIRONMENT: true });
+    const root = createRoot(window.document.getElementById('root')!);
+    try {
+      await act(async () => { root.render(locale === 'fr' ? <FrenchInquiryForm /> : <ContactSection />); });
+      const area = window.document.querySelector<HTMLTextAreaElement>('#message')!;
+      area.value = 'PRIVATE_DRAFT';
+      const form = window.document.getElementById('inquiry')!;
+      for (const role of ['support', 'utility']) {
+        await act(async () => {
+          window.history.pushState({}, '', '#inquiry?productName=CIU&category=water&buyer=' + role + '&source=' + home);
+          window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+        });
+        assert.equal(inquiryContext(locale).buyer_type, role);
+        assert.equal(/support|assistance/.test(form.querySelector('button[type="submit"]')!.textContent!), role === 'support');
+        assert.equal(form.querySelector('textarea')!.value, 'PRIVATE_DRAFT');
+        assert.equal(form.querySelectorAll('[required]').length, 3);
+      }
+    } finally {
+      await act(async () => { root.unmount(); });
+      dom.window.close();
+    }
   }
 });
 

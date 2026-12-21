@@ -33,13 +33,13 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     primaryKeyword: 'STS prepaid electricity meter',
     title: 'STS Prepaid Electricity Meters – Single & Three Phase',
     description:
-      'Compare single-phase, three-phase and CT-operated meters by installation, keypad or CIU access and remote reading. Request a configuration for your project.',
+      'Compare CA168 single-phase and CA368 three-phase STS meters. Choose a built-in keypad or indoor CIU and plan GPRS or LoRaWAN remote reading.',
     eyebrow: 'Electricity metering',
     h1: 'STS Prepaid Electricity Meters for Utility Projects',
     directAnswer:
-      'An STS prepaid electricity meter measures energy and deducts credit loaded through a secure 20-digit token. Utilities can use standalone keypad models where continuous connectivity is not required, or select GPRS and LoRaWAN options for remote reading. The correct model depends on phase, current, installation, CIU access, vending integration and destination requirements.',
+      'Choose a CA168 for single-phase service or a CA368 for three-phase service. Customers can enter a 20-digit STS token on the keypad even when the meter is offline. The meter deducts credit as electricity is used.',
     intro:
-      'Shenzhen Calinmeter Co., Ltd. (CalinMeters) supplies single-phase, three-phase and DIN-rail electricity meters for prepaid deployments. Compare electrical ratings, keypad and CIU access, and communication options to build the right configuration for your network.',
+      'For cellular readings, choose the CA168-CS23 or CA368-WS23 with a GPRS module. For a locked single-phase cabinet, pair the DIN-rail CA168-S-NS06 with an indoor Customer Interface Unit (CIU). A LoRaWAN gateway collects readings from the meters.',
     buyerPaths: [
       {
         id: 'mini_grid',
@@ -65,7 +65,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     comparisonTitle:
       'Which STS electricity meter should I choose?',
     comparisonAnswer:
-      'Start with CA168 for single-phase service or CA368 for three-phase loads. For external transformers, check the CT input. For locked cabinets, choose a compatible indoor keypad. Add cellular or LoRaWAN reading where needed.',
+      'For local keypad top-ups, compare the single-phase CA168-L01 and three-phase CA368-WS21. If a connection uses external current transformers, match the CT ratio and secondary current to the meter input before choosing a model.',
     comparisonNote:
       'For a model recommendation, send the service voltage, current or CT ratio, wiring, installation location and preferred communication network.',
     selectionTitle: 'How to select an STS prepaid electricity meter',
@@ -147,13 +147,13 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     primaryKeyword: 'STS prepaid water meter',
     title: 'STS Prepaid Water Meters – Multi-Jet & Ultrasonic',
     description:
-      'Compare brass, plastic and ultrasonic STS water meters. Choose a size, customer keypad and reading method for a utility, estate or community water project.',
+      'Compare CA568 prepaid water meters by pipe size, flow range and keypad access. Choose plastic or brass multi-jet meters or an R250 ultrasonic meter.',
     eyebrow: 'Water metering',
     h1: 'STS Prepaid Water Meters for Utility and Community Projects',
     directAnswer:
-      'An STS prepaid water meter controls water credit through a 20-digit token entered on a keypad or Customer Interface Unit. CalinMeters offers multi-jet and ultrasonic configurations with optional remote reading. Selection depends on pipe size, flow range, body material, measurement principle, valve workflow, customer access, communications and local utility requirements.',
+      'Customers load prepaid water credit with a 20-digit STS token. For a meter in a pit or locked box, add a compatible indoor keypad (CIU) so residents can top up from home. The utility can collect readings separately over a radio or cellular network.',
     intro:
-      'Choose plastic or brass multi-jet meters for mechanical measurement, or ultrasonic meters for measurement with no moving parts. Compare sizes, flow ranges and communication options below to plan prepaid water service for your network, community or property.',
+      'For DN15, DN20 or DN25, compare the CA568-R01 multi-jet meter with the CA568-R22 ultrasonic meter. For DN32, DN40 or DN50, choose the brass CA568-R01. For an R250 flow range ratio, choose the CA568-R22.',
     buyerPaths: [
       {
         "id": "water_utility",
@@ -182,7 +182,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     ],
     comparisonTitle: 'Plastic, brass or ultrasonic: which prepaid water meter fits the project?',
     comparisonAnswer:
-      'The plastic multi-jet model covers DN15-DN25 for cost-sensitive residential and community installations. The brass multi-jet model provides a metal body and sizes up to DN50. The ultrasonic model offers a range ratio of R250, measurement with no moving parts and remote-reading options for utility networks.',
+      'The CA568-R01 comes in plastic or brass with an optional LoRaWAN link. The CA568-R22 uses ultrasound to measure flow without a moving impeller and supports LoRaWAN or GPRS. Check gateway coverage for LoRaWAN or cellular reception for GPRS at the installation point.',
     comparisonNote:
       'For a model recommendation, send the pipe size, flow range, pressure, water temperature and installation layout, along with your remote-reading requirements.',
     operationGuide: {

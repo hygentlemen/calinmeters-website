@@ -8,7 +8,7 @@ import { InquiryCta } from '@/components/catalog/InquiryCta';
 import { PageInquiry } from '@/components/catalog/PageInquiry';
 import { ProductPdfLink } from '@/components/catalog/ProductPdfLink';
 import { QuoteLink } from '@/components/catalog/QuoteLink';
-import { CalinVideo } from '@/components/guides/CalinVideo';
+import { WatchIntro } from '@/components/guides/CalinVideo';
 import { Compare, GuideSection, guideLink } from '@/components/solutions/ProjectGuide';
 import { buyerGuides } from '@/data/buyer-guides';
 import { getProductById } from '@/lib/catalog';
@@ -88,13 +88,7 @@ export default function SplitMeterGuidePage() {
         <div className="bg-gradient-to-br from-slate-50 via-white to-primary-50">
           <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
             <Breadcrumbs items={breadcrumbs} />
-            <h1 className="mt-5 text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">{title}</h1>
-            <p className="mt-4 max-w-4xl leading-7 text-slate-700 sm:text-lg sm:leading-8">
-              Choose an integrated keypad if residents can reach the meter. For a pole or locked cabinet, choose a split setup with an indoor Customer Interface Unit (CIU). Decide separately whether the operator needs remote readings.
-            </p>
-            <section id="watch" aria-label={title} className="mt-6 scroll-mt-24">
-              <CalinVideo id="split" watchPage />
-            </section>
+            <WatchIntro id="split" heading={title} summary="Choose an integrated keypad if residents can reach the meter. For a pole or locked cabinet, choose a split setup with an indoor Customer Interface Unit (CIU). Decide separately whether the operator needs remote readings." />
             <nav aria-label="Meter selection" className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
               <a href="#comparison" className={`py-2 ${guideLink}`}>Compare keypad options</a>
               <a href="#models" className={`py-2 ${guideLink}`}>Find a model</a>

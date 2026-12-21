@@ -36,6 +36,12 @@ export const frenchFaqTranslations = [
       "Un compteur STS autonome à clavier accepte les jetons valides à 20 chiffres sans carte SIM. Choisissez un module cellulaire avec SIM pour une connexion distante directe, ou LoRaWAN avec des passerelles partagées. La plateforme de vente et de paiement utilise sa propre connexion pour émettre et transmettre le crédit.",
   },
   {
+    sourceQuestion: 'Can STS prepaid meters work with mobile money in Africa?',
+    question: 'Comment recharger un compteur STS par paiement mobile ?',
+    answer:
+      "Le client indique son numéro de compteur et paie par mobile money. Une fois le paiement confirmé, la plateforme intégrée au système de vente demande un jeton STS à 20 chiffres. Le client le saisit sur le clavier du compteur ou sur la CIU. Le compteur peut accepter ce jeton hors ligne. Pour une recharge automatique à distance, il faut aussi un compteur compatible et une liaison active.",
+  },
+  {
     sourceQuestion: 'How does a token based prepaid meter work?',
     question: 'Comment fonctionne un compteur prépayé à jeton ?',
     answer:
