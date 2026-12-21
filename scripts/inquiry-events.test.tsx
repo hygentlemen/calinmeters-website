@@ -56,6 +56,14 @@ test('real form event handlers classify results without sending customer data', 
         assert.equal(renderCalls, 1, `${language}/${scenario}: challenge initializes, including cached-script remounts`);
         const form = window.document.querySelector('form')!;
         assert.ok(form.closest('#inquiry.scroll-mt-24'));
+        if (language === 'fr') {
+          assert.deepEqual(Array.from(form.querySelectorAll('[required]'), field => field.id), ['contactName', 'email', 'message']);
+          const extra = form.querySelector('details')!;
+          assert.equal(extra.open, false);
+          assert.equal(extra.querySelector('[required]'), null);
+          assert.equal(extra.querySelector<HTMLSelectElement>('#productCategory')?.value, 'water');
+          assert.equal(form.querySelector('#website')?.getAttribute('tabindex'), '-1');
+        }
         assert.equal(form.querySelector<HTMLButtonElement>('button[type=submit]')!.disabled, scenario === 'challenge_missing');
         const startName = language === 'fr' ? 'fr_quote_start' : 'contact_form_start';
         const submitName = language === 'fr' ? 'fr_quote_submit' : 'contact_form_submit';
@@ -65,10 +73,15 @@ test('real form event handlers classify results without sending customer data', 
               input.value = input.type === 'email' ? 'private-test@example.com' : 'PRIVATE_TEST_VALUE';
               input.dispatchEvent(new window.Event('input', { bubbles: true }));
             });
-            form.querySelectorAll<HTMLSelectElement>('select[required]').forEach(select => {
-              select.value = select.id === 'productCategory' ? 'water' : select.options[1].value;
-              select.dispatchEvent(new window.Event('change', { bubbles: true }));
-            });
+            if (language === 'fr' && scenario === 'success') {
+              const extra = form.querySelector('details')!;
+              extra.open = true;
+              extra.querySelector<HTMLInputElement>('#company')!.value = 'PRIVATE_TEST_VALUE';
+              extra.querySelectorAll<HTMLSelectElement>('select').forEach(select => {
+                select.value = select.id === 'productCategory' ? 'water' : select.options[1].value;
+                select.dispatchEvent(new window.Event('change', { bubbles: true }));
+              });
+            }
           });
         }
         if (scenario === 'honeypot') form.querySelector<HTMLInputElement>('input[name="website"]')!.value = 'synthetic-spam';
@@ -94,11 +107,18 @@ test('real form event handlers classify results without sending customer data', 
           if (scenario === 'challenge_failed') assert.equal(submits[0].params.challenge_reason, 'siteverify_failed');
           if (language === 'fr') {
             assert.equal(submits[0].params.product_id, 'water-multi-jet-brass');
-            if (scenario !== 'native_invalid') assert.equal(submits[0].params.buyer_type, 'distributor');
+            assert.equal(submits[0].params.buyer_type, scenario === 'success' ? 'distributor' : 'water_utility');
           }
         }
         assert.equal(networkCalls, ['native_invalid', 'challenge_missing'].includes(scenario) ? 0 : 1);
         if (sent.length) assert.equal(validateInquiry(sent[0]).ok, true, 'actual Worker validation accepts the form payload');
+        if (sent.length && language === 'fr') {
+          const body = sent[0] as Record<string, string>;
+          assert.equal(body.message, 'PRIVATE_TEST_VALUE');
+          assert.equal(body.productId, 'water-multi-jet-brass');
+          assert.equal(body.technicalRequirements, '');
+          assert.equal(body.company, scenario === 'success' ? 'PRIVATE_TEST_VALUE' : '');
+        }
         assert.doesNotMatch(JSON.stringify(events), /PRIVATE_TEST_VALUE|PRIVATE_PREFILL|private-test@|synthetic-token|synthetic-spam|private=value/);
         if (scenario === 'native_invalid') {
           await new Promise(resolve => setTimeout(resolve, 1));
