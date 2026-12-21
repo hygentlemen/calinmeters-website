@@ -310,6 +310,12 @@ export default function ContactSection() {
             </p>
             {formAvailable ? (
               <>
+                <noscript>
+                  <p className="mb-4 rounded-lg bg-white p-3 text-sm text-primary-900">
+                    <a href={site.whatsappUrl} className="font-semibold underline">Contact us on WhatsApp</a>
+                    {' '}or enable JavaScript to send this form.
+                  </p>
+                </noscript>
                 <Script src={TURNSTILE_SCRIPT_URL} strategy="afterInteractive" onReady={challenge.markReady} onError={challenge.markFailed} />
                 <form onFocusCapture={(event) => {
                   if (event.target.matches('input, textarea, select')) trackStart();

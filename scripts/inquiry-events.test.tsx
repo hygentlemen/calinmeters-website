@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import React from 'react';
 import { act } from 'react-dom/test-utils';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
+import { QuoteLink } from '../components/catalog/QuoteLink';
 import { JSDOM } from 'jsdom';
 import FrenchInquiryForm from '../components/FrenchInquiryForm';
 import ContactSection from '../components/ContactSection';
@@ -160,6 +162,40 @@ test('query parameters are allowlisted and accessories stay outside the Worker p
     }
   } finally {
     dom.window.close();
+  }
+});
+
+test('quote links navigate without JavaScript and add local selection only after hydration', async () => {
+  for (const locale of ['en', 'fr'] as const) {
+    const home = locale === 'fr' ? '/fr/' : '/';
+    const link = (
+      <QuoteLink locale={locale} topic="Water & CIU" productId="water-ultrasonic"
+        category="water" buyer="utility" context="product" label="CA568-R22" />
+    );
+    const dom = new JSDOM(`<div id="root">${renderToString(link)}</div>`, {
+      url: 'https://calinmeters.com' + home,
+    });
+    const { window } = dom;
+    Object.assign(globalThis, { window, document: window.document, IS_REACT_ACT_ENVIRONMENT: true });
+    const anchor = window.document.querySelector('a')!;
+    const expected = anchor.dataset.inquiry;
+    assert.equal(anchor.getAttribute('href'), home + '#inquiry');
+    assert.ok(expected);
+    let root: ReturnType<typeof hydrateRoot> | undefined;
+    try {
+      await act(async () => { root = hydrateRoot(window.document.getElementById('root')!, link); });
+      assert.equal(anchor.pathname, home);
+      assert.equal(anchor.search, '');
+      assert.equal(anchor.hash, '#inquiry?' + expected);
+      const selection = new URLSearchParams(anchor.hash.slice('#inquiry?'.length));
+      assert.equal(selection.get('productName'), 'Water & CIU');
+      assert.equal(selection.get('buyer'), 'utility');
+      assert.equal(selection.get('product'), 'water-ultrasonic');
+      assert.equal(selection.get('category'), 'water');
+    } finally {
+      await act(async () => root?.unmount());
+      window.close();
+    }
   }
 });
 

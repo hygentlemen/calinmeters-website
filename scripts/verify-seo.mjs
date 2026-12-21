@@ -248,19 +248,26 @@ for (const page of pages) {
   const route = page.route;
   const expectedLanguage = route.startsWith('/fr/') ? 'fr' : 'en';
   let hasSupportLink = false;
-  for (const [, href] of html.matchAll(/<a\b[^>]*\shref="(\/[^"]*)"/gi)) {
+  let inquiryLinks = 0;
+  for (const [anchor, href] of html.matchAll(/<a\b[^>]*\shref="(\/[^"]*)"[^>]*>/gi)) {
     const target = new URL(href.replaceAll('&amp;', '&'), SITE_URL);
     if (target.searchParams.has('productName') || target.searchParams.has('buyer')) {
       report(route, 'inquiry selections must not create crawlable query variants');
     }
-    if (!target.hash.startsWith('#inquiry?')) continue;
-    const selection = new URLSearchParams(target.hash.slice('#inquiry?'.length));
+    if (target.hash.startsWith('#inquiry?')) {
+      report(route, 'static inquiry links need a working #inquiry anchor before hydration');
+    }
+    const data = anchor.match(/\sdata-inquiry="([^"]*)"/i);
+    if (!data) continue;
+    inquiryLinks++;
+    const selection = new URLSearchParams(data[1].replaceAll('&amp;', '&'));
     if (selection.get('buyer') === 'support') hasSupportLink = true;
-    if (target.pathname !== (expectedLanguage === 'fr' ? '/fr/' : '/') || target.search
+    if (target.pathname !== (expectedLanguage === 'fr' ? '/fr/' : '/') || target.search || target.hash !== '#inquiry'
       || !selection.get('productName') || !selection.get('category') || selection.get('source') !== route) {
       report(route, 'inquiry link must preserve the source, language, topic and category');
     }
   }
+  if (!inquiryLinks) report(route, 'missing contextual inquiry link');
   if (expectedGuideRoutes.includes(route) && !watchPages.has(route) && !hasSupportLink) {
     report(route, 'setup and troubleshooting guides need a direct technical support link');
   }
@@ -272,7 +279,7 @@ for (const page of pages) {
     }
   }
   if (quoteOnlyModelRoutes.has(route)) {
-    if (!/href="\/(?:fr\/)?#inquiry\?[^"]*\bproduct=[^"&]+/.test(hero) || !hero.includes('href="/specs/')) {
+    if (!/data-inquiry="[^"]*\bproduct=[^"&]+/.test(hero) || !hero.includes('href="/specs/')) {
       report(route, 'model hero needs a product-specific inquiry link and datasheet');
     }
   }

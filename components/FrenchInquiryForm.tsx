@@ -388,6 +388,12 @@ export default function FrenchInquiryForm() {
         className="min-w-0 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-lg sm:p-8"
       >
         <h3 className="text-xl font-bold text-slate-950">{support ? 'Demander une assistance technique' : 'Demander un devis'}</h3>
+        <noscript>
+          <p className="mt-3 rounded-lg bg-primary-50 p-3 text-sm text-primary-900">
+            <a href={site.whatsappUrl} className="font-semibold underline">Contactez-nous sur WhatsApp</a>
+            {' '}ou activez JavaScript pour envoyer ce formulaire.
+          </p>
+        </noscript>
         {projectSummary}
         {support && (
           <p className="mt-3 text-sm text-slate-700">
