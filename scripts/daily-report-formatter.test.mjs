@@ -214,6 +214,33 @@ test('an absent GA4 overview stays unknown while independent evidence remains vi
   assert.doesNotMatch(report, /流量：用户 0|流量仍处于早期阶段|流量运行平稳/);
 });
 
+test('the daily card flags open, unknown and quality-limited windows without losing returned totals', () => {
+  for (const [overviewQuality, warning] of [
+    [{ calendarClosed: false, countsReliable: true }, /统计日尚未结束/],
+    [{ calendarClosed: null, countsReliable: true }, /无法确认 GA4 属性时区/],
+    [{ calendarClosed: true, countsReliable: false }, /GA4 总量受数据质量限制/],
+  ]) {
+    const report = render(makeRaw({ overviewQuality }));
+    assert.match(report, warning);
+    assert.match(report, /流量：用户/);
+    assert.doesNotMatch(report, /GA4 \/ GSC 正常|网站流量运行平稳|今日暂无询盘或下载转化/);
+  }
+  assert.match(render(makeRaw({ overviewQuality: { calendarClosed: true, countsReliable: true } })), /GA4 \/ GSC 正常/);
+});
+
+test('empty partial windows do not create zero CTA clicks or zero successful submissions', () => {
+  for (const calendarClosed of [false, null]) {
+    const quality = { calendarClosed, countsReliable: true };
+    const empty = { quality, resultDimensionAvailable: true, rows: [] };
+    const data = buildDailyReportData(makeRaw({
+      date: '2026-12-20', overviewQuality: quality,
+      siteConversions: { inquiryToday: empty, actionsToday: empty },
+    }));
+    assert.equal(data.conversions.ctaToday, null);
+    assert.equal(data.conversions.inquiries, null);
+  }
+});
+
 test('an explicit zero-valued GA4 overview remains a measured zero', () => {
   const data = buildDailyReportData(makeRaw({
     overview: [{ activeUsers: '0', sessions: '0', screenPageViews: '0', eventCount: '0' }],

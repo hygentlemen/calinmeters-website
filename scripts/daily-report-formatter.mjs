@@ -19,6 +19,7 @@ export function buildDailyReportData(raw = {}) {
     gsc: isSourceAvailable(raw.sourceStatus?.gsc),
   };
   const overview = rows(raw.overview)[0] || null;
+  const trafficNote = sources.ga4 ? gaTrafficNote(raw.overviewQuality) : '';
   const searchOverview = getSearchOverview(raw);
   const downloads = buildDownloads(raw.downloads);
   const french = buildFrenchSummary(raw.french, sources.ga4);
@@ -34,7 +35,8 @@ export function buildDailyReportData(raw = {}) {
     date: cleanText(raw.date) || '日期未知',
     searchDate: cleanText(raw.searchDate) || '历史报告未记录',
     sources,
-    status: buildStatus(sources, {
+    trafficNote,
+    status: trafficNote ? '⚠️ GA4 暂报 / ' + (sources.gsc ? 'GSC 已返回' : 'GSC 暂不可用') : buildStatus(sources, {
       ga4: Boolean(overview),
       gsc: Boolean(searchOverview) && raw.searchOverviewAvailable !== false,
     }),
@@ -342,6 +344,7 @@ function summarizeInquiry(value) {
     countsReliable: data.quality?.countsReliable ?? null,
     quality: data.quality,
     successKnown: (data.resultDimensionAvailable ?? data.controlledDimensionsAvailable === true)
+      && (summary.attempts > 0 || !unconfirmedCalendar(data.quality))
       && data.quality?.countsReliable !== false && rows(data.rows).every((row) =>
       !['fr_quote_submit', 'contact_form_submit'].includes(row.eventName) ||
       row.result === 'success' || FRENCH_ERROR_RESULTS.has(row.result)),
@@ -361,10 +364,16 @@ function summarizeActions(value) {
   return summary;
 }
 
+// Preserve the existing display for historic reports without calendar metadata.
+function unconfirmedCalendar(quality) {
+  return quality?.calendarClosed === false || quality?.calendarClosed === null;
+}
+
 // A reliable empty row set implies zero only for full days after the CTA rollout.
 function quoteClicks(report, date, fullWindowFrom) {
   if (!Array.isArray(report?.rows) || report.quality?.countsReliable === false) return null;
-  return summarizeActions(report).cta ?? (date >= fullWindowFrom && report.quality?.countsReliable === true ? 0 : null);
+  const complete = date >= fullWindowFrom && report.quality?.countsReliable === true && !unconfirmedCalendar(report.quality);
+  return summarizeActions(report).cta ?? (complete ? 0 : null);
 }
 
 function buildConversions({ date, french, site, downloadCount, ga4Available }) {
@@ -394,7 +403,18 @@ function buildConversions({ date, french, site, downloadCount, ga4Available }) {
   };
 }
 
+function gaTrafficNote(quality) {
+  if (!quality) return ''; // Older artifacts have no calendar metadata.
+  if (quality.calendarClosed === false) {
+    return '采集时 GA4 属性时区的统计日尚未结束，流量和转化只覆盖当时已返回的部分。';
+  }
+  if (quality.calendarClosed !== true) return '无法确认 GA4 属性时区的统计日是否已结束，流量和转化暂作参考。';
+  if (quality.countsReliable === false) return 'GA4 总量受数据质量限制，流量和转化需要复核。';
+  return '';
+}
+
 function buildHint(data) {
+  if (data.trafficNote) return '请在统计日结束、数据更新后再比较流量与转化。';
   if (!data.sources.ga4 || !data.sources.gsc) {
     return '部分数据源暂不可用，建议恢复后复核今日流量与搜索表现。';
   }
@@ -415,6 +435,7 @@ function buildHint(data) {
 
 function renderCore(data) {
   const lines = [];
+  if (data.trafficNote) lines.push('- ' + data.trafficNote);
   if (data.traffic) {
     lines.push(`- 流量：用户 ${data.traffic.users} | 会话 ${data.traffic.sessions} | 浏览 ${data.traffic.views} | 事件 ${data.traffic.events}`);
   }
@@ -534,7 +555,7 @@ function renderConversions(data) {
     if (count > 0) lines.push(`- ${label}：${count}${label === '询盘' ? '（表单成功回执，待核对送达及质量）' : ''}`);
   }
   if (value.unclassifiedContacts > 0) lines.push(`- 历史联系点击未分类：${value.unclassifiedContacts}（不计入 WhatsApp / 邮件）`);
-  if (lines.length === 0) lines.push('- 今日暂无询盘或下载转化');
+  if (lines.length === 0) lines.push(data.trafficNote ? '- 当前返回数据中暂未看到询盘或下载' : '- 今日暂无询盘或下载转化');
   return `## 转化\n${lines.join('\n')}`;
 }
 

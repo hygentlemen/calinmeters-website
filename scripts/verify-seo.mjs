@@ -2,6 +2,7 @@ import { access, readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
 import { validatePageModified } from './page-modified.mjs';
+import { parseInspectionUrls } from './search-console-targets.mjs';
 
 const SITE_URL = 'https://calinmeters.com';
 const OUT_DIR = path.resolve('out');
@@ -413,6 +414,10 @@ for (const page of pages) {
   const url = new URL(page.route, SITE_URL).toString();
   const occurrences = sitemapUrls.filter((candidate) => candidate === url).length;
   if (occurrences !== 1) failures.push(`sitemap contains ${occurrences} entries for ${url}`);
+}
+const inspectionUrls = new Set(parseInspectionUrls());
+if (inspectionUrls.size !== sitemapUrls.length || sitemapUrls.some(url => !inspectionUrls.has(url))) {
+  failures.push('Default Search Console inspection targets must cover the exported sitemap exactly.');
 }
 if (sitemapUrls.length !== pages.length) {
   failures.push(`sitemap has ${sitemapUrls.length} URLs but export has ${pages.length} public HTML pages`);

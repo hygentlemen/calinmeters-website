@@ -31,3 +31,11 @@ After deployment, inspect one internal test in GA4 DebugView (exclude internal t
 GA4 uses the property timezone for the requested calendar date. Report selection defaults to yesterday in Asia/Shanghai. GSC uses its own Pacific calendar and now queries report date minus three days, explicitly printed separately. Empty GSC property totals remain unavailable, never summed from limited top-page/query rows. Zero-impression rows have no meaningful CTR or position.
 
 A form success means the endpoint accepted the inquiry. Email delivery, spam/quality, sales qualification and project country require private operational records. Do not infer these from a click, IP country, or GA4 success. Do not publish customer-level records in GitHub weekly issues.
+
+## Calendar and coverage checks
+
+For GA4, compare the requested end date with the property date at the start of each request. The daily overview records this in `overviewQuality`. The weekly and controlled reports include it in `quality`. A false `calendarClosed` means the requested period was still open. A null value means the time zone could not be verified. A closed calendar can still receive late events. Check sampling, thresholding, truncation, missing totals and event coverage independently.
+
+For each of the two weekly windows, `gaInquiries` and `gaActions` retain the same controlled dimensions as the daily reports. Check dimension availability before interpreting results. Use `gscOverview` for the property total, `gscCountries` for countries, and `gscPages` for registered canonical pages. Page counts can overlap. The page breakdown omits unregistered URLs and query variants and records how many rows it excluded. Search queries omit anonymized terms. Missing rows remain unknown.
+
+The default URL Inspection set comes from the same page registry checked against the sitemap at build time. A manual subset still overrides the default. Verify the expected URL count, indexing verdicts and declared and Google-selected canonicals in each actual run.

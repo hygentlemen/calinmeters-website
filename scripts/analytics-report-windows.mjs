@@ -12,6 +12,23 @@ export function makeWindow(endDate, days) {
   };
 }
 
+// The schedule and the GA4 property can cross midnight hours apart. Closed
+// refers to the calendar only. Recent closed days can still change in GA4.
+export function gaCalendarAtRequest(endDate, timeZone, requestedAt) {
+  const unknown = { propertyDateAtRequest: null, calendarClosed: null };
+  if (!timeZone || !/^\d{4}-\d{2}-\d{2}$/.test(endDate)) return unknown;
+  try {
+    const formatter = new Intl.DateTimeFormat('en-CA', {
+      timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+    });
+    const parts = Object.fromEntries(formatter.formatToParts(requestedAt).map(p => [p.type, p.value]));
+    const propertyDateAtRequest = [parts.year, parts.month, parts.day].join('-');
+    return { propertyDateAtRequest, calendarClosed: endDate < propertyDateAtRequest };
+  } catch {
+    return unknown;
+  }
+}
+
 export function resolveReportDates({
   now = new Date(), timeZone = 'Asia/Shanghai', reportDate: explicitDate,
   eventName = '', schedule = '', includeWeekly = 'false',
