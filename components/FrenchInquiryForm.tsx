@@ -201,6 +201,7 @@ export default function FrenchInquiryForm() {
   const [productId, setProductId] = useState('');
   const [requestTopic, setRequestTopic] = useState('');
   const [projectLabel, setProjectLabel] = useState('');
+  const [support, setSupport] = useState(false);
   const [productCategory, setProductCategory] = useState<ProductCategory>('');
   const [buyerType, setBuyerType] = useState<BuyerType>('');
   const [submitting, setSubmitting] = useState(false);
@@ -211,7 +212,9 @@ export default function FrenchInquiryForm() {
     const { product, category, buyer } = defaults();
     setProductId(product);
     setRequestTopic(inquiryName());
-    setProjectLabel(projectLabels.get(inquiryContext('fr').buyer_type) || '');
+    const role = inquiryContext('fr').buyer_type;
+    setProjectLabel(projectLabels.get(role) || '');
+    setSupport(role === 'support');
     setProductCategory(category);
     setBuyerType(buyer);
   }
@@ -384,8 +387,14 @@ export default function FrenchInquiryForm() {
         onInvalidCapture={trackInvalid}
         className="min-w-0 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-lg sm:p-8"
       >
-        <h3 className="text-xl font-bold text-slate-950">Demander un devis</h3>
+        <h3 className="text-xl font-bold text-slate-950">{support ? 'Demander une assistance technique' : 'Demander un devis'}</h3>
         {projectSummary}
+        {support && (
+          <p className="mt-3 text-sm text-slate-700">
+            Indiquez le modèle du compteur, le message affiché et les vérifications déjà effectuées.
+            Ne communiquez ni mot de passe ni code de recharge complet.
+          </p>
+        )}
         <p className="mt-2 text-sm text-slate-600">Les trois champs marqués d’un astérisque sont obligatoires.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <TextField id="contactName" label="Votre nom" autoComplete="name" maxLength={120} required />
@@ -515,10 +524,10 @@ export default function FrenchInquiryForm() {
           disabled={submitting || !challenge.token}
           className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-primary-700 px-4 py-3 font-semibold text-white transition hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {submitting ? 'Envoi en cours…' : 'Envoyer la demande de devis'}
+          {submitting ? 'Envoi en cours…' : support ? 'Envoyer la demande d’assistance' : 'Envoyer la demande de devis'}
         </button>
         <p className="mt-3 text-xs leading-5 text-slate-500">
-          Les informations sont utilisées uniquement pour répondre à votre demande de projet.
+          Les informations sont utilisées uniquement pour répondre à votre demande.
         </p>
         <DirectContactFallback compact context={analyticsContext} />
       </form>

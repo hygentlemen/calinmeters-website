@@ -21,7 +21,7 @@ export function Breadcrumbs({ items, locale = 'en' }: BreadcrumbsProps) {
             <li key={`${item.label}-${index}`} className="flex items-center gap-2">
               {index > 0 && <span aria-hidden="true">/</span>}
               {item.href && !isLast ? (
-                <Link href={item.href} className="font-medium text-primary-700 hover:text-primary-900">
+                <Link href={item.href} prefetch={false} className="font-medium text-primary-700 hover:text-primary-900">
                   {item.label}
                 </Link>
               ) : (

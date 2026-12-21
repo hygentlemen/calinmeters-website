@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/catalog/Breadcrumbs';
+import { QuoteLink } from '@/components/catalog/QuoteLink';
 import { site } from '@/lib/site';
 
 const symptoms = [
@@ -158,7 +159,11 @@ export function WaterTroubleshootingGuide() {
         <section className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8" aria-labelledby="support-next-heading">
           <h2 id="support-next-heading" className="text-2xl font-bold text-slate-950">Agree the next check and confirm the result</h2>
           <p className="mt-4 max-w-4xl leading-7 text-slate-600">Send a short symptom summary and the equipment model to your supplier or project technician. After an authorized intervention, record the same readings and states again, with times, and verify the expected result at the installation before closing the case.</p>
-          <a href={`mailto:${site.email}?subject=Water%20meter%20support%20summary`} className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-primary-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-800">Contact CalinMeters support</a>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <QuoteLink topic="Water meter and CIU troubleshooting" category="water" buyer="support"
+              context="water_guide_support" label="Get water meter support" />
+            <a href={`mailto:${site.email}?subject=Water%20meter%20support%20summary`} className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline">Email technical support</a>
+          </div>
         </section>
 
         <nav aria-label="Related water meter pages" className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 py-8 text-sm font-semibold text-primary-700">

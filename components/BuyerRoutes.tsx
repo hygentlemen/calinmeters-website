@@ -16,7 +16,11 @@ export function BuyerRoutes({ locale = 'en' }: { locale?: Locale }) {
       <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
         <nav aria-label={fr ? 'Guides de projet' : 'Project guides'} className="flex flex-wrap items-center gap-x-6">
           <h2 className="mr-2 text-base font-bold text-slate-950">{fr ? 'Projets (en anglais)' : 'Project guides'}</h2>
-          {projects.map(([path, label]) => <Link key={path} hrefLang="en" className={action} href={'/solutions/' + path + '/'}>{label}</Link>)}
+          {projects.map(([path, label]) => (
+            <Link key={path} hrefLang="en" prefetch={false} className={action} href={'/solutions/' + path + '/'}>
+              {label}
+            </Link>
+          ))}
         </nav>
         <nav id="partners" aria-label={fr ? 'Achat et assistance' : 'Supply and support'} className="mt-1 flex scroll-mt-24 flex-wrap items-center gap-x-6 border-t border-slate-200 pt-1">
           <QuoteLink locale={locale} context="home_supply" buyer="local_supply" className={action}

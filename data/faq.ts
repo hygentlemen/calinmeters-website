@@ -206,6 +206,10 @@ export const faqCategories: FaqCategory[] = [
         answer: 'Discuss a CalinMeters vending option or integration with your existing platform. Share the API operations, payment channels and meter functions you need so we can define the interfaces, key management and security responsibilities for your system.',
       },
       {
+        question: 'Where do I log in to an STS prepayment vending system?',
+        answer: 'Use the sign-in link from the utility or operator that issued your vending account. Ask its administrator to restore access if you cannot sign in. To top up your own meter, buy credit through the payment channel your provider uses, then enter the 20-digit token on the meter keypad or paired CIU. Keep your password and full token private.',
+      },
+      {
         question: 'Can CalinMeters integrate with a third-party payment or vending platform?',
         answer: 'We review third-party payment and vending interfaces as part of the project design. Send the platform name, API documentation, authentication method, required meter operations and token-delivery workflow. These details define the integration scope and the tests needed to connect your payment, vending and metering systems.',
       },

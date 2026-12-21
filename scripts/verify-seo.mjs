@@ -247,6 +247,7 @@ for (const page of pages) {
   const html = await readFile(page.file, 'utf8');
   const route = page.route;
   const expectedLanguage = route.startsWith('/fr/') ? 'fr' : 'en';
+  let hasSupportLink = false;
   for (const [, href] of html.matchAll(/<a\b[^>]*\shref="(\/[^"]*)"/gi)) {
     const target = new URL(href.replaceAll('&amp;', '&'), SITE_URL);
     if (target.searchParams.has('productName') || target.searchParams.has('buyer')) {
@@ -254,10 +255,14 @@ for (const page of pages) {
     }
     if (!target.hash.startsWith('#inquiry?')) continue;
     const selection = new URLSearchParams(target.hash.slice('#inquiry?'.length));
+    if (selection.get('buyer') === 'support') hasSupportLink = true;
     if (target.pathname !== (expectedLanguage === 'fr' ? '/fr/' : '/') || target.search
       || !selection.get('productName') || !selection.get('category') || selection.get('source') !== route) {
       report(route, 'inquiry link must preserve the source, language, topic and category');
     }
+  }
+  if (expectedGuideRoutes.includes(route) && !watchPages.has(route) && !hasSupportLink) {
+    report(route, 'setup and troubleshooting guides need a direct technical support link');
   }
   const hero = html.match(/<main[^>]*>[\s\S]*?<\/section>/i)?.[0] ?? '';
   if (route === '/' || route === '/fr/') {

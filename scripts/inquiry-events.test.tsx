@@ -195,6 +195,37 @@ test('inquiry fragments preserve the selection across anchors and release it on 
   }
 });
 
+test('support and sales destinations update both forms without replacing the visitor message', async () => {
+  process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT = 'https://worker.example/v1/inquiries';
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = 'test-site-key';
+  for (const locale of ['en', 'fr'] as const) {
+    const home = locale === 'fr' ? '/fr/' : '/';
+    const dom = new JSDOM('<div id="root"></div>', { url: 'https://calinmeters.com' + home });
+    const { window } = dom;
+    Object.assign(globalThis, { window, document: window.document, FormData: window.FormData, IS_REACT_ACT_ENVIRONMENT: true });
+    const root = createRoot(window.document.getElementById('root')!);
+    try {
+      await act(async () => { root.render(locale === 'fr' ? <FrenchInquiryForm /> : <ContactSection />); });
+      const area = window.document.querySelector<HTMLTextAreaElement>('#message')!;
+      area.value = 'PRIVATE_DRAFT';
+      const form = window.document.getElementById('inquiry')!;
+      for (const role of ['support', 'utility']) {
+        await act(async () => {
+          window.history.pushState({}, '', '#inquiry?productName=CIU&category=water&buyer=' + role + '&source=' + home);
+          window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+        });
+        assert.equal(inquiryContext(locale).buyer_type, role);
+        assert.equal(/support|assistance/.test(form.querySelector('button[type="submit"]')!.textContent!), role === 'support');
+        assert.equal(form.querySelector('textarea')!.value, 'PRIVATE_DRAFT');
+        assert.equal(form.querySelectorAll('[required]').length, 3);
+      }
+    } finally {
+      await act(async () => { root.unmount(); });
+      dom.window.close();
+    }
+  }
+});
+
 test('expired and failed widgets preserve the draft until a new token is available', async () => {
   process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT = 'https://worker.example/v1/inquiries';
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY = 'test-site-key';

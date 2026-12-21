@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
 import { Breadcrumbs } from '@/components/catalog/Breadcrumbs';
+import { QuoteLink } from '@/components/catalog/QuoteLink';
 import { GprsSetupVideo } from '@/components/guides/GprsSetupVideo';
 import { getProductById } from '@/lib/catalog';
 import { absoluteUrl, site } from '@/lib/site';
@@ -132,7 +133,11 @@ export default function GprsMeterGuidePage() {
         <section className="mt-4 rounded-2xl border border-primary-100 bg-primary-50 p-6 sm:p-8">
           <h2 className="text-2xl font-bold text-slate-950">If the result is unclear, keep a short record</h2>
           <p className="mt-4 max-w-4xl leading-7 text-slate-700">Record the full meter and CIU model, displayed message, transaction or task reference, local readings, units and observation times. Share necessary identifiers privately with your operator or supplier; do not publish passwords, keys or full recharge tokens.</p>
-          <a href={`mailto:${site.email}?subject=CA168-CS23%20setup%20support`} className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-primary-700 px-5 py-2.5 font-semibold text-white hover:bg-primary-800">Contact CalinMeters</a>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <QuoteLink topic="CA168-CS23 GPRS meter and CIU setup" category="electricity" productId="ca168-gprs"
+              buyer="support" context="gprs_guide_support" label="Get CA168-CS23 setup support" />
+            <a href={`mailto:${site.email}?subject=CA168-CS23%20setup%20support`} className="inline-flex min-h-11 items-center font-semibold text-primary-800 underline">Email technical support</a>
+          </div>
         </section>
         <nav aria-label="Related metering guides" className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200 py-8 text-sm font-semibold text-primary-700">
           <Link className="underline underline-offset-4" href={productHref}>CA168-CS23 product details</Link>

@@ -93,11 +93,13 @@ export default function ContactSection() {
   const [blocked, setBlocked] = useState(false);
   const [editedProduct, setEditedProduct] = useState(false);
   const [buyer, setBuyer] = useState('');
+  const [support, setSupport] = useState(false);
 
   useEffect(() => observeInquirySelection(() => {
     setProductName(inquiryName());
     setEditedProduct(false);
     setBuyer(inquiryBuyer());
+    setSupport(inquiryContext('en').buyer_type === 'support');
   }), []);
 
   function analyticsContext() {
@@ -300,8 +302,12 @@ export default function ContactSection() {
           </div>
 
           <div id="inquiry" tabIndex={-1} className="min-w-0 scroll-mt-24 rounded-xl bg-white/10 p-4 backdrop-blur sm:p-8">
-            <h3 className="mb-2 text-2xl font-bold">Tell us about your project</h3>
-            <p className="mb-6 text-sm leading-6 text-primary-100">Ask for samples, a pilot configuration or a volume quote. Only your name, email and message are required.</p>
+            <h3 className="mb-2 text-2xl font-bold">{support ? 'Get technical support' : 'Tell us about your project'}</h3>
+            <p className="mb-6 text-sm leading-6 text-primary-100">
+              {support
+                ? 'Include the meter model, the display message and what you have already tried. Leave out passwords and full recharge tokens.'
+                : 'Ask for samples, a pilot configuration or a volume quote. Only your name, email and message are required.'}
+            </p>
             {formAvailable ? (
               <>
                 <Script src={TURNSTILE_SCRIPT_URL} strategy="afterInteractive" onReady={challenge.markReady} onError={challenge.markFailed} />
@@ -321,7 +327,7 @@ export default function ContactSection() {
                   <label className="block text-sm font-semibold text-white" htmlFor="message">
                     Your message <span aria-hidden="true">*</span>
                     <textarea id="message" name="message" required rows={4} maxLength={4000}
-                      placeholder="What are you planning? Include any meter requirements and your target date."
+                      placeholder={support ? 'What happened, and what did the meter or CIU display?' : 'What are you planning? Include any meter requirements and your target date.'}
                       className="mt-2 w-full rounded-lg border border-white/30 bg-white/20 px-4 py-3 text-base font-normal text-white placeholder-white/70 outline-none focus:ring-2 focus:ring-white/70" />
                   </label>
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -390,7 +396,7 @@ export default function ContactSection() {
                     </div>
                   )}
                   <button type="submit" disabled={submitting || !challenge.token} className="w-full rounded-lg bg-white py-3 font-semibold text-primary-700 transition hover:bg-primary-50 disabled:cursor-not-allowed disabled:opacity-60">
-                    {submitting ? 'Sending...' : 'Send Inquiry'}
+                    {submitting ? 'Sending...' : support ? 'Send support request' : 'Send Inquiry'}
                   </button>
                 </form>
               </>
