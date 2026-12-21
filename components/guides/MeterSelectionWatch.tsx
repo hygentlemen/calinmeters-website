@@ -9,7 +9,7 @@ import { InquiryCta } from '@/components/catalog/InquiryCta';
 import { PageInquiry } from '@/components/catalog/PageInquiry';
 import { ProductPdfLink } from '@/components/catalog/ProductPdfLink';
 import { QuoteLink } from '@/components/catalog/QuoteLink';
-import { CalinVideo } from '@/components/guides/CalinVideo';
+import { WatchIntro } from '@/components/guides/CalinVideo';
 import { GuideSection, guideLink } from '@/components/solutions/ProjectGuide';
 import videos from '@/data/calin-videos.json';
 import { getProductById } from '@/lib/catalog';
@@ -83,11 +83,7 @@ export function MeterSelectionWatch({
         <div className="bg-gradient-to-br from-slate-50 via-white to-primary-50">
           <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
             <Breadcrumbs items={breadcrumbs} />
-            <h1 className="mt-5 text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">{title}</h1>
-            <p className="mt-4 max-w-4xl leading-7 text-slate-700 sm:text-lg sm:leading-8">{summary}</p>
-            <section id="watch" aria-label={title} className="mt-6 scroll-mt-24">
-              <CalinVideo id={id} watchPage />
-            </section>
+            <WatchIntro id={id} summary={summary} />
             <nav aria-label="Meter selection" className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
               <a href="#comparison" className={`py-2 ${guideLink}`}>{compareLabel}</a>
               <a href="#models" className={`py-2 ${guideLink}`}>Models and datasheets</a>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { WatchIntro } from '@/components/guides/CalinVideo';
 import Footer from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
 import Navbar from '@/components/Navbar';
@@ -63,7 +63,7 @@ export function watchMetadata(id: Guide): Metadata {
   };
 }
 
-export function ElectricityWatchPage({ id, children }: { id: Guide; children: ReactNode }) {
+export function ElectricityWatchPage({ id }: { id: Guide }) {
   const guide = guides[id];
   const url = absoluteUrl(guide.path);
   const related = guides[id === 'topup' ? 'rejected' : 'topup'];
@@ -93,13 +93,7 @@ export function ElectricityWatchPage({ id, children }: { id: Guide; children: Re
       ] }} />
       <main className="mx-auto max-w-5xl px-4 pb-14 pt-5 sm:px-6 sm:pt-8 lg:px-8">
         <Breadcrumbs items={crumbs} />
-        <h1 className="mt-5 text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-          {guide.heading}
-        </h1>
-        <p className="mb-5 mt-3 max-w-3xl text-base leading-7 text-slate-700 sm:text-lg">{guide.answer}</p>
-        <section id="watch" aria-label={guide.title} className="scroll-mt-24">
-          {children}
-        </section>
+        <WatchIntro id={id} heading={guide.heading} summary={guide.answer} />
         <div className="mt-8 grid gap-7 border-t border-slate-200 pt-7 md:grid-cols-[1.6fr_1fr]">
           <section>
             <h2 className="text-2xl font-bold text-slate-950">{guide.section}</h2>

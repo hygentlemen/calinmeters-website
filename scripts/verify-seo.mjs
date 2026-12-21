@@ -166,6 +166,12 @@ async function verifyWatchPage(route, html, nodes) {
   const dom = new JSDOM(html);
   const doc = dom.window.document;
   const frames = doc.querySelectorAll('main #video iframe');
+  if (doc.querySelectorAll('main iframe, main video').length !== 1
+    || !doc.querySelector('main #watch > h1 + figure#video > iframe')
+    || !doc.querySelector('main #video details > summary')
+    || !doc.querySelector('main #video details')?.textContent.includes(film.transcript)) {
+    report(route, 'watch pages need one primary player immediately after the heading and a matching transcript');
+  }
   if (frames.length !== 1 || frames[0].getAttribute('src') !== film.player
     || frames[0].getAttribute('loading') === 'lazy' || frames[0].getAttribute('title') !== film.title) {
     report(route, 'missing or incorrect initial watch page iframe');

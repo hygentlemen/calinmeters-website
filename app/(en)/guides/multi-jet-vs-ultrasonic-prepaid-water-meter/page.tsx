@@ -9,7 +9,7 @@ import { modelLabel } from '@/components/catalog/ModelChoice';
 import { PageInquiry } from '@/components/catalog/PageInquiry';
 import { ProductPdfLink } from '@/components/catalog/ProductPdfLink';
 import { QuoteLink } from '@/components/catalog/QuoteLink';
-import { CalinVideo } from '@/components/guides/CalinVideo';
+import { WatchIntro } from '@/components/guides/CalinVideo';
 import { Compare, GuideSection, guideLink } from '@/components/solutions/ProjectGuide';
 import { buyerGuides } from '@/data/buyer-guides';
 import videos from '@/data/calin-videos.json';
@@ -93,13 +93,7 @@ export default function WaterMeterGuidePage() {
         <div className="bg-gradient-to-br from-slate-50 via-white to-primary-50">
           <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
             <Breadcrumbs items={breadcrumbs} />
-            <h1 className="mt-5 text-balance text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">{title}</h1>
-            <p className="mt-4 max-w-4xl leading-7 text-slate-700 sm:text-lg sm:leading-8">
-              Start with the pipe size and flow range. For DN40, look at the brass CA568-R01 multi-jet meter. For DN20 with an R250 requirement, choose the CA568-R22 ultrasonic meter.
-            </p>
-            <section id="watch" aria-label={title} className="mt-6 scroll-mt-24">
-              <CalinVideo id="water" watchPage />
-            </section>
+            <WatchIntro id="water" summary="Start with the pipe size and flow range. For DN40, look at the brass CA568-R01 multi-jet meter. For DN20 with an R250 requirement, choose the CA568-R22 ultrasonic meter." />
             <nav aria-label="Water meter selection" className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
               <a href="#comparison" className={`py-2 ${guideLink}`}>Compare sizes and flow</a>
               <a href="#models" className={`py-2 ${guideLink}`}>Models and datasheets</a>
