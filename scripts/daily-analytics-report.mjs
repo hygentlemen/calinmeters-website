@@ -1,8 +1,9 @@
 import { pathToFileURL } from 'node:url';
-import { addIsoDays, makeWindow, resolveReportDates } from './analytics-report-windows.mjs';
+import { addIsoDays, gaCalendarAtRequest, makeWindow, resolveReportDates } from './analytics-report-windows.mjs';
 import { google } from 'googleapis';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { parseInspectionUrls } from './search-console-targets.mjs';
 
 import {
   buildDailyReportData,
@@ -186,6 +187,8 @@ export async function collectGa4Data({ analyticsData, gaProperty, gaToday, ga30,
       analyticsData,
       gaProperty,
       metrics: ['activeUsers', 'sessions', 'screenPageViews', 'eventCount'],
+      dateRange: gaToday,
+      includeQuality: true,
     }),
     () => runGaReport({
       analyticsData,
@@ -224,7 +227,8 @@ export async function collectGa4Data({ analyticsData, gaProperty, gaToday, ga30,
   ], { limit: GA_REPORT_CONCURRENCY });
 
   return {
-    overview,
+    overview: overview.rows,
+    overviewQuality: overview.quality,
     devices,
     countries,
     pages,
@@ -252,6 +256,14 @@ export async function collectGa4Data({ analyticsData, gaProperty, gaToday, ga30,
 
 export async function collectWeeklyData({ analyticsData, gaProperty, searchConsole, gscSiteUrl, endDate }) {
   const periods = {};
+  const approvedPages = new Set(parseInspectionUrls());
+  let dimensions;
+  // Share discovery across both weeks. A failed lookup affects only the two
+  // controlled event reports. Other traffic and search requests still run.
+  const eventOptions = async (dateRange) => {
+    dimensions ??= getEventDimensionStatus({ analyticsData, gaProperty, dateRange });
+    return { analyticsData, gaProperty, dateRange, dimensionStatus: await dimensions };
+  };
   for (const [label, offset] of [['current', 0], ['previous', -7]]) {
     const gaWindow = makeWindow(addIsoDays(endDate, offset), 7);
     const gscWindow = makeWindow(addIsoDays(gaWindow.endDate, -SEARCH_CONSOLE_DELAY_DAYS), 7);
@@ -265,7 +277,19 @@ export async function collectWeeklyData({ analyticsData, gaProperty, searchConso
       gaEvents: () => runGaReport({ analyticsData, gaProperty, dateRange: gaWindow,
         dimensions: ['eventName'], metrics: ['eventCount'], limit: 100, includeQuality: true,
         dimensionFilter: { filter: { fieldName: 'eventName', inListFilter: { values: [...SITE_INQUIRY_EVENTS, ...SITE_ACTION_EVENTS, 'file_download'] } } } }),
+      gaInquiries: async () => runSiteInquiryReport(await eventOptions(gaWindow)),
+      gaActions: async () => runSiteActionReport(await eventOptions(gaWindow)),
       gscOverview: () => runSearchConsole({ searchConsole, gscSiteUrl, dateRange: gscWindow, dimensions: [], rowLimit: 1 }),
+      gscCountries: () => runSearchConsole({ searchConsole, gscSiteUrl, dateRange: gscWindow,
+        dimensions: ['country'], rowLimit: 25000, includeQuality: true }),
+      gscPages: async () => {
+        const report = await runSearchConsole({ searchConsole, gscSiteUrl, dateRange: gscWindow,
+          dimensions: ['page'], rowLimit: 25000, includeQuality: true });
+        // Never add arbitrary paths or inquiry query strings to this breakdown.
+        // Keep the property overview separate from this canonical subset.
+        const rows = report.rows.filter(({ page }) => approvedPages.has(page));
+        return { rows, quality: { ...report.quality, excludedRows: report.rows.length - rows.length } };
+      },
       gscMatched: () => runSearchConsole({ searchConsole, gscSiteUrl, dateRange: gscWindow,
         dimensions: ['query', 'country', 'device', 'page'], rowLimit: 25000, includeQuality: true }),
     };
@@ -277,6 +301,8 @@ export async function collectWeeklyData({ analyticsData, gaProperty, searchConso
   }
   return { date: endDate, collectedAt: new Date().toISOString(), gaProperty, searchSite: gscSiteUrl, periods,
     caveats: ['GA4 uses the property time zone; GSC uses Pacific dates, three days earlier.',
+      'Check calendarClosed and countsReliable separately. Recent closed days can still change.',
+      'GSC page rows cover registered canonical pages. Excluded rows and absent rows must not be treated as zeros.',
       'GSC query rows omit anonymized queries and are not an additive attribution of property totals.',
       'No historical custom-dimension backfill or private inquiry quality is inferred.'] };
 }
@@ -373,6 +399,7 @@ function buildRawReportData({ ga4Result, gscResult, gaToday, ga30, ga90, gscDay,
       gsc: gscResult.status === 'fulfilled' ? 'available' : 'unavailable',
     },
     overview: ga4.overview || [],
+    overviewQuality: ga4.overviewQuality,
     devices: ga4.devices || [],
     countries: ga4.countries || [],
     pages: ga4.pages || [],
@@ -411,7 +438,7 @@ function buildRawReportData({ ga4Result, gscResult, gaToday, ga30, ga90, gscDay,
   };
 }
 
-function frenchOnly(report) {
+function frenchOnly({ verificationByForm: _siteOnly, ...report }) {
   return { ...report, rows: report.rows.filter((row) => row.eventName.startsWith('fr_') || row.eventName === 'language_switch') };
 }
 
@@ -508,7 +535,9 @@ async function runGaReport({
   };
 
   const allRows = [];
+  const requestedAt = new Date();
   const quality = {
+    requestedAt: requestedAt.toISOString(),
     rowCount: 0, returnedRows: 0, truncated: false,
     subjectToThresholding: false, dataLossFromOtherRow: false,
     sampled: false, dataTruncated: false, dataTruncationReasons: [], emptyReason: '', timeZone: '',
@@ -545,6 +574,7 @@ async function runGaReport({
     quality.truncated = allRows.length < quality.rowCount;
     if (!quality.truncated || page.length === 0 || allRows.length >= 10000) break;
   } while (true);
+  Object.assign(quality, gaCalendarAtRequest(dateRange.endDate, quality.timeZone, requestedAt));
   quality.countsReliable = !quality.truncated && !quality.subjectToThresholding
     && !quality.dataLossFromOtherRow && !quality.sampled && !quality.dataTruncated && !quality.emptyReason;
   return { rows: normalizeGaRows(allRows, dimensions, metrics), quality };
@@ -716,7 +746,47 @@ async function runSiteInquiryReport(options) {
     ...options, events: SITE_INQUIRY_EVENTS,
     customDimensions: SITE_EVENT_DIMENSIONS.filter((name) => name !== 'eventName'),
   });
-  return { ...report, rows: normalizeInquiryRows(report.rows) };
+  const rows = normalizeInquiryRows(report.rows);
+  const issues = rows.filter(row => row.eventName === 'inquiry_verification_issue');
+  const total = issues.reduce((n, row) => n + Number(row.eventCount), 0);
+  if (!report.quality.countsReliable || !Number.isSafeInteger(total) || total <= 0) {
+    return { ...report, rows };
+  }
+  const verificationByForm = await verificationBreakdown(options, total);
+  return { ...report, rows, verificationByForm };
+}
+
+// Both forms emit the same event. The referring product or source_page can
+// differ from the page hosting the form. Keep arbitrary paths out of the report.
+async function verificationBreakdown({ analyticsData, gaProperty, dateRange }, expected) {
+  let result;
+  try {
+    result = await runGaReport({
+      analyticsData, gaProperty, dateRange,
+      dimensions: ['hostName', 'pagePath'], metrics: ['eventCount'], limit: 100, includeQuality: true,
+      dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: {
+        matchType: 'EXACT', value: 'inquiry_verification_issue', caseSensitive: true,
+      } } },
+    });
+  } catch {
+    // A missing optional split must leave the main inquiry totals available.
+    return { status: 'unavailable' };
+  }
+  const { quality } = result;
+  if (!quality.countsReliable) return { status: 'limited', quality };
+  const counts = {};
+  let observed = 0;
+  const host = new URL(SITE_ORIGIN).hostname;
+  for (const row of result.rows) {
+    const n = Number(row.eventCount);
+    if (!Number.isSafeInteger(n) || n <= 0) return { status: 'limited', quality };
+    const form = row.hostName !== host ? 'unknown'
+      : row.pagePath === '/' ? 'en' : row.pagePath === FRENCH_PREFIX ? 'fr' : 'unknown';
+    counts[form] = (counts[form] || 0) + n;
+    observed += n;
+  }
+  if (observed !== expected) return { status: 'unmatched', quality };
+  return { status: 'available', counts, quality };
 }
 
 function normalizeInquiryRows(rows) {
