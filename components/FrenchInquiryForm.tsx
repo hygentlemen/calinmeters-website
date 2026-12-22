@@ -344,7 +344,7 @@ export default function FrenchInquiryForm() {
     }
   }
 
-  const needsHelp = !challenge.token && (blocked || !['loading', 'missing_token'].includes(challenge.reason));
+  const needsHelp = !challenge.token && (blocked || challenge.retryPending || !['loading', 'missing_token'].includes(challenge.reason));
   const projectSummary = (requestTopic || projectLabel) ? (
     <p className="mt-3 break-words rounded-lg bg-primary-50 px-3 py-2 font-semibold text-primary-900">
       {[projectLabel || 'Votre projet', requestTopic].filter(Boolean).join(' · ')}
@@ -490,7 +490,7 @@ export default function FrenchInquiryForm() {
           </p>
         )}
         <div className="mt-2 min-h-[70px]" ref={challenge.container} />
-        {needsHelp && challenge.reason !== 'script_error' && (
+        {needsHelp && challenge.canRetry && (
           <button type="button" className="min-h-11 font-semibold text-primary-800 underline" onClick={() => challenge.reset(true)}>
             Refaire la vérification
           </button>

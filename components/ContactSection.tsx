@@ -240,7 +240,7 @@ export default function ContactSection() {
     }
   }
 
-  const needsHelp = !challenge.token && (blocked || !['loading', 'missing_token'].includes(challenge.reason));
+  const needsHelp = !challenge.token && (blocked || challenge.retryPending || !['loading', 'missing_token'].includes(challenge.reason));
   const formAvailable = Boolean(endpoint && siteKey);
 
   return (
@@ -369,7 +369,7 @@ export default function ContactSection() {
                       </p>
                     )}
                     <div className="min-h-[70px]" ref={challenge.container} />
-                    {needsHelp && challenge.reason !== 'script_error' && (
+                    {needsHelp && challenge.canRetry && (
                       <button type="button" className="min-h-11 font-semibold underline" onClick={() => challenge.reset(true)}>
                         Retry verification
                       </button>
