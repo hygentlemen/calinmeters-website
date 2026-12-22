@@ -49,7 +49,9 @@ test('collector retains English events in site totals and reuses responses for t
     })) } };
   } } };
   const data = await collectGa4Data({ analyticsData, gaProperty: 'properties/test', gaToday, ga30, ga90 });
-  assert.equal(calls.length, 17, 'reuse event data; do not add duplicate French API requests');
+  const splits = calls.filter(body => body.dimensionFilter?.filter?.stringFilter?.value === 'inquiry_verification_issue');
+  assert.equal(calls.length - splits.length, 17, 'reuse event data; do not add duplicate French API requests');
+  assert.equal(splits.length, 3, 'at most one shared verification breakdown per affected window');
   assert.equal(data.overviewQuality.calendarClosed, null);
   assert.deepEqual(data.overview, []);
   assert.equal(metadataCalls, 1, 'discover definitions only once for all windows');
@@ -128,6 +130,92 @@ function inquiryPage(body, offset = 0, rowCount = 1, metadata = {}) {
 async function collect(client) {
   return collectGa4Data({ analyticsData: client, gaProperty: 'properties/test', gaToday, ga30, ga90 });
 }
+
+function verificationClient(onSplit, { observed = 6, limited = false } = {}) {
+  const client = metadataClient(['result'], body => {
+    const events = body.dimensionFilter.filter.inListFilter.values;
+    if (!events.includes('inquiry_verification_issue') || !observed) return { data: { rows: [] } };
+    return { data: {
+      metadata: { timeZone: 'America/Los_Angeles', subjectToThresholding: limited },
+      rows: [{ dimensionValues: [{ value: 'inquiry_verification_issue' }, { value: '(not set)' }],
+        metricValues: [{ value: String(observed) }] }],
+    } };
+  });
+  const base = client.properties.runReport;
+  client.properties.runReport = async req => req.requestBody.dimensions.some(d => d.name === 'pagePath')
+    ? onSplit(req.requestBody) : base(req);
+  return client;
+}
+
+function verificationResponse(metadata = {}) {
+  return { data: {
+    metadata: { timeZone: 'America/Los_Angeles', ...metadata },
+    rows: [['calinmeters.com', '/', '1'], ['calinmeters.com', '/fr/', '2'],
+      ['preview.invalid', '/fr/', '1'], ['calinmeters.com', '/PRIVATE_PATH/', '1'], ['', '', '1']]
+      .map(([host, path, value]) => ({ dimensionValues: [{ value: host }, { value: path }], metricValues: [{ value }] })),
+  } };
+}
+
+test('shared verification issues use only the actual public form paths and omit raw URLs', async () => {
+  const calls = [];
+  const client = verificationClient(body => { calls.push(body); return verificationResponse(); });
+  const data = await collect(client);
+  assert.equal(calls.length, 3);
+  for (const [label, win] of [['Today', gaToday], ['30', ga30], ['90', ga90]]) {
+    const split = data.siteConversions['inquiry' + label].verificationByForm;
+    assert.equal(split.status, 'available');
+    assert.deepEqual(split.counts, { en: 1, fr: 2, unknown: 3 });
+    assert.equal(split.quality.calendarClosed, true);
+    assert.equal(data.french['inquiry' + label].verificationByForm, undefined);
+    assert.deepEqual(data.french['inquiry' + label].rows, []);
+    const call = calls.find(r => r.dateRanges[0].startDate === win.startDate);
+    assert.deepEqual(call.dateRanges, [{ startDate: win.startDate, endDate: win.endDate }]);
+    assert.deepEqual(call.dimensions.map(d => d.name), ['hostName', 'pagePath']);
+    assert.equal(call.dimensionFilter.filter.fieldName, 'eventName');
+    assert.deepEqual(call.dimensionFilter.filter.stringFilter,
+      { value: 'inquiry_verification_issue', matchType: 'EXACT', caseSensitive: true });
+  }
+  assert.doesNotMatch(JSON.stringify(data), /PRIVATE_PATH|preview\.invalid/);
+});
+
+test('missing or limited shared events skip the extra call, and incomplete splits preserve overall totals', async () => {
+  for (const opts of [{ observed: 0 }, { limited: true }]) {
+    let calls = 0;
+    const data = await collect(verificationClient(() => { calls++; return verificationResponse(); }, opts));
+    assert.equal(calls, 0);
+    assert.equal(data.siteConversions.inquiryToday.verificationByForm, undefined);
+  }
+  for (const [run, status] of [
+    [() => { throw new Error('PRIVATE_PATH'); }, 'unavailable'],
+    [() => verificationResponse({ subjectToThresholding: true }), 'limited'],
+    [() => verificationResponse({ samplingMetadatas: [{}] }), 'limited'],
+    [() => ({ data: { rows: [] } }), 'unmatched'],
+    [() => verificationResponse(), 'unmatched'],
+  ]) {
+    const data = await collect(verificationClient(run, { observed: 7 }));
+    const inquiry = data.siteConversions.inquiryToday;
+    assert.equal(inquiry.rows[0].eventCount, '7');
+    assert.equal(inquiry.verificationByForm.status, status);
+    assert.equal(inquiry.verificationByForm.counts, undefined);
+    assert.doesNotMatch(JSON.stringify(data), /PRIVATE_PATH/);
+  }
+});
+
+test('weekly verification checks use each seven-day range independently', async () => {
+  const { collectWeeklyData } = await import('./daily-analytics-report.mjs');
+  const calls = [];
+  const data = await collectWeeklyData({
+    analyticsData: verificationClient(body => { calls.push(body.dateRanges[0]); return verificationResponse(); }),
+    gaProperty: 'properties/test', endDate: '2026-10-11', gscSiteUrl: 'https://example.com/',
+    searchConsole: { searchanalytics: { query: async () => ({ data: { rows: [] } }) } },
+  });
+  assert.equal(calls.length, 2);
+  for (const period of Object.values(data.periods)) {
+    const { startDate, endDate } = period.gaWindow;
+    assert.equal(calls.filter(r => r.startDate === startDate && r.endDate === endDate).length, 1);
+    assert.deepEqual(period.gaInquiries.data.verificationByForm.counts, { en: 1, fr: 2, unknown: 3 });
+  }
+});
 
 test('result remains queryable when product and buyer dimensions are not registered', async () => {
   const data = await collect(metadataClient(['result'], body => {

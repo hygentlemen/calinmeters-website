@@ -389,6 +389,7 @@ function buildConversions({ date, french, site, downloadCount, ga4Available }) {
     starts: site ? inquiry.starts : null,
     verificationIssues: inquiry.countsReliable === false ? null
       : sum(rows(site?.inquiryToday?.rows).filter((row) => row.eventName === 'inquiry_verification_issue'), 'eventCount'),
+    verificationByForm: site?.inquiryToday?.verificationByForm,
     attempts: site ? inquiry.attempts : null,
     errors: site && inquiry.successKnown ? inquiry.errors : null,
     dimensionStatus: inquiry.dimensionStatus,
@@ -535,7 +536,16 @@ function renderConversions(data) {
     lines.push(`- 询价入口点击（非提交） 今日 ${value.ctaToday ?? '未知'} | 近30天 ${value.cta30 ?? '未知'}`);
   }
   if (value.actionsLimited) lines.push('- 联系和询价入口的点击数据受限，请核对原始报告');
-  if (value.verificationIssues > 0) lines.push(`- 填写期间验证等待或异常 ${value.verificationIssues} 次，单独统计，不计为提交`);
+  if (value.verificationIssues > 0) {
+    const split = value.verificationByForm;
+    const parts = [['en', '英文页'], ['fr', '法语页'], ['unknown', '页面不明']]
+      .map(([key, title]) => [title, split?.counts?.[key]])
+      .filter(([, n]) => Number.isSafeInteger(n) && n > 0);
+    const matches = split?.status === 'available' && split.quality?.countsReliable === true
+      && parts.reduce((total, [, n]) => total + n, 0) === value.verificationIssues;
+    const detail = matches ? parts.map(([title, n]) => `${title} ${n}`).join('、') : '发生页面待核实';
+    lines.push(`- 全站填写期间验证等待或异常 ${value.verificationIssues} 次（${detail}），不计为提交`);
+  }
   if (value.starts > 0 || value.attempts > 0) lines.push(`- 全站表单：开始 ${value.starts} | 提交回执 ${value.attempts} | 错误 ${value.errors ?? '未知'}`);
   if (!value.starts && !value.attempts && (value.recent30?.attempts > 0 || value.recent90?.attempts > 0)) {
     lines.push(`- 全站提交回执：近30天 ${value.recent30.attempts} | 近90天 ${value.recent90.attempts}`);

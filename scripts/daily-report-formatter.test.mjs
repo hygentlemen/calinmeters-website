@@ -435,6 +435,21 @@ test('quote clicks stay separate from submissions and truncated CTA counts stay 
   assert.match(render(raw), /点击数据受限/);
 });
 
+test('verification labels stay site-wide unless the page breakdown reconciles', () => {
+  const split = { status: 'available', quality: { countsReliable: true }, counts: { fr: 2, unknown: 1 } };
+  const output = verificationByForm => render(makeRaw({ siteConversions: {
+    inquiryToday: { verificationByForm, rows: [{ eventName: 'inquiry_verification_issue', eventCount: '3' }] },
+    actionsToday: { rows: [] },
+  } }));
+  assert.match(output(split), /全站填写期间验证等待或异常 3 次（法语页 2、页面不明 1）/);
+  assert.doesNotMatch(output(split), /英文页 0/);
+  for (const s of [undefined, { ...split, status: 'limited' }, { ...split, counts: { en: 1 } },
+    { ...split, quality: { countsReliable: false } }]) {
+    assert.match(output(s), /验证等待或异常 3 次（发生页面待核实）/);
+    assert.doesNotMatch(output(s), /英文页 1|法语页 2/);
+  }
+});
+
 test('unknown submit dimensions or unclassified results never mean zero successes', () => {
   for (const controlledDimensionsAvailable of [true, false]) {
     const raw = makeRaw({ siteConversions: {

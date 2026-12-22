@@ -438,7 +438,7 @@ function buildRawReportData({ ga4Result, gscResult, gaToday, ga30, ga90, gscDay,
   };
 }
 
-function frenchOnly(report) {
+function frenchOnly({ verificationByForm: _siteOnly, ...report }) {
   return { ...report, rows: report.rows.filter((row) => row.eventName.startsWith('fr_') || row.eventName === 'language_switch') };
 }
 
@@ -746,7 +746,47 @@ async function runSiteInquiryReport(options) {
     ...options, events: SITE_INQUIRY_EVENTS,
     customDimensions: SITE_EVENT_DIMENSIONS.filter((name) => name !== 'eventName'),
   });
-  return { ...report, rows: normalizeInquiryRows(report.rows) };
+  const rows = normalizeInquiryRows(report.rows);
+  const issues = rows.filter(row => row.eventName === 'inquiry_verification_issue');
+  const total = issues.reduce((n, row) => n + Number(row.eventCount), 0);
+  if (!report.quality.countsReliable || !Number.isSafeInteger(total) || total <= 0) {
+    return { ...report, rows };
+  }
+  const verificationByForm = await verificationBreakdown(options, total);
+  return { ...report, rows, verificationByForm };
+}
+
+// Both forms emit the same event. The referring product or source_page can
+// differ from the page hosting the form. Keep arbitrary paths out of the report.
+async function verificationBreakdown({ analyticsData, gaProperty, dateRange }, expected) {
+  let result;
+  try {
+    result = await runGaReport({
+      analyticsData, gaProperty, dateRange,
+      dimensions: ['hostName', 'pagePath'], metrics: ['eventCount'], limit: 100, includeQuality: true,
+      dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: {
+        matchType: 'EXACT', value: 'inquiry_verification_issue', caseSensitive: true,
+      } } },
+    });
+  } catch {
+    // A missing optional split must leave the main inquiry totals available.
+    return { status: 'unavailable' };
+  }
+  const { quality } = result;
+  if (!quality.countsReliable) return { status: 'limited', quality };
+  const counts = {};
+  let observed = 0;
+  const host = new URL(SITE_ORIGIN).hostname;
+  for (const row of result.rows) {
+    const n = Number(row.eventCount);
+    if (!Number.isSafeInteger(n) || n <= 0) return { status: 'limited', quality };
+    const form = row.hostName !== host ? 'unknown'
+      : row.pagePath === '/' ? 'en' : row.pagePath === FRENCH_PREFIX ? 'fr' : 'unknown';
+    counts[form] = (counts[form] || 0) + n;
+    observed += n;
+  }
+  if (observed !== expected) return { status: 'unmatched', quality };
+  return { status: 'available', counts, quality };
 }
 
 function normalizeInquiryRows(rows) {
