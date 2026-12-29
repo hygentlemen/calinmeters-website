@@ -188,7 +188,8 @@ export default function SolutionsSection() {
             </p>
           </div>
 
-          <div className="mt-8 overflow-x-auto">
+          <div role="region" aria-label="Plastic, brass and ultrasonic water meter comparison" tabIndex={0}
+            className="mt-8 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700">
             <table className="w-full min-w-[900px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-y border-slate-200 bg-slate-50 text-slate-950">

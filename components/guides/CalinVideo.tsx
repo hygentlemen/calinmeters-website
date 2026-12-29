@@ -6,13 +6,26 @@ import { absoluteUrl, site } from '@/lib/site';
 
 type Film = keyof typeof videos;
 
+/** Keep the single player in the first screen, ahead of the selection guide. */
+export function WatchIntro({ id, heading, summary }: { id: Film; heading?: string; summary: string }) {
+  return (
+    <section id="watch" aria-labelledby="watch-title" className="scroll-mt-24">
+      <h1 id="watch-title" className="mb-4 mt-3 text-balance text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
+        {heading ?? videos[id].title}
+      </h1>
+      <CalinVideo id={id} watchPage />
+      <p className="mt-5 max-w-4xl text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">{summary}</p>
+    </section>
+  );
+}
+
 export function CalinVideo({ id, watchPage = false }: { id: Film; watchPage?: boolean }) {
   const film = videos[id];
   const url = absoluteUrl(film.path);
   const embedUrl = 'https://www.youtube-nocookie.com/embed/' + film.youtube;
   const duration = Math.floor(film.duration / 60) + ':' + String(film.duration % 60).padStart(2, '0');
   return (
-    <figure className="min-w-0" id={watchPage ? 'video' : undefined}>
+    <figure className="min-w-0 scroll-mt-24" id={watchPage ? 'video' : undefined}>
       {watchPage && <JsonLd data={{
         '@context': 'https://schema.org',
         '@type': 'VideoObject',
@@ -29,7 +42,7 @@ export function CalinVideo({ id, watchPage = false }: { id: Film; watchPage?: bo
         publisher: { '@type': 'Organization', '@id': site.url + '/#organization', name: site.legalName, url: site.url },
       }} />}
       <iframe
-        className="aspect-video h-auto w-full rounded-xl border-0 bg-slate-950 shadow-sm"
+        className="block aspect-video h-auto w-full rounded-xl border-0 bg-slate-950 shadow-sm"
         width="960"
         height="540"
         title={film.title}

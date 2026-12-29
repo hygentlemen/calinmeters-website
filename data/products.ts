@@ -87,8 +87,8 @@ export const productCategories: ProductCategory[] = [
             id: 'ca168-gprs',
             slug: 'ca168-gprs-sts-prepaid-electricity-meter',
             model: 'CA168-CS23',
-            name: 'CA168-CS23 Single-Phase STS Meter with GPRS',
-            description: 'STS prepaid single-phase meter with GPRS communication for remote monitoring and control.',
+            name: 'CA168-CS23 Single-Phase STS Prepaid Meter with GPRS',
+            description: 'Use the CA168-CS23 for 230 V single-phase connections. Enter STS tokens on the built-in keypad and use the GPRS module for remote readings.',
             image: '/images/products/electricity/ca168-gprs-1.png',
             specs: [
               { label: 'Specification (PDF)', pdf: '/specs/energy-meter/CA168-GPRS.pdf' },

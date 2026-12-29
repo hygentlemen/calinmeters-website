@@ -228,7 +228,8 @@ function ThreePhaseEnergyGuide() {
         </p>
       </div>
 
-      <div className="mt-6 overflow-x-auto">
+      <div role="region" aria-label="CA368 three-phase meter comparison" tabIndex={0}
+        className="mt-6 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-700">
         <table className="w-full min-w-[760px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-y border-slate-200 bg-slate-50 text-slate-950">

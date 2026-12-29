@@ -121,6 +121,34 @@ function structuredNodes(value) {
   return [value, ...Object.values(value).flatMap(structuredNodes)];
 }
 
+function verifyCategoryAnswers(route, html, nodes) {
+  const slug = route.split('/').at(-2);
+  if (!categorySlugs.has(slug)) return;
+  const dom = new JSDOM(html);
+  const doc = dom.window.document;
+  const clean = (s) => (s ?? '').replace(/\s+/g, ' ').trim();
+  const faqs = nodes.filter((node) => node['@type'] === 'FAQPage');
+  const questions = faqs[0]?.mainEntity;
+  const panels = [...doc.querySelectorAll('main details')];
+  if (faqs.length !== 1 || !Array.isArray(questions) || !panels.length || panels.length !== questions.length) {
+    report(route, 'category FAQ must describe the complete set of visible answers');
+  } else {
+    const seen = new Set();
+    for (const [index, panel] of panels.entries()) {
+      const question = clean(panel.querySelector('summary')?.textContent);
+      const answer = clean(panel.querySelector('p')?.textContent);
+      const item = questions[index];
+      if (!question || !answer || seen.has(question) || item?.['@type'] !== 'Question'
+        || item?.acceptedAnswer?.['@type'] !== 'Answer' || clean(item.name) !== question
+        || clean(item.acceptedAnswer.text) !== answer) {
+        report(route, `duplicate or mismatched category answer at position ${index + 1}`);
+      }
+      seen.add(question);
+    }
+  }
+  dom.window.close();
+}
+
 function routeTarget(value) {
   const clean = value.split('#')[0].split('?')[0];
   if (!clean || clean === '/') return path.join(OUT_DIR, 'index.html');
@@ -167,6 +195,12 @@ async function verifyWatchPage(route, html, nodes) {
   const dom = new JSDOM(html);
   const doc = dom.window.document;
   const frames = doc.querySelectorAll('main #video iframe');
+  if (doc.querySelectorAll('main iframe, main video').length !== 1
+    || !doc.querySelector('main #watch > h1 + figure#video > iframe')
+    || !doc.querySelector('main #video details > summary')
+    || !doc.querySelector('main #video details')?.textContent.includes(film.transcript)) {
+    report(route, 'watch pages need one primary player immediately after the heading and a matching transcript');
+  }
   if (frames.length !== 1 || frames[0].getAttribute('src') !== film.player
     || frames[0].getAttribute('loading') === 'lazy' || frames[0].getAttribute('title') !== film.title) {
     report(route, 'missing or incorrect initial watch page iframe');
@@ -242,6 +276,30 @@ for (const page of pages) {
   const html = await readFile(page.file, 'utf8');
   const route = page.route;
   const expectedLanguage = route.startsWith('/fr/') ? 'fr' : 'en';
+  let hasSupportLink = false;
+  let inquiryLinks = 0;
+  for (const [anchor, href] of html.matchAll(/<a\b[^>]*\shref="(\/[^"]*)"[^>]*>/gi)) {
+    const target = new URL(href.replaceAll('&amp;', '&'), SITE_URL);
+    if (target.searchParams.has('productName') || target.searchParams.has('buyer')) {
+      report(route, 'inquiry selections must not create crawlable query variants');
+    }
+    if (target.hash.startsWith('#inquiry?')) {
+      report(route, 'static inquiry links need a working #inquiry anchor before hydration');
+    }
+    const data = anchor.match(/\sdata-inquiry="([^"]*)"/i);
+    if (!data) continue;
+    inquiryLinks++;
+    const selection = new URLSearchParams(data[1].replaceAll('&amp;', '&'));
+    if (selection.get('buyer') === 'support') hasSupportLink = true;
+    if (target.pathname !== (expectedLanguage === 'fr' ? '/fr/' : '/') || target.search || target.hash !== '#inquiry'
+      || !selection.get('productName') || !selection.get('category') || selection.get('source') !== route) {
+      report(route, 'inquiry link must preserve the source, language, topic and category');
+    }
+  }
+  if (!inquiryLinks) report(route, 'missing contextual inquiry link');
+  if (expectedGuideRoutes.includes(route) && !watchPages.has(route) && !hasSupportLink) {
+    report(route, 'setup and troubleshooting guides need a direct technical support link');
+  }
   const hero = html.match(/<main[^>]*>[\s\S]*?<\/section>/i)?.[0] ?? '';
   if (route === '/' || route === '/fr/') {
     if (!html.includes('id="inquiry"')) report(route, 'missing inquiry anchor');
@@ -250,7 +308,7 @@ for (const page of pages) {
     }
   }
   if (quoteOnlyModelRoutes.has(route)) {
-    if (!/href="[^"]*product=[^"]+#inquiry"/.test(hero) || !hero.includes('href="/specs/')) {
+    if (!/data-inquiry="[^"]*\bproduct=[^"&]+/.test(hero) || !hero.includes('href="/specs/')) {
       report(route, 'model hero needs a product-specific inquiry link and datasheet');
     }
   }
@@ -326,6 +384,7 @@ for (const page of pages) {
   // The current catalog has no published offer/review evidence. Do not reintroduce
   // ineligible Product markup, including nested nodes or alternate Product types.
   const allNodes = structuredNodes(parsedJsonLd);
+  verifyCategoryAnswers(route, html, allNodes);
   await verifyWatchPage(route, html, allNodes);
   for (const node of allNodes) {
     const types = [node['@type']].flat();

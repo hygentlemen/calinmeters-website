@@ -68,8 +68,44 @@ function sourcePath(input: string, fallback: string) {
   return paths.has(fallback) ? fallback : '/';
 }
 
+export const inquiryFragment = '#inquiry?';
+
+// Keep the current selection while the buyer visits other sections of the
+// same page. No storage, cross-tab sharing or persistence after unmount.
+const activeSelection = new WeakMap<Window, URLSearchParams>();
+
+function selectionParams() {
+  const { hash, search } = window.location;
+  if (hash.startsWith(inquiryFragment)) return new URLSearchParams(hash.slice(inquiryFragment.length));
+  // Existing bookmarks and links in downloaded datasheets still use queries.
+  return activeSelection.get(window) ?? new URLSearchParams(search);
+}
+
+export function showInquiry() {
+  const target = document.getElementById('inquiry');
+  target?.scrollIntoView?.({ block: 'start' });
+  target?.focus({ preventScroll: true });
+}
+
+export function observeInquirySelection(apply: () => void) {
+  const current = window;
+  function select() {
+    if (!current.location.hash.startsWith(inquiryFragment)) return;
+    activeSelection.set(current, selectionParams());
+    apply();
+    showInquiry();
+  }
+  if (current.location.hash.startsWith(inquiryFragment)) select();
+  else apply();
+  current.addEventListener('hashchange', select);
+  return () => {
+    current.removeEventListener('hashchange', select);
+    activeSelection.delete(current);
+  };
+}
+
 export function inquiryContext(locale: 'en' | 'fr') {
-  const params = new URLSearchParams(window.location.search);
+  const params = selectionParams();
   const path = sourcePath(params.get('source') || '', window.location.pathname);
   const product = params.get('product') || '';
   const category = params.get('category') || '';
@@ -84,7 +120,7 @@ export function inquiryContext(locale: 'en' | 'fr') {
 }
 
 export function inquiryName() {
-  const name = new URLSearchParams(window.location.search).get('productName') || '';
+  const name = selectionParams().get('productName') || '';
   if (name && name.length <= 200) return name;
   const id = inquiryContext('en').product_id;
   return accessories.has(id) ? id.toUpperCase() : '';

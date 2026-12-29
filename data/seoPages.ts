@@ -10,6 +10,7 @@ export interface CategorySeoPage {
   description: string;
   eyebrow: string;
   h1: string;
+  directQuestion?: string;
   directAnswer: string;
   intro: string;
   buyerPaths?: Array<{ id: string; title: string; text: string; action: string; guideHref?: string }>;
@@ -33,13 +34,14 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     primaryKeyword: 'STS prepaid electricity meter',
     title: 'STS Prepaid Electricity Meters – Single & Three Phase',
     description:
-      'Compare single-phase, three-phase and CT-operated meters by installation, keypad or CIU access and remote reading. Request a configuration for your project.',
+      'Learn what STS means and how to enter a 20-digit token. Compare CA168 single-phase and CA368 three-phase meters, keypad options and remote reading.',
     eyebrow: 'Electricity metering',
-    h1: 'STS Prepaid Electricity Meters for Utility Projects',
+    h1: 'STS Prepaid Electricity Meters',
+    directQuestion: 'What does STS mean on a prepaid electricity meter?',
     directAnswer:
-      'An STS prepaid electricity meter measures energy and deducts credit loaded through a secure 20-digit token. Utilities can use standalone keypad models where continuous connectivity is not required, or select GPRS and LoRaWAN options for remote reading. The correct model depends on phase, current, installation, CIU access, vending integration and destination requirements.',
+      'STS stands for Standard Transfer Specification. After buying electricity, enter the 20-digit credit token for your meter on its keypad or paired customer interface unit (CIU). The meter can accept the token offline.',
     intro:
-      'Shenzhen Calinmeter Co., Ltd. (CalinMeters) supplies single-phase, three-phase and DIN-rail electricity meters for prepaid deployments. Compare electrical ratings, keypad and CIU access, and communication options to build the right configuration for your network.',
+      'Choose a CA168 for single-phase service or a CA368 for three-phase service. Use the built-in keypad if customers can reach the meter. For a locked cabinet, choose a model with a compatible indoor CIU.',
     buyerPaths: [
       {
         id: 'mini_grid',
@@ -65,9 +67,9 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     comparisonTitle:
       'Which STS electricity meter should I choose?',
     comparisonAnswer:
-      'Start with CA168 for single-phase service or CA368 for three-phase loads. For external transformers, check the CT input. For locked cabinets, choose a compatible indoor keypad. Add cellular or LoRaWAN reading where needed.',
+      'For local keypad top-ups, choose the CA168-L01 or CA368-WS21. For cellular readings, select the CA168-CS23 or CA368-WS23 with a GPRS module. For a locked single-phase cabinet, the DIN-rail CA168-S-NS06 can pair with an indoor CIU and send readings to a LoRaWAN gateway.',
     comparisonNote:
-      'For a model recommendation, send the service voltage, current or CT ratio, wiring, installation location and preferred communication network.',
+      'For a meter with external current transformers (CTs), match the CT ratio and secondary current to the meter input. Send the service voltage, current or CT ratio, wiring, installation location and preferred network for a recommendation.',
     selectionTitle: 'How to select an STS prepaid electricity meter',
     selectionSteps: [
       {
@@ -93,7 +95,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     ],
     workflowTitle: 'How STS electricity token recharge works',
     workflowIntro:
-      'The Standard Transfer Specification (STS) transfers prepaid credit to a registered meter through a secure token. Customers enter tokens locally at the keypad or CIU, including while the meter is offline. A communication network adds remote reading and management.',
+      'The vending system creates a credit token for one meter. Check the meter number before paying, then keep the receipt until the meter shows the new balance.',
     workflowSteps: [
       {
         title: '1. Register the meter',
@@ -130,7 +132,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
       'When should a project use a three-phase prepaid electricity meter?',
       'What is the difference between the CA368 GPRS and standalone STS models?',
       'When should a utility choose a split keypad prepaid meter?',
-      'Does a prepaid meter have to come with a SIM card?',
+      'Does every prepaid meter need a SIM card?',
       'How does a token based prepaid meter work?',
     ],
     productIds: [
@@ -147,13 +149,14 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     primaryKeyword: 'STS prepaid water meter',
     title: 'STS Prepaid Water Meters – Multi-Jet & Ultrasonic',
     description:
-      'Compare brass, plastic and ultrasonic STS water meters. Choose a size, customer keypad and reading method for a utility, estate or community water project.',
+      'Compare CA568 prepaid water meters by pipe size, flow range and keypad access. Choose plastic or brass multi-jet meters or an R250 ultrasonic meter.',
     eyebrow: 'Water metering',
     h1: 'STS Prepaid Water Meters for Utility and Community Projects',
+    directQuestion: 'How do you top up a water meter in a pit?',
     directAnswer:
-      'An STS prepaid water meter controls water credit through a 20-digit token entered on a keypad or Customer Interface Unit. CalinMeters offers multi-jet and ultrasonic configurations with optional remote reading. Selection depends on pipe size, flow range, body material, measurement principle, valve workflow, customer access, communications and local utility requirements.',
+      'Enter the 20-digit STS token on a compatible indoor keypad (CIU). The CIU sends the token to the meter over a local link. Test that link with the pit cover closed. For remote readings, check LoRaWAN or cellular coverage separately at the meter.',
     intro:
-      'Choose plastic or brass multi-jet meters for mechanical measurement, or ultrasonic meters for measurement with no moving parts. Compare sizes, flow ranges and communication options below to plan prepaid water service for your network, community or property.',
+      'For DN15, DN20 or DN25, compare the CA568-R01 multi-jet meter with the CA568-R22 ultrasonic meter. For DN32, DN40 or DN50, choose the brass CA568-R01. For an R250 flow range ratio, choose the CA568-R22.',
     buyerPaths: [
       {
         "id": "water_utility",
@@ -182,7 +185,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     ],
     comparisonTitle: 'Plastic, brass or ultrasonic: which prepaid water meter fits the project?',
     comparisonAnswer:
-      'The plastic multi-jet model covers DN15-DN25 for cost-sensitive residential and community installations. The brass multi-jet model provides a metal body and sizes up to DN50. The ultrasonic model offers a range ratio of R250, measurement with no moving parts and remote-reading options for utility networks.',
+      'The CA568-R01 comes in plastic or brass with an optional LoRaWAN link. The CA568-R22 uses ultrasound to measure flow without a moving impeller and supports LoRaWAN or GPRS. Check gateway coverage for LoRaWAN or cellular reception for GPRS at the installation point.',
     comparisonNote:
       'For a model recommendation, send the pipe size, flow range, pressure, water temperature and installation layout, along with your remote-reading requirements.',
     operationGuide: {
@@ -374,7 +377,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
       'Why use LoRaWAN for a prepaid gas meter project?',
       'What information is needed for a prepaid gas meter quotation?',
       'How does a token based prepaid meter work?',
-      'Does a prepaid meter have to come with a SIM card?',
+      'Does every prepaid meter need a SIM card?',
     ],
     productIds: ['ca768-lorawan'],
   },

@@ -88,12 +88,12 @@ export const faqCategories: FaqCategory[] = [
         answer: 'Brass provides a metal meter body and is often specified where buyers prefer higher impact resistance. Plastic reduces body weight and can suit cost-sensitive standard installations. The correct choice still depends on water conditions, pipe size, installation environment, utility specifications, lifecycle plan, and the exact body configuration offered for the model.',
       },
       {
-        question: 'Does a prepaid meter have to come with a SIM card?',
-        answer: 'A standalone STS keypad meter accepts valid 20-digit tokens without a SIM card. Choose a cellular module with a SIM for direct remote connectivity, or use LoRaWAN with shared gateways. The vending and payment platform uses its own connection to issue and deliver credit.',
+        question: 'Does every prepaid meter need a SIM card?',
+        answer: 'No. A keypad meter accepts a valid STS token locally without a SIM card. A meter that sends readings directly over a cellular network needs its own mobile connection. LoRaWAN meters share a gateway. If the gateway uses a cellular connection, the SIM goes in the gateway.',
       },
       {
         question: 'What is an STS prepaid electricity meter?',
-        answer: 'An STS prepaid electricity meter is a meter that uses the Standard Transfer Specification to accept secure 20-digit recharge tokens. It is commonly used by utilities, landlords, and property operators that need token-based credit control without requiring every meter to stay online.',
+        answer: 'An STS prepaid electricity meter adds credit when it accepts a valid 20-digit token and deducts credit as you use electricity. STS stands for Standard Transfer Specification. The meter can check the token locally, even without a mobile connection.',
       },
       {
         question: 'When should a project use a three-phase prepaid electricity meter?',
@@ -206,12 +206,16 @@ export const faqCategories: FaqCategory[] = [
         answer: 'Discuss a CalinMeters vending option or integration with your existing platform. Share the API operations, payment channels and meter functions you need so we can define the interfaces, key management and security responsibilities for your system.',
       },
       {
+        question: 'Where do I log in to an STS prepayment vending system?',
+        answer: 'Use the sign-in link from the utility or operator that issued your vending account. Ask its administrator to restore access if you cannot sign in. To top up your own meter, buy credit through the payment channel your provider uses, then enter the 20-digit token on the meter keypad or paired CIU. Keep your password and full token private.',
+      },
+      {
         question: 'Can CalinMeters integrate with a third-party payment or vending platform?',
         answer: 'We review third-party payment and vending interfaces as part of the project design. Send the platform name, API documentation, authentication method, required meter operations and token-delivery workflow. These details define the integration scope and the tests needed to connect your payment, vending and metering systems.',
       },
       {
         question: 'Can STS prepaid meters work with mobile money in Africa?',
-        answer: 'Yes, when the vending and payment integration is configured for the project. A customer can pay through a mobile money channel, the payment platform can request an STS token through the vending system or API, and the token can be delivered to the customer for keypad or CIU entry. Remote token delivery may also be available when the selected meter and communication architecture support it.',
+        answer: 'Yes. After the customer pays by mobile money, the integrated payment platform requests a 20-digit STS token from the vending system. The customer enters the token on the meter or its paired CIU, even when the meter is offline. Automatic remote loading also requires a compatible meter and a working communication link.',
       },
     ],
   },

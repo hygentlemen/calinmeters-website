@@ -36,7 +36,9 @@ export default function GoogleAnalytics() {
               var url = new URL(address);
               if (url.origin !== location.origin) return;
               var fields = ['productName', 'product', 'source', 'buyer', 'category'];
-              if (!fields.some(function (name) { return url.searchParams.has(name); })) return;
+              var prefill = url.hash.indexOf('#inquiry?') === 0;
+              if (!prefill && !fields.some(function (name) { return url.searchParams.has(name); })) return;
+              if (prefill) url.hash = 'inquiry';
               fields.forEach(function (name) { url.searchParams.delete(name); });
               options[key] = url.href;
             }

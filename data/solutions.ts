@@ -187,8 +187,9 @@ export const solutionPages: Record<string, SolutionPageData> = {
     image: '/images/projects/meter-platform.png',
     imageAlt: 'Meter System dashboard showing token records, remote operations and purchase reports',
     imageCaption: 'Example vending dashboard. The integration review covers the operations your app needs.',
-    navigation: [['transaction-flow', 'Payment to credit'], ['integration', 'API responsibilities'], ['tenant-billing', 'Tenant billing'], ['pilot-costs', 'Sample and rollout costs']],
+    navigation: [['transaction-flow', 'Payment to credit'], ['integration', 'API responsibilities'], ['tenant-billing', 'Tenant billing'], ['pilot-costs', 'Sample and rollout costs'], ['buyer-questions', 'Account access and FAQs']],
     faqQuestions: [
+      'Where do I log in to an STS prepayment vending system?',
       'Can CalinMeters integrate with a third-party payment or vending platform?',
       'Can STS prepaid meters work with mobile money in Africa?',
       'Do prepaid meter tokens have an expiry date?',
