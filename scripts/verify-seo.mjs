@@ -120,6 +120,34 @@ function structuredNodes(value) {
   return [value, ...Object.values(value).flatMap(structuredNodes)];
 }
 
+function verifyCategoryAnswers(route, html, nodes) {
+  const slug = route.split('/').at(-2);
+  if (!categorySlugs.has(slug)) return;
+  const dom = new JSDOM(html);
+  const doc = dom.window.document;
+  const clean = (s) => (s ?? '').replace(/\s+/g, ' ').trim();
+  const faqs = nodes.filter((node) => node['@type'] === 'FAQPage');
+  const questions = faqs[0]?.mainEntity;
+  const panels = [...doc.querySelectorAll('main details')];
+  if (faqs.length !== 1 || !Array.isArray(questions) || !panels.length || panels.length !== questions.length) {
+    report(route, 'category FAQ must describe the complete set of visible answers');
+  } else {
+    const seen = new Set();
+    for (const [index, panel] of panels.entries()) {
+      const question = clean(panel.querySelector('summary')?.textContent);
+      const answer = clean(panel.querySelector('p')?.textContent);
+      const item = questions[index];
+      if (!question || !answer || seen.has(question) || item?.['@type'] !== 'Question'
+        || item?.acceptedAnswer?.['@type'] !== 'Answer' || clean(item.name) !== question
+        || clean(item.acceptedAnswer.text) !== answer) {
+        report(route, `duplicate or mismatched category answer at position ${index + 1}`);
+      }
+      seen.add(question);
+    }
+  }
+  dom.window.close();
+}
+
 function routeTarget(value) {
   const clean = value.split('#')[0].split('?')[0];
   if (!clean || clean === '/') return path.join(OUT_DIR, 'index.html');
@@ -355,6 +383,7 @@ for (const page of pages) {
   // The current catalog has no published offer/review evidence. Do not reintroduce
   // ineligible Product markup, including nested nodes or alternate Product types.
   const allNodes = structuredNodes(parsedJsonLd);
+  verifyCategoryAnswers(route, html, allNodes);
   await verifyWatchPage(route, html, allNodes);
   for (const node of allNodes) {
     const types = [node['@type']].flat();

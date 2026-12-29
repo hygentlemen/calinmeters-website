@@ -6,13 +6,14 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
     primaryKeyword: 'compteur électrique prépayé STS',
     title: 'Compteurs électriques prépayés STS CA168 et CA368',
     description:
-      'Choisissez le CA168 en monophasé ou le CA368 en triphasé. Comparez la recharge par jeton STS, le clavier séparé et la télérelève par GPRS ou LoRaWAN.',
+      'CA168 monophasé ou CA368 triphasé ? Découvrez comment recharger par paiement mobile avec un jeton STS à 20 chiffres et choisir un clavier ou une CIU.',
     eyebrow: 'Comptage électrique prépayé',
     h1: 'Compteurs électriques prépayés STS monophasés et triphasés',
+    directQuestion: 'Quel compteur choisir pour une recharge par paiement mobile ?',
     directAnswer:
-      "Pour un branchement monophasé, choisissez un CA168. Pour un branchement triphasé à quatre fils, choisissez un CA368. Dans les deux cas, le client peut saisir un jeton STS à 20 chiffres sans connexion Internet au compteur.",
+      "Choisissez le CA168 pour un branchement monophasé ou le CA368 pour un branchement triphasé à quatre fils. Si le service de paiement mobile est relié au système de vente STS, le client reçoit un jeton à 20 chiffres à saisir sur le clavier du compteur ou sur un clavier séparé (CIU).",
     intro:
-      "Pour la télérelève par réseau mobile, comparez le CA168-CS23 et le CA368-WS23 avec module GPRS. Pour un coffret fermé, choisissez le CA168-S-NS06 sur rail DIN avec un clavier intérieur en option. La liaison LoRaWAN relie le compteur à la passerelle de l’exploitant.",
+      "Le compteur accepte le jeton même hors ligne. Pour la télérelève par réseau mobile, choisissez le CA168-CS23 ou le CA368-WS23 avec module GPRS. Dans un coffret fermé, le CA168-S-NS06 sur rail DIN peut communiquer avec un clavier intérieur et transmettre les relevés à une passerelle LoRaWAN.",
     comparisonTitle: 'Quel compteur choisir pour chaque branchement ?',
     comparisonAnswer:
       "Pour la recharge locale au clavier, retenez le CA168-L01 en monophasé ou le CA368-WS21 en triphasé. Si le compteur est hors de portée, prévoyez une unité d’interface client (CIU) compatible. Sur le CA168-S-NS06, la CIU communique avec le compteur par M-Bus, courant porteur ou radio selon la configuration.",
@@ -43,7 +44,7 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
     ],
     workflowTitle: "Comment fonctionne la recharge d'électricité par jeton STS",
     workflowIntro:
-      "La Standard Transfer Specification transfère le crédit prépayé vers un compteur enregistré au moyen d’un jeton sécurisé. Le client saisit le jeton au clavier ou sur la CIU, même lorsque le compteur est hors ligne. Un réseau de communication ajoute la relève et la gestion à distance.",
+      "STS signifie « Standard Transfer Specification ». Le système de vente génère un jeton de crédit pour un compteur précis. Vérifiez le numéro du compteur avant de payer et gardez le reçu jusqu’à la mise à jour du solde.",
     workflowSteps: [
       {
         title: '1. Enregistrer le compteur',
@@ -79,7 +80,7 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
       'Quand faut-il choisir un compteur prépayé avec clavier séparé ?',
       'Un compteur prépayé doit-il utiliser une carte SIM ?',
       'Comment fonctionne un compteur prépayé à jeton ?',
-      'Comment recharger un compteur STS par paiement mobile ?',
+      'Le paiement mobile recharge-t-il automatiquement le compteur STS ?',
     ],
     productIds: [
       'ca168-lorawan',
@@ -96,9 +97,10 @@ export const frenchCategorySeoPages: Record<string, FrenchCategorySeoPage> = {
     description:
       "Comparez les compteurs CA568-R01 multijets et CA568-R22 à ultrasons selon le diamètre, le débit, le clavier séparé (CIU) et la télérelève LoRaWAN ou GPRS.",
     eyebrow: "Comptage d'eau prépayé",
-    h1: "Compteurs d'eau prépayés STS CA568 avec clavier intégré ou séparé",
+    h1: "Compteurs d’eau prépayés STS CA568",
+    directQuestion: 'Comment recharger un compteur d’eau installé dans un regard ?',
     directAnswer:
-      "Le client recharge son compteur d’eau avec un jeton STS à 20 chiffres. Pour un compteur installé dans un regard, prévoyez une unité d’interface client (CIU) à l’intérieur du logement. La CIU sert à saisir le jeton. La télérelève permet à l’exploitant de suivre les consommations.",
+      "Saisissez le jeton STS à 20 chiffres sur un clavier séparé compatible (CIU) dans le logement. La CIU transmet le jeton au compteur par une liaison locale. Testez cette liaison avec le couvercle du regard fermé. Pour la télérelève, vérifiez séparément la couverture LoRaWAN ou mobile au niveau du compteur.",
     intro:
       "Pour les diamètres DN15 à DN25, comparez le CA568-R01 multijet et le CA568-R22 à ultrasons. Pour les DN32, DN40 et DN50, choisissez le CA568-R01 en laiton. Pour une plage de mesure R250, choisissez le CA568-R22.",
     buyerPaths: [

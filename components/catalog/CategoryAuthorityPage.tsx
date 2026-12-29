@@ -108,8 +108,12 @@ export function CategoryAuthorityPage({
                 </a>
               </div>
               <div className="mt-6 rounded-xl border-l-4 border-primary-600 bg-white p-5 shadow-sm">
-                <p className="text-sm font-bold uppercase tracking-[0.12em] text-primary-700">{isFrench ? 'En bref' : 'At a glance'}</p>
-                <p className="mt-2 text-base leading-8 text-slate-700">{seo.directAnswer}</p>
+                {seo.directQuestion ? (
+                  <h2 className="text-lg font-bold leading-snug text-primary-800">{seo.directQuestion}</h2>
+                ) : (
+                  <p className="text-sm font-bold uppercase tracking-[0.12em] text-primary-700">{isFrench ? 'En bref' : 'At a glance'}</p>
+                )}
+                <p className="mt-2 text-base leading-7 text-slate-700">{seo.directAnswer}</p>
               </div>
               <p className="mt-6 max-w-4xl text-base leading-8 text-slate-600">{seo.intro}</p>
               <ProjectLinks category={category} locale={locale} manufacturing={category === 'electricity'} />

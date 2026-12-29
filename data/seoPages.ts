@@ -10,6 +10,7 @@ export interface CategorySeoPage {
   description: string;
   eyebrow: string;
   h1: string;
+  directQuestion?: string;
   directAnswer: string;
   intro: string;
   buyerPaths?: Array<{ id: string; title: string; text: string; action: string; guideHref?: string }>;
@@ -33,13 +34,14 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     primaryKeyword: 'STS prepaid electricity meter',
     title: 'STS Prepaid Electricity Meters – Single & Three Phase',
     description:
-      'Compare CA168 single-phase and CA368 three-phase STS meters. Choose a built-in keypad or indoor CIU and plan GPRS or LoRaWAN remote reading.',
+      'Learn what STS means and how to enter a 20-digit token. Compare CA168 single-phase and CA368 three-phase meters, keypad options and remote reading.',
     eyebrow: 'Electricity metering',
-    h1: 'STS Prepaid Electricity Meters for Utility Projects',
+    h1: 'STS Prepaid Electricity Meters',
+    directQuestion: 'What does STS mean on a prepaid electricity meter?',
     directAnswer:
-      'Choose a CA168 for single-phase service or a CA368 for three-phase service. Customers can enter a 20-digit STS token on the keypad even when the meter is offline. The meter deducts credit as electricity is used.',
+      'STS stands for Standard Transfer Specification. After buying electricity, enter the 20-digit credit token for your meter on its keypad or paired customer interface unit (CIU). The meter can accept the token offline.',
     intro:
-      'For cellular readings, choose the CA168-CS23 or CA368-WS23 with a GPRS module. For a locked single-phase cabinet, pair the DIN-rail CA168-S-NS06 with an indoor Customer Interface Unit (CIU). A LoRaWAN gateway collects readings from the meters.',
+      'Choose a CA168 for single-phase service or a CA368 for three-phase service. Use the built-in keypad if customers can reach the meter. For a locked cabinet, choose a model with a compatible indoor CIU.',
     buyerPaths: [
       {
         id: 'mini_grid',
@@ -65,9 +67,9 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     comparisonTitle:
       'Which STS electricity meter should I choose?',
     comparisonAnswer:
-      'For local keypad top-ups, compare the single-phase CA168-L01 and three-phase CA368-WS21. If a connection uses external current transformers, match the CT ratio and secondary current to the meter input before choosing a model.',
+      'For local keypad top-ups, choose the CA168-L01 or CA368-WS21. For cellular readings, select the CA168-CS23 or CA368-WS23 with a GPRS module. For a locked single-phase cabinet, the DIN-rail CA168-S-NS06 can pair with an indoor CIU and send readings to a LoRaWAN gateway.',
     comparisonNote:
-      'For a model recommendation, send the service voltage, current or CT ratio, wiring, installation location and preferred communication network.',
+      'For a meter with external current transformers (CTs), match the CT ratio and secondary current to the meter input. Send the service voltage, current or CT ratio, wiring, installation location and preferred network for a recommendation.',
     selectionTitle: 'How to select an STS prepaid electricity meter',
     selectionSteps: [
       {
@@ -93,7 +95,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
     ],
     workflowTitle: 'How STS electricity token recharge works',
     workflowIntro:
-      'The Standard Transfer Specification (STS) transfers prepaid credit to a registered meter through a secure token. Customers enter tokens locally at the keypad or CIU, including while the meter is offline. A communication network adds remote reading and management.',
+      'The vending system creates a credit token for one meter. Check the meter number before paying, then keep the receipt until the meter shows the new balance.',
     workflowSteps: [
       {
         title: '1. Register the meter',
@@ -130,7 +132,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
       'When should a project use a three-phase prepaid electricity meter?',
       'What is the difference between the CA368 GPRS and standalone STS models?',
       'When should a utility choose a split keypad prepaid meter?',
-      'Does a prepaid meter have to come with a SIM card?',
+      'Does every prepaid meter need a SIM card?',
       'How does a token based prepaid meter work?',
     ],
     productIds: [
@@ -150,8 +152,9 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
       'Compare CA568 prepaid water meters by pipe size, flow range and keypad access. Choose plastic or brass multi-jet meters or an R250 ultrasonic meter.',
     eyebrow: 'Water metering',
     h1: 'STS Prepaid Water Meters for Utility and Community Projects',
+    directQuestion: 'How do you top up a water meter in a pit?',
     directAnswer:
-      'Customers load prepaid water credit with a 20-digit STS token. For a meter in a pit or locked box, add a compatible indoor keypad (CIU) so residents can top up from home. The utility can collect readings separately over a radio or cellular network.',
+      'Enter the 20-digit STS token on a compatible indoor keypad (CIU). The CIU sends the token to the meter over a local link. Test that link with the pit cover closed. For remote readings, check LoRaWAN or cellular coverage separately at the meter.',
     intro:
       'For DN15, DN20 or DN25, compare the CA568-R01 multi-jet meter with the CA568-R22 ultrasonic meter. For DN32, DN40 or DN50, choose the brass CA568-R01. For an R250 flow range ratio, choose the CA568-R22.',
     buyerPaths: [
@@ -374,7 +377,7 @@ export const categorySeoPages: Record<string, CategorySeoPage> = {
       'Why use LoRaWAN for a prepaid gas meter project?',
       'What information is needed for a prepaid gas meter quotation?',
       'How does a token based prepaid meter work?',
-      'Does a prepaid meter have to come with a SIM card?',
+      'Does every prepaid meter need a SIM card?',
     ],
     productIds: ['ca768-lorawan'],
   },

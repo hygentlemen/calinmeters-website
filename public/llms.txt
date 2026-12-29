@@ -17,16 +17,16 @@ https://calinmeters.com/
 ## STS Product Authority Pages
 
 - STS prepaid electricity meters: https://calinmeters.com/products/sts-prepaid-electricity-meter/
-  - Answers how STS electricity credit works, how to choose single-phase, three-phase, DIN-rail or communication-ready models, and what buyers should provide for a quotation.
+  - STS stands for Standard Transfer Specification. Enter a 20-digit credit token on the meter keypad or paired CIU. Local token entry works offline. Choose CA168 for single-phase service and CA368 for three-phase service.
 - STS prepaid water meters: https://calinmeters.com/products/sts-prepaid-water-meter/
-  - Compares plastic and brass multi-jet configurations with an ultrasonic model and explains flow, customer access, LoRaWAN planning and quotation inputs.
+  - For a meter in a pit, test the indoor CIU link with the cover closed. Check remote reading coverage separately. Compare CA568-R01 multi-jet and CA568-R22 ultrasonic meters by size and flow range.
 - STS prepaid gas meter: https://calinmeters.com/products/sts-prepaid-gas-meter/
   - Covers CA768-K02 specifications, G1.6-G4 flow options, token recharge, communication choices, valve operation and project requirements.
 
 ## Project Solutions and Support
 
 - LoRaWAN prepaid water metering: https://calinmeters.com/solutions/lorawan-prepaid-water-metering/
-  - Separates local STS token entry, remote reading and payment reconciliation. Covers CIUs, DCUs, gateways and a hypothetical estate pilot.
+  - Local token entry needs no SIM. Cellular meters use individual connections. LoRaWAN meters share a gateway, which needs a SIM if it uses cellular backhaul. See https://calinmeters.com/solutions/lorawan-prepaid-water-metering/#connectivity
 - STS vending system API: https://calinmeters.com/solutions/sts-vending-system-api/
   - Explains mobile money confirmation, vending, token delivery, retry checks, tenant accounts and pilot costs. Interface availability depends on the platform and configuration.
 
@@ -73,7 +73,9 @@ https://calinmeters.com/
 
 - Accueil français : https://calinmeters.com/fr/
 - Guide des compteurs électriques prépayés STS : https://calinmeters.com/fr/produits/compteur-electricite-prepaye-sts/
+  - CA168 en monophasé, CA368 en triphasé. Si le paiement mobile est relié au système de vente STS, le client peut recevoir un jeton à 20 chiffres à saisir sur le clavier.
 - Guide des compteurs d'eau prépayés STS : https://calinmeters.com/fr/produits/compteur-eau-prepaye-sts/
+  - Dans un regard, testez la liaison avec le clavier intérieur (CIU) couvercle fermé. Vérifiez séparément le réseau de télérelève.
 - CA168-S-NS06 sur rail DIN avec LoRaWAN : https://calinmeters.com/fr/produits/ca168-compteur-electricite-prepaye-sts-lorawan/
 - CA168-CS23 avec GPRS : https://calinmeters.com/fr/produits/ca168-compteur-electricite-prepaye-sts-gprs/
 - CA168-L01 monophasé autonome : https://calinmeters.com/fr/produits/ca168-compteur-electricite-prepaye-sts/

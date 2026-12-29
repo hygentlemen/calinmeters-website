@@ -105,7 +105,7 @@ export default function SplitMeterGuidePage() {
             ]} />
             <h3 className="text-xl font-bold text-slate-950">Does a split meter need a SIM card?</h3>
             <p className="max-w-4xl">
-              A local CIU link can use a cable, power line communication (PLC) or radio (RF), depending on the model. It does not need a SIM for local token entry. If the operator also needs remote readings, a cellular meter typically uses its own data service, while LoRaWAN meters share a gateway.
+              No. The CIU can send a token to the meter by cable, power line communication (PLC) or radio (RF), depending on the model. For remote readings, a cellular meter needs its own mobile connection. LoRaWAN meters share a gateway. If it uses a cellular connection, the SIM goes in the gateway. <Link href="/solutions/lorawan-prepaid-water-metering/#connectivity" className={guideLink}>Compare gateway and cellular connections in a water metering project</Link>.
             </p>
             <p className="max-w-4xl">
               For example, a resident can enter a valid token from home even if the gateway is offline, provided the CIU can reach the meter. Buying a new token depends on the <Link href="/solutions/sts-vending-system-api/#transaction-flow" className={guideLink}>payment and vending service</Link>.

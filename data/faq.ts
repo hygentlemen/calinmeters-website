@@ -88,12 +88,12 @@ export const faqCategories: FaqCategory[] = [
         answer: 'Brass provides a metal meter body and is often specified where buyers prefer higher impact resistance. Plastic reduces body weight and can suit cost-sensitive standard installations. The correct choice still depends on water conditions, pipe size, installation environment, utility specifications, lifecycle plan, and the exact body configuration offered for the model.',
       },
       {
-        question: 'Does a prepaid meter have to come with a SIM card?',
-        answer: 'A standalone STS keypad meter accepts valid 20-digit tokens without a SIM card. Choose a cellular module with a SIM for direct remote connectivity, or use LoRaWAN with shared gateways. The vending and payment platform uses its own connection to issue and deliver credit.',
+        question: 'Does every prepaid meter need a SIM card?',
+        answer: 'No. A keypad meter accepts a valid STS token locally without a SIM card. A meter that sends readings directly over a cellular network needs its own mobile connection. LoRaWAN meters share a gateway. If the gateway uses a cellular connection, the SIM goes in the gateway.',
       },
       {
         question: 'What is an STS prepaid electricity meter?',
-        answer: 'An STS prepaid electricity meter is a meter that uses the Standard Transfer Specification to accept secure 20-digit recharge tokens. It is commonly used by utilities, landlords, and property operators that need token-based credit control without requiring every meter to stay online.',
+        answer: 'An STS prepaid electricity meter adds credit when it accepts a valid 20-digit token and deducts credit as you use electricity. STS stands for Standard Transfer Specification. The meter can check the token locally, even without a mobile connection.',
       },
       {
         question: 'When should a project use a three-phase prepaid electricity meter?',

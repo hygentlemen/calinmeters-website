@@ -9,7 +9,7 @@ export const frenchFaqTranslations = [
     sourceQuestion: 'What is an STS prepaid electricity meter?',
     question: "Qu'est-ce qu'un compteur électrique prépayé STS ?",
     answer:
-      "Un compteur électrique prépayé STS utilise la spécification Standard Transfer Specification pour accepter des jetons sécurisés de recharge à 20 chiffres. Ce fonctionnement convient notamment aux services publics, bailleurs et gestionnaires immobiliers qui souhaitent contrôler le crédit par jeton sans maintenir chaque compteur connecté en permanence.",
+      "Un compteur électrique prépayé STS ajoute le crédit dès qu’il accepte un jeton valide à 20 chiffres. Il déduit ensuite le crédit à mesure que vous consommez de l’électricité. La norme STS (Standard Transfer Specification) permet au compteur de vérifier le jeton hors ligne.",
   },
   {
     sourceQuestion: 'When should a project use a three-phase prepaid electricity meter?',
@@ -30,16 +30,16 @@ export const frenchFaqTranslations = [
       "Une configuration avec clavier séparé est utile lorsque le compteur principal est installé à l'extérieur, dans un coffret fermé, sur un poteau ou dans un emplacement où le client ne doit pas accéder au câblage. L'unité d'interface client (CIU) fournit alors un clavier intérieur pour saisir les jetons et consulter les informations disponibles.",
   },
   {
-    sourceQuestion: 'Does a prepaid meter have to come with a SIM card?',
+    sourceQuestion: 'Does every prepaid meter need a SIM card?',
     question: 'Un compteur prépayé doit-il utiliser une carte SIM ?',
     answer:
-      "Un compteur STS autonome à clavier accepte les jetons valides à 20 chiffres sans carte SIM. Choisissez un module cellulaire avec SIM pour une connexion distante directe, ou LoRaWAN avec des passerelles partagées. La plateforme de vente et de paiement utilise sa propre connexion pour émettre et transmettre le crédit.",
+      "Non. Un compteur à clavier accepte un jeton STS valide sans carte SIM. Pour envoyer ses relevés directement par réseau mobile, chaque compteur a besoin de sa propre connexion. En LoRaWAN, plusieurs compteurs partagent une passerelle. Si elle utilise le réseau mobile, la carte SIM se trouve dans la passerelle.",
   },
   {
     sourceQuestion: 'Can STS prepaid meters work with mobile money in Africa?',
-    question: 'Comment recharger un compteur STS par paiement mobile ?',
+    question: 'Le paiement mobile recharge-t-il automatiquement le compteur STS ?',
     answer:
-      "Le client indique son numéro de compteur et paie par mobile money. Une fois le paiement confirmé, la plateforme intégrée au système de vente demande un jeton STS à 20 chiffres. Le client le saisit sur le clavier du compteur ou sur la CIU. Le compteur peut accepter ce jeton hors ligne. Pour une recharge automatique à distance, il faut aussi un compteur compatible et une liaison active.",
+      "Pas toujours. Avec une recharge au clavier, indiquez votre numéro de compteur lors du paiement, puis saisissez le jeton à 20 chiffres reçu sur le clavier ou la CIU. Pour créditer le compteur à distance sans saisie, il faut un compteur compatible, une liaison active et un système de vente configuré pour transmettre le jeton.",
   },
   {
     sourceQuestion: 'How does a token based prepaid meter work?',
