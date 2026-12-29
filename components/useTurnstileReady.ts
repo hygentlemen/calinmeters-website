@@ -5,6 +5,7 @@ import { trackEvent } from '@/components/GoogleAnalytics';
 import { inquiryContext } from '@/lib/inquiryContext';
 
 export const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+const SCRIPT_SELECTOR = `script[src="${TURNSTILE_SCRIPT_URL}"]`;
 
 type WidgetOptions = {
   sitekey: string;
@@ -37,33 +38,50 @@ export function useTurnstileReady({ siteKey, action, language }: {
   const container = useRef<HTMLDivElement>(null);
   const widget = useRef<string>();
   const blockedAttempt = useRef(false);
-  const [scriptReady, setScriptReady] = useState(false);
+  const [scriptStatus, setScriptStatus] = useState<'loading' | 'failed' | 'retrying' | 'ready'>('loading');
+  const scriptReady = scriptStatus === 'ready';
   const [reason, setReason] = useState<ChallengeReason>('loading');
   const [token, setToken] = useState('');
   const [retryCount, setRetryCount] = useState(0);
   const [interacting, setInteracting] = useState(false);
   const issueReported = useRef(false);
   const markReady = useCallback(() => {
-    if (window.turnstile) setScriptReady(true);
+    if (window.turnstile) setScriptStatus('ready');
   }, []);
   const markFailed = useCallback(() => {
-    if (!window.turnstile) setReason('script_error');
+    if (window.turnstile) return;
+    const script = document.querySelector<HTMLScriptElement>(SCRIPT_SELECTOR);
+    if (script) {
+      script.dataset.loadFailed = 'true';
+      setScriptStatus('failed');
+    }
+    setReason('script_error');
   }, []);
 
   useEffect(() => {
-    if (!siteKey || scriptReady) return;
-    markReady();
+    if (!siteKey || scriptStatus === 'ready' || scriptStatus === 'failed') return;
+    if (window.turnstile) {
+      markReady();
+      return;
+    }
     // Next can reuse a pending request after navigation.
-    const script = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SCRIPT_URL}"]`);
+    const script = document.querySelector<HTMLScriptElement>(SCRIPT_SELECTOR);
+    if (script?.dataset.loadFailed) {
+      markFailed();
+      return;
+    }
     script?.addEventListener('load', markReady);
     script?.addEventListener('error', markFailed);
-    const timer = window.setTimeout(markFailed, 12000);
+    // A slow script may still finish. Only a browser error permits replacement.
+    const timer = window.setTimeout(() => {
+      if (!window.turnstile) setReason('script_error');
+    }, 12000);
     return () => {
       window.clearTimeout(timer);
       script?.removeEventListener('load', markReady);
       script?.removeEventListener('error', markFailed);
     };
-  }, [markReady, markFailed, siteKey, scriptReady]);
+  }, [markReady, markFailed, siteKey, scriptStatus]);
 
   useEffect(() => {
     if (!siteKey || !scriptReady || !window.turnstile || !container.current) return;
@@ -120,6 +138,22 @@ export function useTurnstileReady({ siteKey, action, language }: {
   }, [interacting, token, reason, language]);
 
   function reset(verificationFailed = false) {
+    if (!window.turnstile && reason === 'script_error') {
+      // Next caches script URLs across mounts. Replace only a failed request,
+      // once per user action, without refreshing the page or losing the form.
+      const failed = document.querySelector<HTMLScriptElement>(SCRIPT_SELECTOR);
+      if (!failed?.dataset.loadFailed) return;
+      const retry = document.createElement('script');
+      retry.src = TURNSTILE_SCRIPT_URL;
+      retry.async = true;
+      if (failed.nonce) retry.nonce = failed.nonce;
+      // The request may finish before the effect runs, or between mounts.
+      retry.addEventListener('error', () => { retry.dataset.loadFailed = 'true'; }, { once: true });
+      failed.replaceWith(retry);
+      setScriptStatus('retrying');
+      setReason('loading');
+      return;
+    }
     blockedAttempt.current = verificationFailed;
     setToken('');
     setReason('missing_token');
@@ -143,5 +177,9 @@ export function useTurnstileReady({ siteKey, action, language }: {
     return true;
   }
 
-  return { container, token, reason, markReady, markFailed, reset, firstBlockedAttempt, setInteracting };
+  return {
+    container, token, reason, markReady, markFailed, reset, firstBlockedAttempt, setInteracting,
+    canRetry: scriptReady || scriptStatus === 'failed',
+    retryPending: scriptStatus === 'retrying',
+  };
 }
