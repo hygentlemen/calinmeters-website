@@ -214,6 +214,33 @@ test('an absent GA4 overview stays unknown while independent evidence remains vi
   assert.doesNotMatch(report, /流量：用户 0|流量仍处于早期阶段|流量运行平稳/);
 });
 
+test('the daily card flags open, unknown and quality-limited windows without losing returned totals', () => {
+  for (const [overviewQuality, warning] of [
+    [{ calendarClosed: false, countsReliable: true }, /统计日尚未结束/],
+    [{ calendarClosed: null, countsReliable: true }, /无法确认 GA4 属性时区/],
+    [{ calendarClosed: true, countsReliable: false }, /GA4 总量受数据质量限制/],
+  ]) {
+    const report = render(makeRaw({ overviewQuality }));
+    assert.match(report, warning);
+    assert.match(report, /流量：用户/);
+    assert.doesNotMatch(report, /GA4 \/ GSC 正常|网站流量运行平稳|今日暂无询盘或下载转化/);
+  }
+  assert.match(render(makeRaw({ overviewQuality: { calendarClosed: true, countsReliable: true } })), /GA4 \/ GSC 正常/);
+});
+
+test('empty partial windows do not create zero CTA clicks or zero successful submissions', () => {
+  for (const calendarClosed of [false, null]) {
+    const quality = { calendarClosed, countsReliable: true };
+    const empty = { quality, resultDimensionAvailable: true, rows: [] };
+    const data = buildDailyReportData(makeRaw({
+      date: '2026-12-20', overviewQuality: quality,
+      siteConversions: { inquiryToday: empty, actionsToday: empty },
+    }));
+    assert.equal(data.conversions.ctaToday, null);
+    assert.equal(data.conversions.inquiries, null);
+  }
+});
+
 test('an explicit zero-valued GA4 overview remains a measured zero', () => {
   const data = buildDailyReportData(makeRaw({
     overview: [{ activeUsers: '0', sessions: '0', screenPageViews: '0', eventCount: '0' }],
@@ -406,6 +433,21 @@ test('quote clicks stay separate from submissions and truncated CTA counts stay 
   assert.match(render(raw), /验证等待或异常 9 次/);
   assert.match(render(raw), /询价入口点击（非提交） 今日 8 \| 近30天 未知/);
   assert.match(render(raw), /点击数据受限/);
+});
+
+test('verification labels stay site-wide unless the page breakdown reconciles', () => {
+  const split = { status: 'available', quality: { countsReliable: true }, counts: { fr: 2, unknown: 1 } };
+  const output = verificationByForm => render(makeRaw({ siteConversions: {
+    inquiryToday: { verificationByForm, rows: [{ eventName: 'inquiry_verification_issue', eventCount: '3' }] },
+    actionsToday: { rows: [] },
+  } }));
+  assert.match(output(split), /全站填写期间验证等待或异常 3 次（法语页 2、页面不明 1）/);
+  assert.doesNotMatch(output(split), /英文页 0/);
+  for (const s of [undefined, { ...split, status: 'limited' }, { ...split, counts: { en: 1 } },
+    { ...split, quality: { countsReliable: false } }]) {
+    assert.match(output(s), /验证等待或异常 3 次（发生页面待核实）/);
+    assert.doesNotMatch(output(s), /英文页 1|法语页 2/);
+  }
 });
 
 test('unknown submit dimensions or unclassified results never mean zero successes', () => {

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { google } from 'googleapis';
+import { parseInspectionUrls } from './search-console-targets.mjs';
 
 const required = ['GSC_SITE_URL'];
 const missing = required.filter((key) => !process.env[key]);
@@ -50,36 +51,6 @@ console.log(`\nReport written to ${outFile}`);
 
 if (hasFailure) process.exitCode = 1;
 
-function parseInspectionUrls(value) {
-  const defaults = [
-    'https://calinmeters.com/products/ca168-sts-prepaid-electricity-meter/',
-    'https://calinmeters.com/solutions/lorawan-prepaid-water-metering/',
-    'https://calinmeters.com/solutions/sts-vending-system-api/',
-    'https://calinmeters.com/products/sts-prepaid-electricity-meter/',
-    'https://calinmeters.com/products/sts-prepaid-water-meter/',
-    'https://calinmeters.com/products/sts-prepaid-gas-meter/',
-    'https://calinmeters.com/solutions/solar-mini-grid-metering/',
-    'https://calinmeters.com/solutions/oem-skd-ckd-meter-manufacturing/',
-    'https://calinmeters.com/fr/',
-    'https://calinmeters.com/fr/produits/compteur-electricite-prepaye-sts/',
-    'https://calinmeters.com/fr/produits/compteur-eau-prepaye-sts/',
-    'https://calinmeters.com/fr/produits/ca168-compteur-electricite-prepaye-sts-lorawan/',
-    'https://calinmeters.com/fr/produits/ca168-compteur-electricite-prepaye-sts-gprs/',
-    'https://calinmeters.com/fr/produits/ca168-compteur-electricite-prepaye-sts/',
-    'https://calinmeters.com/fr/produits/ca368-compteur-electricite-prepaye-triphase-gprs/',
-    'https://calinmeters.com/fr/produits/ca368-compteur-electricite-prepaye-triphase-sts/',
-    'https://calinmeters.com/fr/produits/ca568-compteur-eau-prepaye-multijet-plastique/',
-    'https://calinmeters.com/fr/produits/ca568-compteur-eau-prepaye-multijet-laiton/',
-    'https://calinmeters.com/fr/produits/ca568-compteur-eau-prepaye-ultrasonique/',
-  ];
-  const candidates = value
-    ? value.split(/[\n,]/).map((item) => item.trim()).filter(Boolean)
-    : defaults;
-
-  if (candidates.length === 0) throw new Error('GSC_INSPECTION_URLS does not contain any URLs.');
-
-  return [...new Set(candidates.map((candidate) => new URL(candidate).href))];
-}
 
 function createAuthClient() {
   if (process.env.GOOGLE_OAUTH_CLIENT_ID && process.env.GOOGLE_OAUTH_CLIENT_SECRET && process.env.GOOGLE_OAUTH_REFRESH_TOKEN) {
